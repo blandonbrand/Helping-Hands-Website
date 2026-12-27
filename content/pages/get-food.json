@@ -1,0 +1,118 @@
+{
+  "title": "Get Food — Helping Hands of Goose Creek",
+  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "sections": [
+    {
+      "type": "page-hero-photo",
+      "eyebrow": "come as you are",
+      "titleStart": "Every family qualifies.",
+      "titleHighlight": "Here's how to visit.",
+      "text": "Shop our Choice Pantry with a friendly volunteer: fresh produce, frozen meat, bakery items, toiletries and pantry staples.",
+      "primary": {
+        "label": "Pre-register online",
+        "link": "#prereg"
+      },
+      "secondary": {
+        "label": "Call {phone}",
+        "link": "phone"
+      },
+      "photo": {
+        "src": "assets/img/photo-1645.jpg",
+        "alt": "A pantry aisle of stocked shelves with a rolling cart"
+      }
+    },
+    {
+      "type": "steps",
+      "steps": [
+        {
+          "title": "Pre-register",
+          "text": "Optional, but it saves time. You'll still finish a little paperwork when you arrive."
+        },
+        {
+          "title": "Park",
+          "text": "We have 6 spaces. Overflow parking is at Metro North Church. Please don't park in the cul-de-sac."
+        },
+        {
+          "title": "Check in",
+          "text": "Enter on the right side under the \"Family Registration\" awning. Have your ID ready."
+        },
+        {
+          "title": "Shop",
+          "text": "A volunteer walks the Choice Pantry with you, so you pick what your family will actually use."
+        }
+      ],
+      "eyebrow": "easy as 1, 2, 3, 4",
+      "title": "Your first visit"
+    },
+    {
+      "type": "when-where",
+      "eyebrow": "pin this to your fridge",
+      "title": "When & where",
+      "buttonLabel": "Get directions",
+      "mapNote": "Map / parking diagram (6 spaces, overflow at Metro North Church)"
+    },
+    {
+      "type": "programs",
+      "programs": [
+        {
+          "icon": "tomato",
+          "who": "All families",
+          "name": "Choice Pantry",
+          "text": "Produce, frozen meat, bakery, toiletries and a set weight of non-perishables."
+        },
+        {
+          "icon": "can",
+          "who": "Income-based",
+          "name": "TEFAP",
+          "text": "USDA food assistance based on income guidelines."
+        },
+        {
+          "icon": "basket",
+          "who": "ALICE families",
+          "name": "ALIFT",
+          "text": "Working families above USDA limits receive a $50 community-funded grocery gift card."
+        },
+        {
+          "icon": "bread",
+          "who": "Seniors",
+          "name": "CSFP Senior Box",
+          "text": "About 35 extra pounds of food each month for qualifying households with a senior."
+        }
+      ],
+      "eyebrow": "a little extra help",
+      "title": "What you can receive"
+    },
+    {
+      "type": "pre-register",
+      "bring": [
+        "Full names and dates of birth",
+        "Household income",
+        "Whether anyone receives Medicaid or SNAP"
+      ],
+      "eyebrow": "takes about 5 minutes",
+      "title": "Pre-register before you come",
+      "text": "Have this ready for everyone in your household:",
+      "privacyNote": "Your information is kept private and used only to serve your family.",
+      "buttonLabel": "Continue to household details"
+    },
+    {
+      "type": "questions",
+      "questions": [
+        {
+          "question": "Do I have to pre-register?",
+          "answer": "No. Walk-ins are welcome. Pre-registering just makes check-in faster."
+        },
+        {
+          "question": "What should I bring?",
+          "answer": "A photo ID. [ADD: proof of address or bags, if required]"
+        },
+        {
+          "question": "How often can I visit?",
+          "answer": "[VISIT FREQUENCY POLICY]"
+        }
+      ],
+      "eyebrow": "good to know",
+      "title": "Common questions"
+    }
+  ]
+}

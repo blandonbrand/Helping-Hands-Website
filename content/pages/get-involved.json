@@ -1,0 +1,91 @@
+{
+  "title": "Get Involved — Helping Hands of Goose Creek",
+  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "sections": [
+    {
+      "type": "give-online",
+      "eyebrow": "it takes a village",
+      "title": "Neighbors keep this pantry running.",
+      "text": "600+ Tri-County families count on us every month. Every can, every dollar and every volunteer hour comes from people like you.",
+      "formTitle": "Give online",
+      "monthlyNote": "monthly gifts join Generous Hands 2026",
+      "buttonLabel": "Donate with Zeffy"
+    },
+    {
+      "type": "ways-to-help",
+      "ways": [
+        {
+          "icon": "can",
+          "title": "Donate food",
+          "text": "Drop off non-perishables at {street} during pantry hours.",
+          "note": "",
+          "showNeeds": true,
+          "linkLabel": "What we need most",
+          "link": "page:events"
+        },
+        {
+          "icon": "hearthands",
+          "title": "Lend a hand",
+          "text": "Shop with families, stock shelves or help at registration. Weekday mornings, Thursday evenings and 3rd Saturdays. Groups welcome.",
+          "note": "",
+          "showNeeds": false,
+          "linkLabel": "Sign up to volunteer",
+          "link": "page:get-involved"
+        },
+        {
+          "icon": "clipboard",
+          "title": "Court-ordered PTI",
+          "text": "Complete your required service hours with a welcoming team. We'll sign off on your paperwork.",
+          "note": "[REQUIREMENTS: paperwork, shift length, scheduling]",
+          "showNeeds": false,
+          "linkLabel": "Call to schedule",
+          "link": "phone"
+        },
+        {
+          "icon": "truck",
+          "title": "Host a food drive",
+          "text": "Schools, churches, offices and teams: we'll help you plan it and pick up the donations.",
+          "note": "",
+          "showNeeds": false,
+          "linkLabel": "Start a drive",
+          "link": "phone"
+        }
+      ],
+      "eyebrow": "pick what fits you",
+      "title": "More ways to help"
+    },
+    {
+      "type": "photo-band",
+      "photos": [
+        {
+          "src": "assets/img/photo-1648.jpg",
+          "alt": "Volunteer checking cans beside shopping carts",
+          "caption": "checking the cans"
+        },
+        {
+          "src": "assets/img/photo-1641.jpg",
+          "alt": "Volunteers stocking a cart in the pantry",
+          "caption": "stocking the back room"
+        },
+        {
+          "src": "assets/img/photo-1644.jpg",
+          "alt": "Volunteer loading a box of groceries into a cart",
+          "caption": "loading up a cart"
+        }
+      ],
+      "eyebrow": "our volunteers",
+      "title": "Hands at work"
+    },
+    {
+      "type": "sponsor",
+      "eyebrow": "businesses, churches & groups",
+      "title": "Sponsor Empty Bowls",
+      "text": "Put your name behind our biggest fundraiser of the year, run a team food drive, or set up a matching gift.",
+      "button": {
+        "label": "Talk with us · {phone}",
+        "link": "phone"
+      }
+    }
+  ],
+  "giveForm": true
+}
