@@ -1,7 +1,7 @@
-<div role="region" aria-label="Hours and phone" style="background: #163300; color: #9FE870">
-<div style="max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; align-items: center; font-family: Caveat, cursive; font-weight: 700; font-size: 21px">
+<div role="region" aria-label="Hours and phone" style="background: var(--dark); color: var(--bright)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; align-items: center; font-family: var(--hand); font-weight: 700; font-size: 21px">
 <span class="dk">Open {{#each site.hours as h}}{{h.label}} {{h.time}}{{#unless @last}} · {{/unless}}{{/each}}</span><span class="mob" style="display: none" data-open="{{json site.openingTimes}}">{{#each site.hours as h}}{{#if @first}}{{h.label}} {{h.time}}{{/if}}{{/each}}</span>
-<a href="tel:{{site.phoneHref}}" style="color: #9FE870; text-decoration: none">Call {{site.phone}}</a>
+<a href="tel:{{site.phoneHref}}" style="color: var(--bright); text-decoration: none">Call {{site.phone}}</a>
 </div>
 </div>
 <script>

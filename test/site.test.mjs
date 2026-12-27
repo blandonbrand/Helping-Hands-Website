@@ -13,7 +13,7 @@ const config = JSON.parse(await readFile(path.join(root, 'cms.config.json'), 'ut
 const images = (await readdir(path.join(root, 'assets/img'))).map((n) => `assets/img/${n}`);
 const copy = () => structuredClone(site.content);
 const errorsIn = (content) => validate({ content, config, images }).filter((p) => p.level === 'error');
-const render = (content) => renderSite({ templates: site.templates, content });
+const render = (content, more = {}) => renderSite({ templates: site.templates, content, config, ...more });
 const tiny = (template, page) =>
   renderSite({
     templates: { layout: '{{sections}}', 'sections/t': template },

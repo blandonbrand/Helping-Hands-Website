@@ -1,0 +1,9 @@
+/* Shows and hides the alert on its own dates, in the pantry's time zone, even if the site hasn't been republished. */
+(function () {
+  var el = document.querySelector('[data-alert]');
+  try {
+    var when = JSON.parse(el.dataset.alert);
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: when.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    el.style.display = (when.from && today < when.from) || (when.until && today > when.until) ? 'none' : '';
+  } catch (e) { /* leave it as it was built */ }
+})();

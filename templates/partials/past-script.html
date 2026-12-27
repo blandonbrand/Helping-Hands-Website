@@ -1,0 +1,5 @@
+/* Takes away anything whose date has passed since the site was last published. */
+(function () {
+  var today = new Intl.DateTimeFormat('en-CA', { timeZone: '{{site.timeZone}}', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  document.querySelectorAll('[data-until]').forEach(function (el) { if (el.dataset.until && el.dataset.until < today) el.remove(); });
+})();

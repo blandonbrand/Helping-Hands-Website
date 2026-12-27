@@ -9,6 +9,8 @@ A fully static site. Content lives in JSON, the design lives in templates, and a
 | Change hours, phone, address, partners | Edit `content/site.json` |
 | Change events, team or needed items | Edit `content/events.json`, `team.json` or `needs.json` |
 | Change the words or photos on a page | Edit `content/pages/<page>.json` |
+| Put up an alert | Edit `content/alert.json` |
+| Change colors, fonts or the logo | Edit `content/design.json` |
 | Build the site into `dist/` | `npm run build` |
 | Run the checks | `npm test` |
 
@@ -23,8 +25,26 @@ Links are `page:get-food`, `phone`, `email`, or a full `https://` address.
 | `content/` | All the words, photos and settings. The only folder a CMS should ever write to, besides new photos in `assets/img/`. |
 | `templates/` | The design: `layout.html`, shared `partials/`, and one file per page section in `sections/`. |
 | `build/engine.mjs` | Turns templates + content into HTML. No file access, so a CMS can reuse it for live previews. |
+| `build/design.mjs` | Works out every tint from the three brand colors, checks they can be read, and does the date math for events and alerts. |
+| `build/layout.mjs` | Pages, sections and page templates. |
 | `build/validate.mjs` | Checks content against `cms.config.json`. An error stops the build, so the live site keeps its last good version. |
 | `cms.config.json` | What can be edited, with labels, limits and field types. |
+
+## Dates
+
+Nothing needs rebuilding when a day passes. Each page carries its own dates and checks them against today in the site's time zone, so an alert, a past event or the fundraiser goes away by itself. With scripts turned off, visitors see what was right when the site was last built.
+
+An event repeats every week, or in the same week every month (a 5th Friday means the last one). Repeating events skip holiday closures.
+
+## Colors
+
+`content/design.json` has three brand colors. The other tints are listed in `cms.config.json` under `design.shades`, each as "like this one, but from that brand color". A tint keeps its own lightness when the brand color changes, so text stays readable. The pairs in `design.readable` must reach a contrast of 4.5 to 1, or the build stops.
+
+## Sections and pages
+
+- `sections.<type>.top` marks a section that opens a page. It always stays first.
+- `sections.<type>.add` marks one people can add, with starter words in `[[double brackets]]`. The build stops while any are left.
+- `pageTemplates` are the starting points for new pages. A page added in the CMS is a file in `content/pages/` with a `label`.
 
 ## Deploying
 
@@ -36,7 +56,6 @@ Cloudflare Workers with static assets, set up in `wrangler.jsonc`. Every push to
 
 ## Not real yet
 
-- The Events calendar is typed in by hand, although the page says it comes from Google Calendar.
 - The pre-register form on Get Food doesn't send anything.
 - The donation amounts are for show. The button opens Zeffy's home page.
 

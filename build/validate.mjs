@@ -4,10 +4,13 @@
  *
  * Returns [{ level: 'error' | 'warning', where, message }]. Errors stop a build.
  */
+import { closestReadable, isHex, unreadable } from './design.mjs';
 import { SiteError, fillTokens, prepare, resolveLink, timeRange } from './engine.mjs';
+import { pagesOf, sectionKeys } from './layout.mjs';
 
 const TYPES = new Set(['text', 'longtext', 'rich', 'image', 'imageFile', 'icon', 'link', 'phone', 'email', 'date', 'time',
-  'number', 'toggle', 'select', 'choices', 'list', 'group', 'id']);
+  'number', 'toggle', 'select', 'choices', 'list', 'group', 'id', 'color', 'font']);
+const STARTER = /\[\[[^\]]*\]\]/;
 const PLACEHOLDER = /\[[A-Z][A-Z :,/·-]*[A-Z\]]|\[[^\]]+\](?!\()/;
 
 /** Problems in the config file itself, in words a developer can act on. */
@@ -31,6 +34,20 @@ export function checkConfig(config) {
   }
   for (const page of config.pages) if (!/^content\/pages\/[a-z0-9-]+\.json$/.test(page.file)) add(page.id, 'Bad page file');
   for (const [type, section] of Object.entries(config.sections)) section.fields.forEach((f) => walk(f, `${type} › ${f.key}`));
+  for (const [type, { add: starter, top, fields }] of Object.entries(config.sections)) {
+    if (starter && top) add(type, 'A section at the top of a page can\'t also be one people add');
+    if (starter) for (const f of fields) if (!(f.key in (starter.starter ?? {}))) add(type, `The starter needs "${f.key}"`);
+  }
+  for (const t of config.pageTemplates ?? []) {
+    if (!config.sections[t.top?.type]?.top) add(`pageTemplates › ${t.id}`, 'Needs a "top" section');
+    for (const type of t.sections) if (!config.sections[type]?.add) add(`pageTemplates › ${t.id}`, `"${type}" isn't a section people can add`);
+  }
+  if (config.design) {
+    const known = new Set(['white', ...Object.keys(config.design.brand), ...Object.keys(config.design.shades ?? {})]);
+    for (const { from } of Object.values(config.design.shades ?? {})) if (!config.design.brand[from]) add('design', `No brand color called "${from}"`);
+    for (const p of config.design.readable ?? []) for (const c of [p.text, p.on]) if (!known.has(c)) add('design', `No color called "${c}"`);
+    if (!config.design.fonts?.length) add('design', 'Needs at least one font pairing');
+  }
   for (const s of config.shortcuts) if (!config.screens.some((x) => x.id === s.screen)) add('shortcuts', `No screen called "${s.screen}"`);
   return problems;
 }
@@ -43,7 +60,7 @@ export function validate({ content, config, images }) {
   const push = (level, where, message) => problems.push({ level, where, message });
   let prepared;
   try {
-    prepared = prepare(content);
+    prepared = prepare(content, { config });
   } catch (error) {
     if (!(error instanceof SiteError)) throw error;
     return [{ level: 'error', where: 'Hours & closures', message: error.message }];
@@ -60,6 +77,7 @@ export function validate({ content, config, images }) {
   const checkText = (value, field, where) => {
     if (typeof value !== 'string') return push('error', where, 'Must be text');
     if (value.length > field.max) push('error', where, `Too long: ${value.length} characters, the limit is ${field.max}`);
+    if (STARTER.test(value)) return push('error', where, 'Replace the starter words first');
     if (PLACEHOLDER.test(value)) push('warning', where, `Still has placeholder text: ${value}`);
     attempt(where, () => fillTokens(value, { tokens }));
     if (field.type === 'rich') {
@@ -70,8 +88,10 @@ export function validate({ content, config, images }) {
   const checkField = (value, field, where, siblings) => {
     if (value === undefined) return push('error', where, 'Missing');
     const empty = value === '' || value === null;
+    // "with" ties a field to another one, like a link to its text: needed when that is filled in, ignored when it isn't.
+    if (field.with && !siblings?.[field.with]) return;
     if (empty) {
-      if (field.type === 'link') push('warning', where, "This link doesn't go anywhere yet");
+      if (field.type === 'link' && !field.required && !field.with) push('warning', where, "This link doesn't go anywhere yet");
       else if (field.required !== false && field.type !== 'toggle') push('error', where, "Can't be empty");
       return;
     }
@@ -94,7 +114,10 @@ export function validate({ content, config, images }) {
         break;
       case 'date':
         if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) push('error', where, `Not a real date: ${value}`);
+        else if (field.after && siblings?.[field.after] && value < siblings[field.after]) push('error', where, "Can't be before the first day");
         break;
+      case 'color': if (!isHex(value)) push('error', where, 'Not a color'); break;
+      case 'font': if (!config.design?.fonts.some((f) => f.id === value)) push('error', where, `"${value}" isn't one of the choices`); break;
       case 'time':
         attempt(where, () => timeRange(value, value));
         if (field.after && value <= siblings[field.after]) push('error', where, 'Must be later than the opening time');
@@ -127,15 +150,33 @@ export function validate({ content, config, images }) {
     if (!data) { push('error', screen.label, `${screen.file} is missing`); continue; }
     screen.fields.forEach((f) => checkField(data[f.key], f, `${screen.label} › ${f.label}`, data));
   }
-  for (const page of config.pages) {
-    const data = content.pages[dataFor(page.file)];
+  for (const page of pagesOf(config, content)) {
+    const data = content.pages[page.id];
     if (!data) { push('error', page.label, `${page.file} is missing`); continue; }
+    if (page.added) checkText(data.label ?? '', { type: 'text', max: 40 }, page.label);
     config.pageFields.forEach((f) => checkField(data[f.key], f, `${page.label} › ${f.label}`, data));
-    data.sections.forEach((section) => {
+    if (!Array.isArray(data.sections) || !data.sections.length) { push('error', page.label, 'This page has nothing on it'); continue; }
+    const keys = sectionKeys(data.sections);
+    if (new Set(keys).size !== keys.length) push('error', page.label, 'Two sections share an ID');
+    if (config.maxSections && data.sections.length > config.maxSections) push('error', page.label, `Can have at most ${config.maxSections} sections`);
+    data.sections.forEach((section, i) => {
+      if (config.maxSections && Boolean(config.sections[section.type]?.top) !== (i === 0)) push('error', page.label, 'The top of the page has to stay first');
       const known = config.sections[section.type];
       if (!known) return push('error', page.label, `Unknown section "${section.type}"`);
       known.fields.forEach((f) => checkField(section[f.key], f, `${page.label} › ${known.label} › ${f.label}`, section));
     });
+  }
+  if (config.design && content.design) {
+    const screen = config.screens.find((s) => s.file === 'content/design.json');
+    const group = screen?.fields.find((f) => f.key === 'colors');
+    const chosen = content.design.colors ?? {};
+    if (Object.values(chosen).every(isHex)) {
+      for (const bad of unreadable(config.design, chosen)) {
+        const better = closestReadable(config.design, chosen, bad.fix);
+        const field = group?.fields.find((f) => f.key === bad.fix);
+        push('error', [screen?.label, group?.label, field?.label].join(' › '), `${bad.label} would be hard to read${better ? `. The closest color that works is ${better.toUpperCase()}` : ''}`);
+      }
+    }
   }
   const ids = site.hours.map((h) => h.id);
   if (new Set(ids).size !== ids.length) push('error', 'Hours & closures', 'Two time slots share an ID');

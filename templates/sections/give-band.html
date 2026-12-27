@@ -1,18 +1,18 @@
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 20px clamp(40px, 5vw, 64px)">
-<div style="background: #163300; color: #FAF6EA; border: 2px solid #1F3315; border-radius: 40px 30px 44px 34px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
-<div style="flex: none; width: 140px; height: 140px; border-radius: 999px; background: #FAF6EA; display: flex; align-items: center; justify-content: center"><img src="assets/img/hearthands.svg" alt="" aria-hidden="true" style="width: 110px; height: 110px; display: block"></div>
+<div style="background: var(--dark); color: var(--paper); border: 2px solid var(--ink); border-radius: 40px 30px 44px 34px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<div style="flex: none; width: 140px; height: 140px; border-radius: 999px; background: var(--paper); display: flex; align-items: center; justify-content: center"><img src="assets/img/hearthands.svg" alt="" aria-hidden="true" style="width: 110px; height: 110px; display: block"></div>
 <div style="flex: 1 1 360px; min-width: 0">
-<div style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #9FE870; line-height: 1">{{s.eyebrow}}</div>
-<h2 style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.05; margin: 8px 0 12px; color: #FFFFFF">{{s.title}}</h2>
+<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--bright); line-height: 1">{{s.eyebrow}}</div>
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: clamp(32px, 3.4vw, 46px); line-height: 1.05; margin: 8px 0 12px; color: #FFFFFF">{{s.title}}</h2>
 <p style="font-size: 18px; line-height: 1.55; margin: 0">{{s.text}}</p>
 </div>
 <div style="flex: 1 1 300px; display: grid; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-{{#each site.giving.amounts as amount}}<button type="button" style="min-height: 56px; border: 2px solid {{#if amount.suggested}}#1F3315{{else}}#FAF6EA{{/if}}; border-radius: 16px; background: {{#if amount.suggested}}#9FE870{{else}}transparent{{/if}}; color: {{#if amount.suggested}}#163300{{else}}#FFFFFF{{/if}}; font: inherit; font-weight: 800; font-size: 20px; cursor: pointer">${{amount.amount}}</button>
+{{#each site.giving.amounts as amount}}<button type="button" style="min-height: 56px; border: 2px solid {{#if amount.suggested}}var(--ink){{else}}var(--paper){{/if}}; border-radius: 16px; background: {{#if amount.suggested}}var(--bright){{else}}transparent{{/if}}; color: {{#if amount.suggested}}var(--dark){{else}}#FFFFFF{{/if}}; font: inherit; font-weight: 800; font-size: 20px; cursor: pointer">${{amount.amount}}</button>
 {{/each}}
 </div>
-<a class="btn" href="get-involved.html" style="min-height: 58px; border-radius: 999px; background: #9FE870; color: #163300; text-decoration: none; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; border: 2px solid #1F3315; box-shadow: 3px 3px 0 #1F3315; transition: all .15s">{{s.buttonLabel}}</a>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: 15px">{{#each s.links as link}}<a class="tlink" href="get-involved.html" style="color: #FAF6EA">{{link}}</a>{{/each}}</div>
+<a class="btn" href="get-involved.html" style="min-height: 58px; border-radius: 999px; background: var(--bright); color: var(--dark); text-decoration: none; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: 15px">{{#each s.links as link}}<a class="tlink" href="get-involved.html" style="color: var(--paper)">{{link}}</a>{{/each}}</div>
 </div>
 </div>
 </section>

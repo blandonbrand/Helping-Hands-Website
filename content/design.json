@@ -1,0 +1,10 @@
+{
+  "colors": {
+    "dark": "#163300",
+    "bright": "#9FE870",
+    "paper": "#FAF6EA"
+  },
+  "fonts": "storybook",
+  "logo": "",
+  "icon": ""
+}

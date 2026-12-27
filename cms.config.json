@@ -3,8 +3,30 @@
   "id": "helping-hands",
   "name": "Helping Hands of Goose Creek",
   "publishing": "needs-approval",
-  "shortcuts": [{"label": "Change hours", "screen": "hours"}, {"label": "Edit events", "screen": "events"}, {"label": "Update needed items", "screen": "needs"}],
+  "shortcuts": [{"label": "Post an alert", "screen": "alert"}, {"label": "Change hours", "screen": "hours"}, {"label": "Edit events", "screen": "events"}, {"label": "Update needed items", "screen": "needs"}],
   "screens": [
+    {
+      "id": "alert",
+      "label": "Alert banner",
+      "file": "content/alert.json",
+      "skipApproval": true,
+      "fields": [
+        {"key": "on", "label": "Show the alert at the top of every page", "type": "toggle"},
+        {"key": "text", "label": "What it says", "type": "longtext", "max": 160, "with": "on"},
+        {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30, "required": false, "help": "Leave empty for no link"},
+        {"key": "link", "label": "Link goes to", "type": "link", "with": "linkLabel"},
+        {"key": "starts", "label": "First day", "type": "date", "required": false, "help": "Leave empty to start right away"},
+        {
+          "key": "ends",
+          "label": "Last day",
+          "type": "date",
+          "required": false,
+          "after": "starts",
+          "help": "It comes down by itself after this day. Leave empty to keep it up."
+        },
+        {"key": "urgent", "label": "Urgent", "type": "toggle", "help": "Red instead of your bright color. Save it for closings and emergencies."}
+      ]
+    },
     {
       "id": "hours",
       "label": "Hours & closures",
@@ -110,41 +132,45 @@
           "type": "group",
           "fields": [
             {"key": "name", "label": "Name", "type": "text", "max": 30},
-            {"key": "date", "label": "Date", "type": "text", "max": 30},
+            {"key": "date", "label": "Date", "type": "date", "required": false, "help": "Leave it empty until you know. The fundraiser comes off the site the day after."},
             {"key": "time", "label": "Time", "type": "text", "max": 30},
             {"key": "location", "label": "Place", "type": "text", "max": 50},
             {"key": "ticketLink", "label": "Ticket link", "type": "link"}
           ]
         },
         {
-          "key": "calendar",
+          "key": "items",
           "label": "Calendar",
-          "type": "group",
+          "type": "list",
+          "itemLabel": "event",
+          "min": 0,
+          "max": 20,
           "fields": [
-            {"key": "month", "label": "Month shown", "type": "text", "max": 20},
+            {"key": "title", "label": "Event", "type": "text", "max": 50},
             {
-              "key": "rows",
-              "label": "Events",
-              "type": "list",
-              "itemLabel": "event",
-              "min": 0,
-              "max": 12,
-              "fields": [
-                {"key": "weekday", "label": "Day", "type": "text", "max": 6},
-                {"key": "day", "label": "Date", "type": "text", "max": 4},
-                {"key": "title", "label": "Event", "type": "text", "max": 50},
-                {"key": "detail", "label": "Time and place", "type": "text", "max": 80},
-                {
-                  "key": "kind",
-                  "label": "Type",
-                  "type": "select",
-                  "options": [
-                    {"value": "Pantry", "label": "Pantry"},
-                    {"value": "Food drive", "label": "Food drive"},
-                    {"value": "Volunteer", "label": "Volunteer"},
-                    {"value": "Fundraiser", "label": "Fundraiser"}
-                  ]
-                }
+              "key": "date",
+              "label": "Date",
+              "type": "date",
+              "required": false,
+              "help": "For something that repeats, the first time it happens. Past dates hide themselves."
+            },
+            {
+              "key": "repeat",
+              "label": "Repeats",
+              "type": "select",
+              "options": [{"value": "no", "label": "Just once"}, {"value": "weekly", "label": "Every week"}, {"value": "monthly", "label": "Same week every month"}],
+              "help": "Repeating events skip your holiday closures."
+            },
+            {"key": "detail", "label": "Time and place", "type": "text", "max": 80},
+            {
+              "key": "kind",
+              "label": "Type",
+              "type": "select",
+              "options": [
+                {"value": "Pantry", "label": "Pantry"},
+                {"value": "Food drive", "label": "Food drive"},
+                {"value": "Volunteer", "label": "Volunteer"},
+                {"value": "Fundraiser", "label": "Fundraiser"}
               ]
             }
           ]
@@ -227,6 +253,45 @@
         {"key": "partnersTitle", "label": "Partners heading", "type": "text", "max": 50},
         {"key": "partners", "label": "Partners", "type": "list", "itemLabel": "partner", "min": 0, "max": 12, "item": {"type": "text", "max": 50}}
       ]
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "file": "content/site.json",
+      "area": "look",
+      "fields": [
+        {
+          "key": "nav",
+          "label": "Menu",
+          "type": "list",
+          "itemLabel": "menu item",
+          "min": 1,
+          "max": 7,
+          "help": "Shown at the top of every page. The Donate button is always there too.",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 16}, {"key": "link", "label": "Goes to", "type": "link", "required": true}]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "label": "Colors, fonts and logo",
+      "file": "content/design.json",
+      "area": "look",
+      "fields": [
+        {
+          "key": "colors",
+          "label": "Colors",
+          "type": "group",
+          "fields": [
+            {"key": "dark", "label": "Dark color", "type": "color", "help": "The bars at the top and bottom, and main buttons"},
+            {"key": "bright", "label": "Bright color", "type": "color", "help": "The Donate button and highlights. Softer tints are made from it"},
+            {"key": "paper", "label": "Background", "type": "color", "help": "Behind everything. Keep it very light"}
+          ]
+        },
+        {"key": "fonts", "label": "Fonts", "type": "font"},
+        {"key": "logo", "label": "Logo", "type": "imageFile", "required": false, "help": "Square works best. Leave empty to use the original."},
+        {"key": "icon", "label": "Browser tab picture", "type": "imageFile", "required": false, "help": "Leave empty to use the logo."}
+      ]
     }
   ],
   "pages": [
@@ -237,13 +302,192 @@
     {"id": "resources", "label": "Resources", "file": "content/pages/resources.json"},
     {"id": "about", "label": "Our story", "file": "content/pages/about.json"}
   ],
+  "pageTemplates": [
+    {
+      "id": "simple",
+      "label": "Simple page",
+      "about": "A heading and some text",
+      "top": {"type": "page-title", "eyebrow": "[[Small heading]]", "title": "{name}", "text": "[[One or two sentences about this page]]"},
+      "sections": ["text-block"]
+    },
+    {
+      "id": "story",
+      "label": "Story with photos",
+      "about": "Text beside a photo, then a row of photos",
+      "top": {"type": "page-title", "eyebrow": "[[Small heading]]", "title": "{name}", "text": "[[One or two sentences about this page]]"},
+      "sections": ["photo-text", "photo-row"]
+    },
+    {
+      "id": "program",
+      "label": "Program or service",
+      "about": "What it is, how it works, and common questions",
+      "top": {"type": "page-title", "eyebrow": "[[Small heading]]", "title": "{name}", "text": "[[One or two sentences about this page]]"},
+      "sections": ["photo-text", "steps", "questions", "suggest"]
+    }
+  ],
+  "maxSections": 14,
+  "design": {
+    "brand": {"dark": "#163300", "bright": "#9FE870", "paper": "#FAF6EA"},
+    "shades": {
+      "ink": {"like": "#1F3315", "from": "dark"},
+      "leaf": {"like": "#2F5711", "from": "dark"},
+      "soft": {"like": "#4A5A3E", "from": "dark"},
+      "seam": {"like": "#3D5A2A", "from": "dark"},
+      "card": {"like": "#FFFEF8", "from": "paper"},
+      "speck": {"like": "#E4E5D0", "from": "paper"},
+      "dash": {"like": "#C9DAB2", "from": "bright"},
+      "mist": {"like": "#E6EFDB", "from": "bright"},
+      "fade": {"like": "#BFD1AE", "from": "bright"},
+      "dots": {"like": "#BFD9A2", "from": "bright"},
+      "tint-1": {"like": "#EEF8E4", "from": "bright"},
+      "tint-2": {"like": "#E4F5D6", "from": "bright"},
+      "tint-3": {"like": "#DCEFC9", "from": "bright"},
+      "tint-4": {"like": "#D7EAC2", "from": "bright"},
+      "tint-5": {"like": "#C8EFA8", "from": "bright"},
+      "swirl": {"like": "#7BC94A", "from": "bright"}
+    },
+    "readable": [
+      {"text": "white", "on": "dark", "fix": "dark", "label": "White words on dark buttons"},
+      {"text": "bright", "on": "dark", "fix": "bright", "label": "Bright words on the dark bars"},
+      {"text": "ink", "on": "bright", "fix": "bright", "label": "Dark words on bright buttons"},
+      {"text": "soft", "on": "paper", "fix": "paper", "label": "Words on the background"},
+      {"text": "leaf", "on": "paper", "fix": "paper", "label": "Small headings and links on the background"},
+      {"text": "fade", "on": "dark", "fix": "dark", "label": "Small print at the bottom"}
+    ],
+    "fonts": [
+      {
+        "id": "storybook",
+        "label": "Storybook",
+        "about": "Warm and rounded. The original.",
+        "heading": "'Young Serif', Georgia, serif",
+        "headingWeight": 400,
+        "body": "Nunito, system-ui, sans-serif",
+        "hand": "Caveat, cursive",
+        "url": "https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+      },
+      {
+        "id": "friendly",
+        "label": "Friendly",
+        "about": "Soft and playful",
+        "heading": "Fredoka, system-ui, sans-serif",
+        "headingWeight": 600,
+        "body": "Nunito, system-ui, sans-serif",
+        "hand": "Caveat, cursive",
+        "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+      },
+      {
+        "id": "classic",
+        "label": "Classic",
+        "about": "Like a good newspaper",
+        "heading": "Lora, Georgia, serif",
+        "headingWeight": 600,
+        "body": "'Source Sans 3', system-ui, sans-serif",
+        "hand": "Caveat, cursive",
+        "url": "https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Source+Sans+3:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+      },
+      {
+        "id": "bold",
+        "label": "Bold",
+        "about": "Clear and modern",
+        "heading": "'Bricolage Grotesque', system-ui, sans-serif",
+        "headingWeight": 700,
+        "body": "'Public Sans', system-ui, sans-serif",
+        "hand": "Caveat, cursive",
+        "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Public+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+      }
+    ]
+  },
   "pageFields": [
     {"key": "title", "label": "Title in Google and browser tabs", "type": "text", "max": 70},
     {"key": "description", "label": "Description in Google and when shared", "type": "longtext", "max": 200}
   ],
   "sections": {
+    "page-title": {
+      "label": "Top of page",
+      "top": true,
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 240}
+      ]
+    },
+    "text-block": {
+      "label": "Text",
+      "add": {
+        "label": "Text",
+        "about": "A heading and paragraphs, with an optional button",
+        "starter": {
+          "eyebrow": "",
+          "title": "[[Your heading]]",
+          "paragraphs": ["[[Write your text here.]]"],
+          "button": {"label": "", "link": ""}
+        }
+      },
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40, "required": false},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {
+          "key": "paragraphs",
+          "label": "Text",
+          "type": "list",
+          "itemLabel": "paragraph",
+          "min": 1,
+          "max": 12,
+          "item": {"type": "rich", "max": 900}
+        },
+        {
+          "key": "button",
+          "label": "Button",
+          "type": "group",
+          "fields": [
+            {"key": "label", "label": "Text", "type": "text", "max": 30, "required": false, "help": "Leave empty for no button"},
+            {"key": "link", "label": "Goes to", "type": "link", "with": "label"}
+          ]
+        }
+      ]
+    },
+    "photo-text": {
+      "label": "Photo with text",
+      "add": {
+        "label": "Photo with text",
+        "about": "A large photo beside a few words",
+        "starter": {
+          "eyebrow": "",
+          "title": "[[Your heading]]",
+          "paragraphs": ["[[Write your text here.]]"],
+          "photo": {"src": "assets/img/photo-1637.jpg", "alt": "Volunteer packing canned food into boxes"},
+          "photoFirst": false,
+          "button": {"label": "", "link": ""}
+        }
+      },
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40, "required": false},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {
+          "key": "paragraphs",
+          "label": "Text",
+          "type": "list",
+          "itemLabel": "paragraph",
+          "min": 1,
+          "max": 12,
+          "item": {"type": "rich", "max": 900}
+        },
+        {"key": "photo", "label": "Photo", "type": "image"},
+        {"key": "photoFirst", "label": "Photo on the left", "type": "toggle"},
+        {
+          "key": "button",
+          "label": "Button",
+          "type": "group",
+          "fields": [
+            {"key": "label", "label": "Text", "type": "text", "max": 30, "required": false, "help": "Leave empty for no button"},
+            {"key": "link", "label": "Goes to", "type": "link", "with": "label"}
+          ]
+        }
+      ]
+    },
     "home-hero": {
       "label": "Top of page",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
         {"key": "titleStart", "label": "Heading", "type": "text", "max": 40},
@@ -304,6 +548,15 @@
     },
     "shelves": {
       "label": "What's on our shelves",
+      "add": {
+        "label": "Pictures with names",
+        "about": "A simple row of drawings",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "items": [{"name": "[[Name]]", "icon": "carrot"}, {"name": "[[Name]]", "icon": "bread"}, {"name": "[[Name]]", "icon": "can"}]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
         {"key": "title", "label": "Heading", "type": "text", "max": 30},
@@ -354,6 +607,19 @@
     },
     "photo-row": {
       "label": "Community photos",
+      "add": {
+        "label": "Photos in a row",
+        "about": "Up to six photos with captions",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "photos": [
+            {"src": "assets/img/photo-1637.jpg", "alt": "Volunteer packing canned food into boxes", "caption": "[[Caption]]"},
+            {"src": "assets/img/photo-1636.jpg", "alt": "Volunteer carrying grocery bags beside a cart", "caption": "[[Caption]]"},
+            {"src": "assets/img/photo-1657.jpg", "alt": "Volunteers unloading a donation truck", "caption": "[[Caption]]"}
+          ]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 50},
@@ -384,6 +650,7 @@
     },
     "page-hero-photo": {
       "label": "Top of page",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "titleStart", "label": "Heading", "type": "text", "max": 40},
@@ -406,6 +673,19 @@
     },
     "steps": {
       "label": "Your first visit",
+      "add": {
+        "label": "Steps",
+        "about": "Numbered steps, in order",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "steps": [
+            {"title": "[[First step]]", "text": "[[What happens]]"},
+            {"title": "[[Second step]]", "text": "[[What happens]]"},
+            {"title": "[[Third step]]", "text": "[[What happens]]"}
+          ]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 30},
@@ -463,7 +743,18 @@
     },
     "questions": {
       "label": "Common questions",
+      "add": {
+        "label": "Questions and answers",
+        "about": "Each answer opens when tapped",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "questions": [{"question": "[[Question]]", "answer": "[[Answer]]"}, {"question": "[[Question]]", "answer": "[[Answer]]"}],
+          "usda": false
+        }
+      },
       "fields": [
+        {"key": "usda", "label": "USDA statement", "type": "toggle", "hidden": true},
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 30},
         {
@@ -479,6 +770,7 @@
     },
     "give-online": {
       "label": "Give online",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 50},
@@ -548,6 +840,7 @@
     },
     "events-hero": {
       "label": "Top of page",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 50},
@@ -607,6 +900,7 @@
     },
     "resources-hero": {
       "label": "Top of page",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
         {"key": "title", "label": "Heading", "type": "text", "max": 60},
@@ -693,6 +987,15 @@
     },
     "suggest": {
       "label": "Suggest a resource",
+      "add": {
+        "label": "Call to action",
+        "about": "One line and one button",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "button": {"label": "[[Button text]]", "link": "phone"}
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
         {"key": "title", "label": "Heading", "type": "text", "max": 40},
@@ -706,6 +1009,7 @@
     },
     "story-hero": {
       "label": "Top of page",
+      "top": true,
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 80},
@@ -728,6 +1032,18 @@
     },
     "numbers": {
       "label": "By the numbers",
+      "add": {
+        "label": "Big numbers",
+        "about": "Facts that stand out, on a dark band",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "stats": [
+            {"icon": "family", "number": "[[000]]", "label": "[[What it counts]]"},
+            {"icon": "basket", "number": "[[000]]", "label": "[[What it counts]]"},
+            {"icon": "hearthands", "number": "[[000]]", "label": "[[What it counts]]"}
+          ]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {
@@ -747,6 +1063,20 @@
     },
     "reasons": {
       "label": "The need",
+      "add": {
+        "label": "Reasons",
+        "about": "A short introduction and a few cards",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "text": "[[A sentence or two to introduce these]]",
+          "reasons": [
+            {"title": "[[Reason]]", "text": "[[Why it matters]]", "icon": "house"},
+            {"title": "[[Reason]]", "text": "[[Why it matters]]", "icon": "family"},
+            {"title": "[[Reason]]", "text": "[[Why it matters]]", "icon": "hug"}
+          ]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 60},
@@ -788,6 +1118,19 @@
     },
     "carry-out": {
       "label": "Help us carry out the plan",
+      "add": {
+        "label": "Picture buttons",
+        "about": "A row of cards that each go somewhere",
+        "starter": {
+          "eyebrow": "[[Small heading]]",
+          "title": "[[Your heading]]",
+          "ways": [
+            {"link": "page:get-food", "icon": "cart", "label": "[[Button text]]"},
+            {"link": "page:get-involved", "icon": "hearthands", "label": "[[Button text]]"},
+            {"link": "page:events", "icon": "calendar", "label": "[[Button text]]"}
+          ]
+        }
+      },
       "fields": [
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
         {"key": "title", "label": "Heading", "type": "text", "max": 40},
@@ -902,5 +1245,5 @@
     "truck"
   ],
   "images": {"folder": "assets/img", "maxWidth": 1600},
-  "managedByDeveloper": ["content/site.json: name, timeZone, calendarUrl, calendarAddUrl, nav", "content/pages/*.json: section type, giveForm"]
+  "managedByDeveloper": ["content/site.json: name, timeZone, calendarUrl, calendarAddUrl", "content/pages/*.json: giveForm"]
 }
