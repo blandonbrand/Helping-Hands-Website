@@ -119,7 +119,7 @@ test('bad edits are caught with a plain-English message', () => {
     [(c) => { c.pages.home.sections[0].titleStart = 'x'.repeat(200); }, /Too long/],
     [(c) => { c.pages.home.sections[0].photo.src = '../../etc/passwd'; }, /Not an allowed image/],
     [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/x.svg'; }, /Not an allowed image/],
-    [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/gone.jpg'; }, /Image not found/],
+    [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/gone.jpg'; }, /photo is missing/],
     [(c) => { c.pages.home.sections[0].photo.alt = ''; }, /Can't be empty/],
     [(c) => { c.pages.home.sections[3].items[0].icon = '../logo'; }, /Unknown picture/],
     [(c) => { c.needs.items = Array(20).fill('Soup'); }, /at most 8/],

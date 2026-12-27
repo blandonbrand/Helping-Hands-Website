@@ -79,7 +79,7 @@ export function validate({ content, config, images }) {
   const checkText = (value, field, where) => {
     if (typeof value !== 'string') return push('error', where, 'Must be text');
     if (value.length > field.max) push('error', where, `Too long: ${value.length} characters, the limit is ${field.max}`);
-    if (STARTER.test(value)) return push('error', where, 'Replace the starter words first');
+    if (STARTER.test(value)) return push('error', where, 'Fill this in first');
     if (PLACEHOLDER.test(value)) push('warning', where, `Still has placeholder text: ${value}`);
     attempt(where, () => fillTokens(value, { tokens }));
     if (field.type === 'rich') {
@@ -104,7 +104,7 @@ export function validate({ content, config, images }) {
         break;
       case 'imageFile':
         if (!/^assets\/img\/[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp|avif)$/.test(value)) push('error', where, `Not an allowed image: ${value}`);
-        else if (images && !images.includes(value)) push('error', where, `Image not found: ${value}`);
+        else if (images && !images.includes(value)) push('error', where, `This photo is missing: ${value}`);
         break;
       case 'icon': if (!config.icons.includes(value)) push('error', where, `Unknown picture: ${value}`); break;
       case 'phone': if (!/^1?\d{10}$/.test(String(value).replace(/\D/g, ''))) push('error', where, 'Needs a 10-digit US phone number'); break;
@@ -175,7 +175,9 @@ export function validate({ content, config, images }) {
     const group = screen?.fields.find((f) => f.key === 'colors');
     const chosen = content.design.colors ?? {};
     if (Object.values(chosen).every(isHex)) {
-      for (const bad of unreadable(config.design, chosen)) {
+      // One problem per color, however many places it would be hard to read.
+      const found = new Map(unreadable(config.design, chosen).reverse().map((p) => [p.fix, p]));
+      for (const bad of found.values()) {
         const better = closestReadable(config.design, chosen, bad.fix);
         const field = group?.fields.find((f) => f.key === bad.fix);
         push('error', [screen?.label, group?.label, field?.label].join(' › '), `${bad.label} would be hard to read${better ? `. The closest color that works is ${better.toUpperCase()}` : ''}`);

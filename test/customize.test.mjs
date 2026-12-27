@@ -139,7 +139,7 @@ test('every block people can add works once its starter words are replaced, and 
   for (const type of addable) {
     const content = copy();
     content.pages.about = applyOutline(config, content.pages.about, [...readOutline(content.pages.about), { id: 'new-1', type, hidden: false }]);
-    assert.ok(errorsIn(content).every((e) => /Replace the starter words first/.test(e)) && errorsIn(content).length, type);
+    assert.ok(errorsIn(content).every((e) => /Fill this in first/.test(e)) && errorsIn(content).length, type);
     content.pages.about.sections[7] = finish(content.pages.about.sections[7]);
     assert.deepEqual(errorsIn(content), [], type);
     assert.match(render(content)['about.html'], /Real words/, type);
@@ -150,7 +150,7 @@ test('every page template makes a working page', () => {
   for (const { id } of config.pageTemplates) {
     const content = copy();
     content.pages['open-house'] = newPage(config, content.site.name, { label: 'Open house', template: id });
-    assert.ok(errorsIn(content).every((e) => /^Open house › .*Replace the starter words first$/.test(e)), errorsIn(content).join('\n'));
+    assert.ok(errorsIn(content).every((e) => /^Open house › .*Fill this in first$/.test(e)), errorsIn(content).join('\n'));
     content.site.nav.push({ label: 'Open house', link: 'page:open-house' });
     const files = render(content);
     assert.match(files['open-house.html'], /<title>Open house — Helping Hands of Goose Creek<\/title>/);
