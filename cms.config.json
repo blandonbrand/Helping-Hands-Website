@@ -13,18 +13,19 @@
       "fields": [
         {"key": "on", "label": "Show the alert at the top of every page", "type": "toggle"},
         {"key": "text", "label": "What it says", "type": "longtext", "max": 160, "with": "on"},
-        {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30, "required": false, "help": "Leave empty for no link"},
+        {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30, "with": "on", "required": false, "help": "Leave empty for no link"},
         {"key": "link", "label": "Link goes to", "type": "link", "with": "linkLabel"},
-        {"key": "starts", "label": "First day", "type": "date", "required": false, "help": "Leave empty to start right away"},
+        {"key": "starts", "label": "First day", "type": "date", "with": "on", "required": false, "help": "Leave empty to start right away"},
         {
           "key": "ends",
           "label": "Last day",
           "type": "date",
+          "with": "on",
           "required": false,
           "after": "starts",
           "help": "It comes down by itself after this day. Leave empty to keep it up."
         },
-        {"key": "urgent", "label": "Urgent", "type": "toggle", "help": "Red instead of your bright color. Save it for closings and emergencies."}
+        {"key": "urgent", "label": "Urgent", "type": "toggle", "with": "on", "help": "Red instead of your bright color. Save it for closings and emergencies."}
       ]
     },
     {

@@ -6,7 +6,7 @@
  */
 import { closestReadable, isHex, unreadable } from './design.mjs';
 import { SiteError, fillTokens, prepare, resolveLink, timeRange } from './engine.mjs';
-import { pagesOf, sectionKeys } from './layout.mjs';
+import { isInUse, pagesOf, sectionKeys, sectionNames } from './layout.mjs';
 
 const TYPES = new Set(['text', 'longtext', 'rich', 'image', 'imageFile', 'icon', 'link', 'phone', 'email', 'date', 'time',
   'number', 'toggle', 'select', 'choices', 'list', 'group', 'id', 'color', 'font']);
@@ -17,23 +17,24 @@ const PLACEHOLDER = /\[[A-Z][A-Z :,/·-]*[A-Z\]]|\[[^\]]+\](?!\()/;
 export function checkConfig(config) {
   const problems = [];
   const add = (where, message) => problems.push({ level: 'error', where: `cms.config.json › ${where}`, message });
-  const walk = (field, where) => {
+  const walk = (field, where, fields = []) => {
     if (!TYPES.has(field.type)) return add(where, `Unknown field type "${field.type}"`);
+    if (field.with && !fields.some((f) => f.key === field.with)) add(where, `"with" points to "${field.with}", which isn't beside it`);
     if (['text', 'longtext', 'rich'].includes(field.type) && !(field.max > 0)) add(where, 'Text fields need a "max" length');
     if (['select', 'choices'].includes(field.type) && !field.options?.length) add(where, 'Needs "options"');
     if (field.type === 'group' && !field.fields) add(where, 'Groups need "fields"');
     if (field.type === 'list' && !field.fields && !field.item) add(where, 'Lists need "fields" or "item"');
-    field.fields?.forEach((f) => walk(f, `${where} › ${f.key}`));
+    field.fields?.forEach((f) => walk(f, `${where} › ${f.key}`, field.fields));
     if (field.item) walk(field.item, `${where} › item`);
   };
   if (config.version !== 1) add('version', 'Must be 1');
   if (!['direct', 'needs-approval'].includes(config.publishing)) add('publishing', 'Must be "direct" or "needs-approval"');
   for (const screen of config.screens) {
     if (!/^content\/[a-z0-9/-]+\.json$/.test(screen.file)) add(screen.id, `"${screen.file}" isn't a file inside content/`);
-    screen.fields.forEach((f) => walk(f, `${screen.id} › ${f.key}`));
+    screen.fields.forEach((f) => walk(f, `${screen.id} › ${f.key}`, screen.fields));
   }
   for (const page of config.pages) if (!/^content\/pages\/[a-z0-9-]+\.json$/.test(page.file)) add(page.id, 'Bad page file');
-  for (const [type, section] of Object.entries(config.sections)) section.fields.forEach((f) => walk(f, `${type} › ${f.key}`));
+  for (const [type, section] of Object.entries(config.sections)) section.fields.forEach((f) => walk(f, `${type} › ${f.key}`, section.fields));
   for (const [type, { add: starter, top, fields }] of Object.entries(config.sections)) {
     if (starter && top) add(type, 'A section at the top of a page can\'t also be one people add');
     if (starter) for (const f of fields) if (!(f.key in (starter.starter ?? {}))) add(type, `The starter needs "${f.key}"`);
@@ -74,6 +75,7 @@ export function validate({ content, config, images }) {
     }
   };
 
+  const checkAll = (fields, data, where) => fields.forEach((f) => { if (isInUse(f, fields, data)) checkField(data?.[f.key], f, `${where} › ${f.label}`, data); });
   const checkText = (value, field, where) => {
     if (typeof value !== 'string') return push('error', where, 'Must be text');
     if (value.length > field.max) push('error', where, `Too long: ${value.length} characters, the limit is ${field.max}`);
@@ -88,8 +90,6 @@ export function validate({ content, config, images }) {
   const checkField = (value, field, where, siblings) => {
     if (value === undefined) return push('error', where, 'Missing');
     const empty = value === '' || value === null;
-    // "with" ties a field to another one, like a link to its text: needed when that is filled in, ignored when it isn't.
-    if (field.with && !siblings?.[field.with]) return;
     if (empty) {
       if (field.type === 'link' && !field.required && !field.with) push('warning', where, "This link doesn't go anywhere yet");
       else if (field.required !== false && field.type !== 'toggle') push('error', where, "Can't be empty");
@@ -130,7 +130,7 @@ export function validate({ content, config, images }) {
         else for (const v of value) if (!field.options.some((o) => o.value === v)) push('error', where, `"${v}" isn't one of the choices`);
         break;
       case 'id': if (!/^[a-z][a-z0-9-]*$/.test(value)) push('error', where, 'Bad ID'); break;
-      case 'group': field.fields.forEach((f) => checkField(value[f.key], f, `${where} › ${f.label}`, value)); break;
+      case 'group': checkAll(field.fields, value, where); break;
       case 'list':
         if (!Array.isArray(value)) return push('error', where, 'Must be a list');
         if (value.length < field.min) push('error', where, `Needs at least ${field.min}`);
@@ -138,7 +138,7 @@ export function validate({ content, config, images }) {
         value.forEach((item, i) => {
           const at = `${where} › ${field.itemLabel} ${i + 1}`;
           if (field.item) checkField(item, field.item, at);
-          else field.fields.forEach((f) => checkField(item?.[f.key], f, `${at} › ${f.label}`, item));
+          else checkAll(field.fields, item, at);
         });
         break;
     }
@@ -148,22 +148,26 @@ export function validate({ content, config, images }) {
   for (const screen of config.screens) {
     const data = content[dataFor(screen.file)];
     if (!data) { push('error', screen.label, `${screen.file} is missing`); continue; }
-    screen.fields.forEach((f) => checkField(data[f.key], f, `${screen.label} › ${f.label}`, data));
+    checkAll(screen.fields, data, screen.label);
   }
+  const called = new Set();
   for (const page of pagesOf(config, content)) {
+    if (called.has(page.label.toLowerCase())) push('error', page.label, 'Two pages have this name');
+    called.add(page.label.toLowerCase());
     const data = content.pages[page.id];
     if (!data) { push('error', page.label, `${page.file} is missing`); continue; }
-    if (page.added) checkText(data.label ?? '', { type: 'text', max: 40 }, page.label);
-    config.pageFields.forEach((f) => checkField(data[f.key], f, `${page.label} › ${f.label}`, data));
+    if (page.added) checkField(data.label ?? '', { type: 'text', max: 40 }, `${page.label} › Page name`);
+    checkAll(config.pageFields, data, page.label);
     if (!Array.isArray(data.sections) || !data.sections.length) { push('error', page.label, 'This page has nothing on it'); continue; }
     const keys = sectionKeys(data.sections);
+    const names = sectionNames(config, data.sections);
     if (new Set(keys).size !== keys.length) push('error', page.label, 'Two sections share an ID');
     if (config.maxSections && data.sections.length > config.maxSections) push('error', page.label, `Can have at most ${config.maxSections} sections`);
     data.sections.forEach((section, i) => {
       if (config.maxSections && Boolean(config.sections[section.type]?.top) !== (i === 0)) push('error', page.label, 'The top of the page has to stay first');
       const known = config.sections[section.type];
       if (!known) return push('error', page.label, `Unknown section "${section.type}"`);
-      known.fields.forEach((f) => checkField(section[f.key], f, `${page.label} › ${known.label} › ${f.label}`, section));
+      checkAll(known.fields, section, `${page.label} › ${names[i]}`);
     });
   }
   if (config.design && content.design) {

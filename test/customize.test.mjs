@@ -5,7 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { closestReadable, contrast, fallsOn, palette, shade, toHex, toLch, unreadable, upcoming } from '../build/design.mjs';
 import { renderSite } from '../build/engine.mjs';
-import { applyOutline, newPage, pagesOf, readOutline, sectionKeys } from '../build/layout.mjs';
+import { applyOutline, isInUse, newPage, newSection, pagesOf, readOutline, sectionKeys, sectionNames } from '../build/layout.mjs';
 import { loadSite } from '../build/load.mjs';
 import { validate } from '../build/validate.mjs';
 
@@ -159,6 +159,25 @@ test('every page template makes a working page', () => {
   }
 });
 
+test('sections of the same kind get their own names, so a mistake points at the right one', () => {
+  const content = copy();
+  const page = content.pages.about;
+  page.sections.push(newSection(config, 'steps', 'new-a'), newSection(config, 'steps', 'new-b'));
+  assert.deepEqual(sectionNames(config, page.sections).slice(-2), ['Steps', 'Steps 2']);
+  assert.ok(sectionNames(config, content.pages['get-food'].sections).includes('Your first visit'), "the site's own sections keep their own names");
+  const found = errorsIn(content);
+  assert.ok(found.some((e) => e.startsWith('Our story › Steps 2 › ')) && found.some((e) => e.startsWith('Our story › Steps › ')));
+});
+
+test('a field that depends on another is ignored, all the way down, until it is needed', () => {
+  const { fields } = config.screens.find((s) => s.id === 'alert');
+  const link = fields.find((f) => f.key === 'link');
+  assert.equal(isInUse(link, fields, { on: true, linkLabel: 'Details' }), true);
+  assert.equal(isInUse(link, fields, { on: true, linkLabel: '' }), false);
+  assert.equal(isInUse(link, fields, { on: false, linkLabel: 'Details' }), false);
+  assert.deepEqual(errorsIn(alertOn({ on: false, linkLabel: 'Details', text: '' })), []);
+});
+
 test('the layout rules hold', () => {
   const broken = (edit) => { const c = copy(); edit(c); return errorsIn(c).join('\n'); };
   assert.match(broken((c) => c.pages.home.sections.reverse()), /The top of the page has to stay first/);
@@ -166,4 +185,7 @@ test('the layout rules hold', () => {
   assert.match(broken((c) => c.pages.home.sections.push({ ...c.pages.home.sections[3], id: 'shelves' })), /share an ID/);
   assert.match(broken((c) => { c.site.nav[0].link = 'page:gone'; }), /page that doesn't exist/);
   assert.match(broken((c) => { c.site.nav[0].link = ''; }), /Can't be empty/);
+  const twin = (label) => (c) => { c.pages.x = { ...newPage(config, 'x', { label: 'Any', template: 'simple' }), label }; };
+  assert.match(broken(twin('our STORY')), /our STORY: Two pages have this name/);
+  assert.match(broken(twin('')), /Page name: Can't be empty/);
 });
