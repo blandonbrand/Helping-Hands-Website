@@ -27,6 +27,7 @@ Links are `page:get-food`, `phone`, `email`, or a full `https://` address.
 | `build/engine.mjs` | Turns templates + content into HTML. No file access, so a CMS can reuse it for live previews. |
 | `build/design.mjs` | Works out every tint from the three brand colors, checks they can be read, and does the date math for events and alerts. |
 | `build/layout.mjs` | Pages, sections and page templates. |
+| `build/text.mjs` | Styled words: reads and writes the marks below, and makes their CSS. |
 | `build/validate.mjs` | Checks content against `cms.config.json`. An error stops the build, so the live site keeps its last good version. |
 | `cms.config.json` | What can be edited, with labels, limits and field types. |
 
@@ -39,6 +40,21 @@ An event repeats every week, or in the same week every month (a 5th Friday means
 ## Colors
 
 `content/design.json` has three brand colors. The other tints are listed in `cms.config.json` under `design.shades`, each as "like this one, but from that brand color". A tint keeps its own lightness when the brand color changes, so text stays readable. The pairs in `design.readable` must reach a contrast of 4.5 to 1, or the build stops.
+
+## Styled words
+
+Any text in a page's sections can carry a little styling. It stays one plain string:
+
+| Write | Get |
+| --- | --- |
+| `**bold**`, `*italic*` | bold, italic |
+| `[our events](page:events)` | a link |
+| `[today only](color:marker)` | a color for just those words |
+| `::large hand::Come and eat` | a size, font or color for the whole text. Only at the very start. |
+
+The names come from `design.text` in `cms.config.json`. A name that isn't listed there stops the build. Sizes are multiples of the design's own size, with a smaller step for phones. Colors and fonts follow the brand settings. Length limits count only the words.
+
+`renderSite({ …, marks: true })` is for the CMS: it notes on each piece of the page which content it came from, so people can click it to edit it. The real build never does this.
 
 ## Sections and pages
 

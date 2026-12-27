@@ -34,7 +34,7 @@ test('joins neighbors that look the same, and keeps characters from being mistak
 test('styling shows up on the page by name, and everything else stays escaped', () => {
   const page = html('::large hand::Fresh [food](color:leaf) & **more** <b>x</b>');
   assert.match(page, /<span class="t-large t-hand">Fresh <span class="t-leaf">food<\/span> &amp; <strong>more<\/strong> &lt;b&gt;x&lt;\/b&gt;<\/span>/);
-  assert.match(page, /\.t-large\{font-size:1\.25em;overflow-wrap:break-word\}/);
+  assert.match(page, /\.t-large\{font-size:1\.25em;overflow-wrap:break-word;white-space:normal\}/);
   assert.match(page, /\.t-marker\{color:var\(--ink\);background:var\(--bright\)/);
 });
 
