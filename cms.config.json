@@ -355,6 +355,22 @@
       {"text": "leaf", "on": "paper", "fix": "paper", "label": "Small headings and links on the background"},
       {"text": "fade", "on": "dark", "fix": "dark", "label": "Small print at the bottom"}
     ],
+    "text": {
+      "sizes": [
+        {"id": "small", "label": "Small", "scale": 0.82, "phone": 0.88},
+        {"id": "large", "label": "Large", "scale": 1.25, "phone": 1.14},
+        {"id": "huge", "label": "Extra large", "scale": 1.55, "phone": 1.25}
+      ],
+      "fonts": [{"id": "head", "label": "Heading font"}, {"id": "body", "label": "Plain font"}, {"id": "hand", "label": "Handwriting"}],
+      "colors": [
+        {"id": "ink", "label": "Darkest", "text": "ink"},
+        {"id": "leaf", "label": "Deep", "text": "leaf"},
+        {"id": "soft", "label": "Soft", "text": "soft"},
+        {"id": "white", "label": "White", "text": "white"},
+        {"id": "bright", "label": "Bright", "text": "bright"},
+        {"id": "marker", "label": "Highlighter", "text": "ink", "behind": "bright"}
+      ]
+    },
     "fonts": [
       {
         "id": "storybook",

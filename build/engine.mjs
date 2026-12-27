@@ -6,9 +6,9 @@
  * Cloudflare Worker, so a preview is always exactly what gets published.
  *
  * Template tags
- *   {{path}}                     text, always escaped, {tokens} filled in
- *   {{lines path}}               text, line breaks become <br>
- *   {{rich path}}                **bold**, *italic* and [links](url) only
+ *   {{path}}                     text, always escaped, {tokens} filled in. In a section it can carry styling (text.mjs)
+ *   {{lines path}}               the same, and line breaks become <br>
+ *   {{rich path}}                the same, wherever it is
  *   {{href path}}                a checked link: page:slug, phone, email or a URL
  *   {{json path}}                data for a script, safe inside an attribute
  *   {{first path}}               first word only
@@ -22,6 +22,8 @@
  */
 
 import { dateWords, isDate, prepareDesign, todayIn, upcoming } from './design.mjs';
+import { sectionKeys } from './layout.mjs';
+import { plainText, readText, styleNames } from './text.mjs';
 
 export class SiteError extends Error {
   constructor(message, where) {
@@ -43,6 +45,8 @@ export function parse(source, name = 'template') {
   let inTag = false;
 
   // Track whether we are between < and >, so attribute values escape quotes too.
+  // Inside these, markup would show up as words, so the CMS can't mark where text came from.
+  const wordless = (upTo) => { const last = [...source.slice(0, upTo).matchAll(/<(\/?)(title|style|script|textarea|option|svg)\b/gi)].at(-1); return Boolean(last && !last[1]); };
   const text = (chunk) => {
     if (!chunk) return;
     top().out.push({ type: 'text', value: chunk });
@@ -92,7 +96,7 @@ export function parse(source, name = 'template') {
       const parts = tag.split(/\s+/);
       const filter = parts.length > 1 ? parts[0] : 'text';
       if (parts.length > 2 || !FILTERS[filter]) throw new SiteError(`Can't read tag {{${tag}}}`, name);
-      top().out.push({ type: 'value', filter, path: parts[parts.length - 1], inTag });
+      top().out.push({ type: 'value', filter, path: parts[parts.length - 1], inTag, bare: inTag || wordless(match.index) });
     }
   }
   text(source.slice(last));
@@ -127,21 +131,28 @@ export function resolveLink(link, site, pages = []) {
   return value;
 }
 
-function richText(value, env) {
-  const inline = (text) =>
-    text
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+/** Styled text as HTML. "marks" adds what the CMS needs to read it back. */
+export function textHtml(value, env, { lines = false, marks = false } = {}) {
+  const { look, runs } = readText(value);
+  const names = env.styles;
+  const known = (name) => { if (!names.has(name)) throw new SiteError(`Text uses a style that doesn't exist: ${name}`); return `t-${name}`; };
   let out = '';
-  let last = 0;
-  const source = fillTokens(value, env);
-  for (const m of source.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
-    out += inline(escapeHtml(source.slice(last, m.index)));
-    const href = escapeHtml(resolveLink(m[2], env.root.site, env.pages), true);
-    out += `<a href="${href}">${inline(escapeHtml(m[1]))}</a>`;
-    last = m.index + m[0].length;
+  let open = null;
+  const close = () => { if (open) out += open.link === undefined ? '</span>' : '</a>'; open = null; };
+  for (const run of runs) {
+    if (open && (open.link !== run.link || open.color !== run.color)) close();
+    if (!open && run.link !== undefined) out += `<a href="${escapeHtml(resolveLink(run.link, env.root.site, env.pages), true)}"${marks ? ` data-link="${escapeHtml(run.link, true)}"` : ''}>`;
+    else if (!open && run.color !== undefined) out += `<span class="${known(run.color)}"${marks ? ` data-color="${run.color}"` : ''}>`;
+    if (run.link !== undefined || run.color !== undefined) open = run;
+    let words = escapeHtml(run.token ? fillTokens(run.text, env) : run.text);
+    if (lines) words = words.replace(/\r?\n/g, '<br>');
+    if (marks && run.token) words = `<span data-token="${run.token}" contenteditable="false">${words}</span>`;
+    if (run.bold) words = `<strong>${words}</strong>`;
+    if (run.italic) words = `<em>${words}</em>`;
+    out += words;
   }
-  return out + inline(escapeHtml(source.slice(last)));
+  close();
+  return look.length ? `<span class="${look.map(known).join(' ')}">${out}</span>` : out;
 }
 
 /** Fills {phone}, {email}, {street}, {hours} and {hours.<id>} inside any text. */
@@ -153,11 +164,14 @@ export function fillTokens(value, env) {
   });
 }
 
+/** Words that can carry styling: rich text anywhere, and any text in a section on a site that has styles to pick from. */
+const canStyle = (filter, env, at) => filter === 'rich' || ((filter === 'text' || filter === 'lines') && env.styles.size > 0 && at?.includes('#sections/'));
+
 const FILTERS = {
   text: (v, env, inTag) => escapeHtml(fillTokens(v, env), inTag),
   first: (v, env, inTag) => escapeHtml(String(v).trim().split(/\s+/)[0], inTag),
   lines: (v, env, inTag) => escapeHtml(fillTokens(v, env), inTag).replace(/\r?\n/g, '<br>'),
-  rich: (v, env) => richText(v, env),
+  rich: (v, env) => textHtml(v, env),
   href: (v, env) => escapeHtml(resolveLink(v, env.root.site, env.pages), true),
   json: (v) => escapeHtml(JSON.stringify(v), true),
   longdate: (v) => {
@@ -178,6 +192,13 @@ function lookup(path, env) {
   return value;
 }
 
+/** Where a value lives in the site's files, in the CMS's own words: "content/pages/home.json#sections/photo-row/photos/2/alt". */
+function addressOf(path, env) {
+  const [name, ...rest] = path.split('.');
+  const at = env.at[name];
+  return at === undefined ? null : rest.length ? `${at}${at.endsWith('#') ? '' : '/'}${rest.join('/')}` : at;
+}
+
 const isOn = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
 
 function renderNodes(nodes, env) {
@@ -188,7 +209,14 @@ function renderNodes(nodes, env) {
       case 'value': {
         const value = lookup(node.path, env);
         if (value === undefined || value === null) throw new SiteError(`Missing content: ${node.path}`, env.where);
-        out += FILTERS[node.filter](value, env, node.inTag);
+        const at = addressOf(node.path, env);
+        const styled = canStyle(node.filter, env, at);
+        const lines = node.filter === 'lines';
+        const html = styled && !node.inTag ? textHtml(value, env, { lines, marks: env.marks && !node.bare }) : FILTERS[node.filter](styled ? plainText(value) : value, env, node.inTag);
+        if (!env.marks || !at) out += html;
+        else if (node.inTag) out += `\u0001${at}\u0002${html}`;
+        else if (node.bare || !['text', 'lines', 'rich'].includes(node.filter)) out += html;
+        else out += `<span data-at="${escapeHtml(at, true)}">${html}</span>`;
         break;
       }
       case 'cycle': {
@@ -209,16 +237,18 @@ function renderNodes(nodes, env) {
         list.forEach((item, index) => {
           const scope = Object.assign(Object.create(env.scope), { [node.as]: item });
           const loop = { index, number: index + 1, first: index === 0, last: index === list.length - 1 };
-          out += renderNodes(node.body, { ...env, scope, loop });
+          const at = addressOf(node.path, env);
+          out += renderNodes(node.body, { ...env, scope, loop, at: { ...env.at, [node.as]: at ? `${at}/${index}` : undefined } });
         });
         break;
       }
       case 'partial': out += renderTemplate(`partials/${node.name}`, env); break;
       case 'sections':
-        for (const section of env.root.page.sections) {
+        for (const [i, key] of sectionKeys(env.root.page.sections).entries()) {
+          const section = env.root.page.sections[i];
           if (section.hidden) continue;
           const scope = Object.assign(Object.create(env.scope), { s: section });
-          out += renderTemplate(`sections/${section.type}`, { ...env, scope, loop: null }).trimEnd() + '\n\n';
+          out += renderTemplate(`sections/${section.type}`, { ...env, scope, loop: null, at: { ...env.at, s: `content/pages/${env.root.page.slug}.json#sections/${key}` } }).trimEnd() + '\n\n';
         }
         break;
     }
@@ -292,25 +322,36 @@ export function prepare(content, { config, now } = {}) {
   return { site, tokens, events: prepareEvents(content.events, site, today), alert: prepareAlert(content.alert, site, today), design: prepareDesign(config?.design, content.design) };
 }
 
+/** Moves the notes left inside a tag's attributes into an attribute of their own. */
+const noteTags = (html) => html.replace(/<([a-z][a-z0-9-]*)([^<>]*\u0001[^<>]*)>/gi, (_, name, rest) => {
+  const from = [...rest.matchAll(/\u0001([^\u0002]*)\u0002/g)].map((m) => m[1]);
+  return `<${name} data-in="${escapeHtml([...new Set(from)].join(' '), true)}"${rest.replace(/\u0001[^\u0002]*\u0002/g, '')}>`;
+}).replace(/\u0001[^\u0002]*\u0002/g, '');
+
 /* ---------- public API ---------- */
 
 /**
  * content: { site, pages: { slug: page }, ...shared }. config: the site's cms.config.json.
- * Returns { "file.html": html }.
+ * Returns { "file.html": html }. "marks" is for the CMS only: it notes on each piece of the
+ * page which content it came from, as data-at on words and data-in on tags.
  */
-export function renderSite({ templates, content, config, now }, only) {
+export function renderSite({ templates, content, config, now, marks = false }, only) {
   const { site, tokens, events, alert, design } = prepare(content, { config, now });
   const { pages, ...shared } = content;
   const slugs = Object.keys(pages);
   const cache = {};
   const files = {};
+  const styles = styleNames(config?.design);
+  // Pages and design are left out: they fill the head of the page, not what visitors read.
+  const at = Object.fromEntries(['site', ...Object.keys(shared)].filter((k) => k !== 'design').map((k) => [k, `content/${k}.json#`]));
   for (const slug of only ? [only] : slugs) {
     const page = pages[slug];
     if (!page) throw new SiteError(`There is no page called ${slug}`);
     const nav = site.nav.map((item) => ({ ...item, active: item.link === `page:${slug}` }));
     const root = { ...shared, ...(events ? { events } : {}), alert, design, site: { ...site, nav }, page: { ...page, slug } };
-    const env = { root, scope: root, templates, tokens, pages: slugs, cache, loop: null, where: slug };
-    files[slug === 'home' ? 'index.html' : `${slug}.html`] = renderTemplate('layout', env);
+    const env = { root, scope: root, templates, tokens, pages: slugs, cache, loop: null, where: slug, styles, marks, at };
+    const html = renderTemplate('layout', env);
+    files[slug === 'home' ? 'index.html' : `${slug}.html`] = marks ? noteTags(html) : html;
   }
   return files;
 }
