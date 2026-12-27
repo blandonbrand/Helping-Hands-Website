@@ -1,42 +1,39 @@
 {
   "fundraiser": {
     "name": "Empty Bowls",
-    "date": "[DATE]",
+    "date": "",
     "time": "[TIME]",
     "location": "[LOCATION]",
     "ticketLink": "page:events"
   },
-  "calendar": {
-    "month": "January 2027",
-    "rows": [
-      {
-        "weekday": "thu",
-        "day": "[DD]",
-        "title": "Thursday Evening Pantry",
-        "detail": "{hours.thursday} · {street}",
-        "kind": "Pantry"
-      },
-      {
-        "weekday": "sat",
-        "day": "[DD]",
-        "title": "3rd Saturday Pantry",
-        "detail": "{hours.saturday} · {street}",
-        "kind": "Pantry"
-      },
-      {
-        "weekday": "[day]",
-        "day": "[DD]",
-        "title": "[Community food drive]",
-        "detail": "[TIME · LOCATION]",
-        "kind": "Food drive"
-      },
-      {
-        "weekday": "[day]",
-        "day": "[DD]",
-        "title": "[Volunteer orientation]",
-        "detail": "[TIME · LOCATION]",
-        "kind": "Volunteer"
-      }
-    ]
-  }
+  "items": [
+    {
+      "title": "Thursday Evening Pantry",
+      "date": "2027-01-07",
+      "repeat": "weekly",
+      "detail": "{hours.thursday} · {street}",
+      "kind": "Pantry"
+    },
+    {
+      "title": "3rd Saturday Pantry",
+      "date": "2027-01-16",
+      "repeat": "monthly",
+      "detail": "{hours.saturday} · {street}",
+      "kind": "Pantry"
+    },
+    {
+      "title": "[Community food drive]",
+      "date": "",
+      "repeat": "no",
+      "detail": "[TIME · LOCATION]",
+      "kind": "Food drive"
+    },
+    {
+      "title": "[Volunteer orientation]",
+      "date": "",
+      "repeat": "no",
+      "detail": "[TIME · LOCATION]",
+      "kind": "Volunteer"
+    }
+  ]
 }

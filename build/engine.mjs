@@ -12,6 +12,7 @@
  *   {{href path}}                a checked link: page:slug, phone, email or a URL
  *   {{json path}}                data for a script, safe inside an attribute
  *   {{first path}}               first word only
+ *   {{longdate path}}            2027-03-06 as "Saturday, March 6, 2027"
  *   {{cycle "a" "b"}}            picks a value by position in the current loop
  *   {{match path "Pantry" "#cfc" "#fff"}}   value lookup: pairs, then a default
  *   {{#each path as x}}…{{else}}…{{/each}}
@@ -19,6 +20,8 @@
  *   {{> partial}}                shared template
  *   {{sections}}                 the page's sections, in content order
  */
+
+import { dateWords, isDate, prepareDesign, todayIn, upcoming } from './design.mjs';
 
 export class SiteError extends Error {
   constructor(message, where) {
@@ -157,6 +160,10 @@ const FILTERS = {
   rich: (v, env) => richText(v, env),
   href: (v, env) => escapeHtml(resolveLink(v, env.root.site, env.pages), true),
   json: (v) => escapeHtml(JSON.stringify(v), true),
+  longdate: (v) => {
+    if (!isDate(v)) throw new SiteError(`Not a real date: ${v}`);
+    return escapeHtml(dateWords(v, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), true);
+  },
 };
 
 /* ---------- rendering ---------- */
@@ -241,8 +248,27 @@ export function timeRange(opens, closes) {
   return a.half === b.half ? `${a.text}–${b.text} ${b.half}` : `${a.text} ${a.half}–${b.text} ${b.half}`;
 }
 
+/** What a banner needs to know, or null when there is nothing to show. Its dates are checked again in the browser. */
+function prepareAlert(alert, site, today) {
+  if (!alert?.on || !alert.text || (alert.ends && alert.ends < today)) return null;
+  return { ...alert, early: Boolean(alert.starts && alert.starts > today), when: { from: alert.starts || '', until: alert.ends || '', timeZone: site.timeZone } };
+}
+
+function prepareEvents(events, site, today) {
+  if (!events) return undefined;
+  const closures = (site.closures ?? []).map((c) => c.date);
+  const date = events.fundraiser?.date;
+  const out = { ...events, ...(events.fundraiser ? { fundraiser: { ...events.fundraiser, over: isDate(date) && date < today } } : {}) };
+  if (!Array.isArray(events.items)) return out;
+  return {
+    ...out, ...upcoming(events.items, today, closures),
+    all: events.items.map((item) => ({ ...item, weekday: '', day: '' })),
+    data: { timeZone: site.timeZone, closures, items: events.items.map(({ date: d, repeat }) => ({ date: d, repeat })) },
+  };
+}
+
 /** Adds everything that is worked out from content, so it can never disagree with it. */
-export function prepare(content) {
+export function prepare(content, { config, now } = {}) {
   const site = structuredClone(content.site);
   const digits = site.phone.replace(/\D/g, '');
   site.phoneHref = digits.length === 10 ? `+1${digits}` : `+${digits}`;
@@ -261,14 +287,19 @@ export function prepare(content) {
   const spoken = site.hours.map((h) => `${h.label} ${h.time}`);
   tokens.hours = spoken.length > 1 ? `${spoken.slice(0, -1).join(', ')} and ${spoken.at(-1)}` : (spoken[0] ?? '');
   for (const h of site.hours) tokens[`hours.${h.id}`] = h.time;
-  return { site, tokens };
+  const today = todayIn(site.timeZone, now);
+  site.today = { timeZone: site.timeZone, date: today };
+  return { site, tokens, events: prepareEvents(content.events, site, today), alert: prepareAlert(content.alert, site, today), design: prepareDesign(config?.design, content.design) };
 }
 
 /* ---------- public API ---------- */
 
-/** content: { site, pages: { slug: page }, ...shared }. Returns { "file.html": html }. */
-export function renderSite({ templates, content }, only) {
-  const { site, tokens } = prepare(content);
+/**
+ * content: { site, pages: { slug: page }, ...shared }. config: the site's cms.config.json.
+ * Returns { "file.html": html }.
+ */
+export function renderSite({ templates, content, config, now }, only) {
+  const { site, tokens, events, alert, design } = prepare(content, { config, now });
   const { pages, ...shared } = content;
   const slugs = Object.keys(pages);
   const cache = {};
@@ -277,7 +308,7 @@ export function renderSite({ templates, content }, only) {
     const page = pages[slug];
     if (!page) throw new SiteError(`There is no page called ${slug}`);
     const nav = site.nav.map((item) => ({ ...item, active: item.link === `page:${slug}` }));
-    const root = { ...shared, site: { ...site, nav }, page: { ...page, slug } };
+    const root = { ...shared, ...(events ? { events } : {}), alert, design, site: { ...site, nav }, page: { ...page, slug } };
     const env = { root, scope: root, templates, tokens, pages: slugs, cache, loop: null, where: slug };
     files[slug === 'home' ? 'index.html' : `${slug}.html`] = renderTemplate('layout', env);
   }

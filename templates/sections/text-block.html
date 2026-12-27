@@ -1,0 +1,6 @@
+<section style="max-width: 860px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) 20px">
+{{#if s.eyebrow}}<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>{{/if}}
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: clamp(30px, 3.2vw, 44px); margin: 8px 0 18px">{{s.title}}</h2>
+{{#each s.paragraphs as paragraph}}<p style="font-size: 18px; line-height: 1.65; color: var(--soft); margin: 0 0 16px">{{rich paragraph}}</p>
+{{/each}}{{#if s.button.label}}<div class="ctas" style="display: flex; margin-top: 24px"><a class="btn" href="{{href s.button.link}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.button.label}}</a></div>{{/if}}
+</section>

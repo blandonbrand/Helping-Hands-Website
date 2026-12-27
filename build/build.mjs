@@ -18,7 +18,7 @@ try {
   const errors = problems.filter((p) => p.level === 'error');
   for (const p of problems) console.log(`${p.level === 'error' ? 'ERROR  ' : 'warning'} ${p.where}: ${p.message}`);
   if (errors.length) throw new Error(`${errors.length} content problem${errors.length > 1 ? 's' : ''} to fix first. The live site hasn't changed.`);
-  const files = renderSite(site);
+  const files = renderSite({ ...site, config });
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
   for (const [name, html] of Object.entries(files)) await writeFile(path.join(dist, name), html);

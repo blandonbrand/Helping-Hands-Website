@@ -13,7 +13,7 @@ const config = JSON.parse(await readFile(path.join(root, 'cms.config.json'), 'ut
 const images = (await readdir(path.join(root, 'assets/img'))).map((n) => `assets/img/${n}`);
 const copy = () => structuredClone(site.content);
 const errorsIn = (content) => validate({ content, config, images }).filter((p) => p.level === 'error');
-const render = (content) => renderSite({ templates: site.templates, content });
+const render = (content, more = {}) => renderSite({ templates: site.templates, content, config, ...more });
 const tiny = (template, page) =>
   renderSite({
     templates: { layout: '{{sections}}', 'sections/t': template },
@@ -119,7 +119,7 @@ test('bad edits are caught with a plain-English message', () => {
     [(c) => { c.pages.home.sections[0].titleStart = 'x'.repeat(200); }, /Too long/],
     [(c) => { c.pages.home.sections[0].photo.src = '../../etc/passwd'; }, /Not an allowed image/],
     [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/x.svg'; }, /Not an allowed image/],
-    [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/gone.jpg'; }, /Image not found/],
+    [(c) => { c.pages.home.sections[0].photo.src = 'assets/img/gone.jpg'; }, /photo is missing/],
     [(c) => { c.pages.home.sections[0].photo.alt = ''; }, /Can't be empty/],
     [(c) => { c.pages.home.sections[3].items[0].icon = '../logo'; }, /Unknown picture/],
     [(c) => { c.needs.items = Array(20).fill('Soup'); }, /at most 8/],

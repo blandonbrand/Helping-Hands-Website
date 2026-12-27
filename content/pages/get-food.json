@@ -112,7 +112,8 @@
         }
       ],
       "eyebrow": "good to know",
-      "title": "Common questions"
+      "title": "Common questions",
+      "usda": true
     }
   ]
 }

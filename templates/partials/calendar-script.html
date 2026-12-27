@@ -1,0 +1,54 @@
+/* The month buttons, and only events that are still to come. Works from today's date in the pantry's time zone. */
+function eventFallsOn(event, day, closures) {
+  if (!event.date || day < event.date) return false;
+  if (!event.repeat || event.repeat === 'no') return day === event.date;
+  if (closures.indexOf(day) >= 0) return false;
+  var a = new Date(event.date + 'T00:00:00Z'), b = new Date(day + 'T00:00:00Z');
+  if (a.getUTCDay() !== b.getUTCDay()) return false;
+  if (event.repeat === 'weekly') return true;
+  var nth = Math.ceil(a.getUTCDate() / 7);
+  return nth > 4 ? new Date(b.getTime() + 7 * 864e5).getUTCMonth() !== b.getUTCMonth() : Math.ceil(b.getUTCDate() / 7) === nth;
+}
+(function () {
+  var box = document.querySelector('[data-events]');
+  try {
+    var data = JSON.parse(box.dataset.events);
+    var drawn = document.querySelector('[data-event-rows]').content.children;
+    var title = document.querySelector('[data-month]'), back = document.querySelector('[data-month-back]'), on = document.querySelector('[data-month-on]');
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: data.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var first = +today.slice(0, 4) * 12 + +today.slice(5, 7) - 1;
+    var inMonth = function (n) {
+      var found = [];
+      for (var d = new Date(Date.UTC(Math.floor(n / 12), n % 12, 1)); d.getUTCMonth() === n % 12; d = new Date(d.getTime() + 864e5)) {
+        var day = d.toISOString().slice(0, 10);
+        if (day >= today) data.items.forEach(function (e, i) { if (eventFallsOn(e, day, data.closures)) found.push([i, d]); });
+      }
+      return found;
+    };
+    var start = first;
+    while (start < first + 12 && !inMonth(start).length) start++;
+    if (start === first + 12) start = first;
+    var show = function (n) {
+      var rows = inMonth(n);
+      box.textContent = '';
+      rows.forEach(function (r) {
+        var row = drawn[r[0]].cloneNode(true);
+        row.querySelector('[data-weekday]').textContent = r[1].toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).toLowerCase();
+        row.querySelector('[data-day]').textContent = r[1].getUTCDate();
+        box.appendChild(row);
+      });
+      if (n === start) data.items.forEach(function (e, i) {
+        if (e.date) return;
+        var row = drawn[i].cloneNode(true);
+        row.querySelector('[data-weekday]').textContent = 'date'; row.querySelector('[data-day]').textContent = 'TBA';
+        box.appendChild(row);
+      });
+      if (!box.children.length) { var p = document.createElement('p'); p.style.margin = '0'; p.style.fontSize = '17px'; p.textContent = 'Nothing planned for this month yet.'; box.appendChild(p); }
+      title.textContent = new Date(Date.UTC(Math.floor(n / 12), n % 12, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      [[back, n <= first], [on, n >= first + 11]].forEach(function (b) { b[0].disabled = b[1]; b[0].style.opacity = b[1] ? '.4' : ''; b[0].style.cursor = b[1] ? 'default' : 'pointer'; });
+      back.onclick = function () { show(n - 1); };
+      on.onclick = function () { show(n + 1); };
+    };
+    show(start);
+  } catch (e) { /* the list built into the page still works */ }
+})();
