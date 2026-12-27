@@ -81,7 +81,7 @@ export function parse(source, name = 'template') {
       }
       stack.pop();
     } else if (tag.startsWith('>')) {
-      top().out.push({ type: 'partial', name: tag.slice(1).trim() });
+      top().out.push({ type: 'partial', name: tag.slice(1).trim(), bare: inTag || wordless(match.index) });
     } else if (tag === 'sections') {
       top().out.push({ type: 'sections' });
     } else if (tag.startsWith('cycle ')) {
@@ -242,7 +242,7 @@ function renderNodes(nodes, env) {
         });
         break;
       }
-      case 'partial': out += renderTemplate(`partials/${node.name}`, env); break;
+      case 'partial': out += renderTemplate(`partials/${node.name}`, node.bare ? { ...env, marks: false } : env); break;
       case 'sections':
         for (const [i, key] of sectionKeys(env.root.page.sections).entries()) {
           const section = env.root.page.sections[i];

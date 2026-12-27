@@ -72,5 +72,8 @@ test('for the CMS, every piece of the page says which content it came from', () 
   // Take the notes away, and it is exactly the page that gets published.
   const bare = page.replace(/ data-(in|link|color)="[^"]*"/g, '').replace(/<span data-token="[^"]*" contenteditable="false">([^<]*)<\/span>/g, '$1').replace(/<span data-at="[^"]*">([^<]*)<\/span>/g, '$1');
   assert.equal(bare, html('Call {phone}'));
-  for (const [name, file] of Object.entries(renderSite({ templates: site.templates, content: site.content, config, now, marks: true }))) assert.doesNotMatch(file, /[\u0001\u0002]/, name);
+  for (const [name, file] of Object.entries(renderSite({ templates: site.templates, content: site.content, config, now, marks: true }))) {
+    assert.doesNotMatch(file, /[\u0001\u0002]/, name);
+    for (const [, , inside] of file.matchAll(/<(script|style|title)[^>]*>([\s\S]*?)<\/\1>/g)) assert.doesNotMatch(inside, /data-at/, `${name}: a note inside a script or style`);
+  }
 });
