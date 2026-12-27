@@ -1,0 +1,31 @@
+/* Works out "Open now", "Open today" or "Next open" from the pantry's hours, in the pantry's time zone. */
+function openStatus(data, now) {
+  var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var parts = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: data.timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+  var clock = parts.hour + ':' + parts.minute;
+  var say = function (t) { var h = +t.slice(0, 2); return (h % 12 || 12) + t.slice(2) + (h < 12 ? ' AM' : ' PM'); };
+  for (var ahead = 0; ahead < 60; ahead++) {
+    var d = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + ahead));
+    var iso = d.toISOString().slice(0, 10), date = d.getUTCDate(), day = DAYS[d.getUTCDay()];
+    var isLast = new Date(d.getTime() + 7 * 864e5).getUTCMonth() !== d.getUTCMonth();
+    if (data.closures.some(function (c) { return c.date === iso; })) continue;
+    var slot = data.hours.filter(function (h) {
+      return h.days.indexOf(day) >= 0 &&
+        (h.week === 'every' || (h.week === 'last' ? isLast : parseInt(h.week, 10) === Math.ceil(date / 7))) &&
+        (ahead > 0 || h.closes > clock);
+    }).sort(function (a, b) { return a.opens < b.opens ? -1 : 1; })[0];
+    if (!slot) continue;
+    if (ahead === 0 && slot.opens <= clock) return 'Open now until ' + say(slot.closes);
+    if (ahead === 0) return 'Open today ' + slot.time;
+    if (ahead === 1) return 'Open tomorrow ' + slot.time;
+    if (ahead < 7) return 'Next open ' + day.charAt(0).toUpperCase() + day.slice(1) + ' ' + say(slot.opens);
+    return 'Next open ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' ' + say(slot.opens);
+  }
+  return '';
+}
+(function () {
+  var el = document.querySelector('[data-open]');
+  try { el.textContent = openStatus(JSON.parse(el.dataset.open), new Date()) || el.textContent; } catch (e) { /* keep the plain hours */ }
+})();

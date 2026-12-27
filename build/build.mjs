@@ -1,16 +1,24 @@
 /** Builds the site into dist/. Run: node build/build.mjs */
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderSite } from './engine.mjs';
 import { loadSite } from './load.mjs';
+import { validate } from './validate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
 try {
   // Render everything before touching dist, so a bad edit never leaves half a site.
-  const files = renderSite(await loadSite(root));
+  const site = await loadSite(root);
+  const config = JSON.parse(await readFile(path.join(root, 'cms.config.json'), 'utf8'));
+  const images = (await readdir(path.join(root, 'assets/img'))).map((name) => `assets/img/${name}`);
+  const problems = validate({ content: site.content, config, images });
+  const errors = problems.filter((p) => p.level === 'error');
+  for (const p of problems) console.log(`${p.level === 'error' ? 'ERROR  ' : 'warning'} ${p.where}: ${p.message}`);
+  if (errors.length) throw new Error(`${errors.length} content problem${errors.length > 1 ? 's' : ''} to fix first. The live site hasn't changed.`);
+  const files = renderSite(site);
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
   for (const [name, html] of Object.entries(files)) await writeFile(path.join(dist, name), html);

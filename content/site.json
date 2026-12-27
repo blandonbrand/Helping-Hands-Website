@@ -8,6 +8,44 @@
     "state": "SC",
     "zip": "29445"
   },
+  "timeZone": "America/New_York",
+  "hours": [
+    {
+      "id": "weekday",
+      "label": "Monday–Friday",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "week": "every",
+      "opens": "09:00",
+      "closes": "11:15"
+    },
+    {
+      "id": "thursday",
+      "label": "Thursday evenings",
+      "days": [
+        "thu"
+      ],
+      "week": "every",
+      "opens": "16:30",
+      "closes": "18:30"
+    },
+    {
+      "id": "saturday",
+      "label": "3rd Saturday",
+      "days": [
+        "sat"
+      ],
+      "week": "3rd",
+      "opens": "09:00",
+      "closes": "11:15"
+    }
+  ],
+  "closures": [],
   "facebook": "https://facebook.com/helpinghandsofGC",
   "calendarUrl": "https://calendar.google.com/calendar/u/0/embed?src=niccole.hhgc@gmail.com&ctz=America/New_York",
   "calendarAddUrl": "https://calendar.google.com/calendar/u/0/r?cid=niccole.hhgc@gmail.com",

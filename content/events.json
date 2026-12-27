@@ -13,14 +13,14 @@
         "weekday": "thu",
         "day": "[DD]",
         "title": "Thursday Evening Pantry",
-        "detail": "4:30–6:30 PM · {street}",
+        "detail": "{hours.thursday} · {street}",
         "kind": "Pantry"
       },
       {
         "weekday": "sat",
         "day": "[DD]",
         "title": "3rd Saturday Pantry",
-        "detail": "9:00–11:15 AM · {street}",
+        "detail": "{hours.saturday} · {street}",
         "kind": "Pantry"
       },
       {

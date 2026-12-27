@@ -251,6 +251,11 @@ export function prepare(content) {
   site.address.mapUrl =
     'https://maps.google.com/?q=' + [a.street, a.city, a.state, a.zip].map(encodeURIComponent).join('+').replace(/%20/g, '+');
   site.hours = (site.hours ?? []).map((h) => ({ ...h, time: timeRange(h.opens, h.closes) }));
+  site.openingTimes = {
+    timeZone: site.timeZone,
+    closures: (site.closures ?? []).map((c) => ({ date: c.date })),
+    hours: site.hours.map(({ days, week, opens, closes, time }) => ({ days, week, opens, closes, time })),
+  };
 
   const tokens = { phone: site.phone, email: site.email, street: a.street };
   const spoken = site.hours.map((h) => `${h.label} ${h.time}`);

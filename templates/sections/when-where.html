@@ -3,10 +3,8 @@
 <div style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #2F5711; line-height: 1">{{s.eyebrow}}</div>
 <h2 style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 32px; margin: 6px 0 18px">{{s.title}}</h2>
 <div style="display: grid; gap: 0; font-size: 17px">
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dotted #C9DAB2; padding: 10px 0"><strong>Monday–Friday</strong><span>9:00–11:15 AM</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dotted #C9DAB2; padding: 10px 0"><strong>Thursday evening</strong><span>4:30–6:30 PM</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dotted #C9DAB2; padding: 10px 0"><strong>3rd Saturday</strong><span>9:00–11:15 AM</span></div>
-</div>
+{{#each site.hours as h}}<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dotted #C9DAB2; padding: 10px 0"><strong>{{h.label}}</strong><span style="white-space: nowrap">{{h.time}}</span></div>
+{{/each}}</div>
 <p style="font-size: 17px; line-height: 1.6; margin: 18px 0 20px">{{site.address.street}}<br>{{site.address.cityLine}}</p>
 <div class="ctas" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="{{href site.address.mapUrl}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: #163300; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px; border: 2px solid #1F3315; box-shadow: 3px 3px 0 #1F3315; transition: all .15s">{{s.buttonLabel}}</a></div>
 </div>

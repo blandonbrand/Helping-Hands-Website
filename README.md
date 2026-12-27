@@ -1,42 +1,45 @@
-# Helping Hands of Goose Creek website
+# Helping Hands of Goose Creek: website
 
-Static site for Helping Hands of Goose Creek, a crisis food pantry serving the Tri-County area since 1989.
-It's plain HTML and CSS with no build step, hosted on Cloudflare Pages.
+A fully static site. Content lives in JSON, the design lives in templates, and a small build script turns them into HTML. There are no dependencies to install.
 
-## Pages
+## Everyday use
 
-| File | Page |
+| I want to… | Do this |
 | --- | --- |
-| `index.html` | Home |
-| `get-food.html` | Get Food: first visit, hours, programs, FAQ |
-| `get-involved.html` | Get Involved: donate, volunteer, food drives |
-| `events.html` | Events: Empty Bowls and the calendar |
-| `about.html` | Our Story: history, mission, team, credentials |
-| `resources.html` | Resources: 2-1-1, hurricane and unhoused help, food programs |
+| Change hours, phone, address, partners | Edit `content/site.json` |
+| Change events, team or needed items | Edit `content/events.json`, `team.json` or `needs.json` |
+| Change the words or photos on a page | Edit `content/pages/<page>.json` |
+| Build the site into `dist/` | `npm run build` |
+| Run the checks | `npm test` |
 
-Images, icons and the logo live in `assets/img/`.
+Hours are written once, in `content/site.json`. Every page, the phone ribbon and the "Open today" line are worked out from that list. Inside any text you can write `{phone}`, `{email}`, `{street}`, `{hours}`, or the times of one slot by its ID, such as `{hours.thursday}`.
+
+Links are `page:get-food`, `phone`, `email`, or a full `https://` address.
+
+## How it fits together
+
+| Folder | What it is |
+| --- | --- |
+| `content/` | All the words, photos and settings. The only folder a CMS should ever write to, besides new photos in `assets/img/`. |
+| `templates/` | The design: `layout.html`, shared `partials/`, and one file per page section in `sections/`. |
+| `build/engine.mjs` | Turns templates + content into HTML. No file access, so a CMS can reuse it for live previews. |
+| `build/validate.mjs` | Checks content against `cms.config.json`. An error stops the build, so the live site keeps its last good version. |
+| `cms.config.json` | What can be edited, with labels, limits and field types. |
 
 ## Deploying
 
-Cloudflare Pages builds from this repo:
+Cloudflare Workers with static assets, set up in `wrangler.jsonc`. Every push to `main` runs the build and publishes `dist/`.
 
-- **Framework preset:** None
-- **Build command:** leave blank
-- **Build output directory:** `/` (the repo root)
+## Still needed from the client
 
-Every push to `main` updates the live site. Every pull request gets its own preview link, so changes can be checked before they go live.
+`npm run build` prints a warning for every placeholder and every link that doesn't go anywhere yet.
 
-## Still needed before launch
+## Not real yet
 
-Placeholders in `[brackets]` need real content from Helping Hands:
-
-- email address
-- event dates, times and locations
-- links for the hurricane and unhoused resource lists
-- the Zeffy donation form link
-- staff headshots
-- the street address: 104 or 104B Commerce Place
+- The Events calendar is typed in by hand, although the page says it comes from Google Calendar.
+- The pre-register form on Get Food doesn't send anything.
+- The donation amounts are for show. The button opens Zeffy's home page.
 
 ## Credits
 
-Icons are from Microsoft Fluent Emoji (MIT) and Twemoji (CC BY 4.0, by Twitter/X and contributors).
+Icons: [Twemoji](https://github.com/jdecked/twemoji) (CC BY 4.0) and [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT). The Twemoji credit in the footer must stay.

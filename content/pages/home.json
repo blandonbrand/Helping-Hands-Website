@@ -87,13 +87,13 @@
           "icon": "calendar",
           "eyebrow": "every thursday",
           "title": "Evening Pantry",
-          "text": "4:30–6:30 PM · {street}. Great for after work."
+          "text": "{hours.thursday} · {street}. Great for after work."
         },
         {
           "icon": "cart",
           "eyebrow": "3rd saturday of the month",
           "title": "Saturday Pantry",
-          "text": "9:00–11:15 AM · same great Choice Pantry, on the weekend."
+          "text": "{hours.saturday} · same great Choice Pantry, on the weekend."
         }
       ],
       "eyebrow": "pinned to the board",

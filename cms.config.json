@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "id": "helping-hands",
+  "name": "Helping Hands of Goose Creek",
+  "publishing": "needs-approval",
+  "shortcuts": [{"label": "Change hours", "screen": "hours"}, {"label": "Edit events", "screen": "events"}, {"label": "Update needed items", "screen": "needs"}],
+  "screens": [
+    {
+      "id": "hours",
+      "label": "Hours & closures",
+      "file": "content/site.json",
+      "fields": [
+        {
+          "key": "hours",
+          "label": "Weekly hours",
+          "type": "list",
+          "itemLabel": "time slot",
+          "min": 1,
+          "max": 7,
+          "fields": [
+            {"key": "id", "type": "id", "label": "ID", "hidden": true},
+            {"key": "label", "label": "What to call it", "type": "text", "max": 30, "help": "For example: Thursday evenings"},
+            {
+              "key": "days",
+              "label": "Days",
+              "type": "choices",
+              "options": [
+                {"value": "mon", "label": "Monday"},
+                {"value": "tue", "label": "Tuesday"},
+                {"value": "wed", "label": "Wednesday"},
+                {"value": "thu", "label": "Thursday"},
+                {"value": "fri", "label": "Friday"},
+                {"value": "sat", "label": "Saturday"},
+                {"value": "sun", "label": "Sunday"}
+              ]
+            },
+            {
+              "key": "week",
+              "label": "Which weeks",
+              "type": "select",
+              "options": [
+                {"value": "every", "label": "Every week"},
+                {"value": "1st", "label": "1st of the month"},
+                {"value": "2nd", "label": "2nd of the month"},
+                {"value": "3rd", "label": "3rd of the month"},
+                {"value": "4th", "label": "4th of the month"},
+                {"value": "last", "label": "Last of the month"}
+              ]
+            },
+            {"key": "opens", "label": "Opens", "type": "time"},
+            {"key": "closes", "label": "Closes", "type": "time", "after": "opens"}
+          ]
+        },
+        {
+          "key": "closures",
+          "label": "Holiday closures",
+          "type": "list",
+          "itemLabel": "closure",
+          "min": 0,
+          "max": 30,
+          "fields": [{"key": "date", "label": "Date", "type": "date"}, {"key": "reason", "label": "Reason", "type": "text", "max": 40, "required": false}]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact details",
+      "file": "content/site.json",
+      "fields": [
+        {"key": "phone", "label": "Phone", "type": "phone"},
+        {"key": "email", "label": "Email", "type": "email"},
+        {
+          "key": "address",
+          "label": "Address",
+          "type": "group",
+          "fields": [
+            {"key": "street", "label": "Street", "type": "text", "max": 60},
+            {"key": "city", "label": "City", "type": "text", "max": 40},
+            {"key": "state", "label": "State", "type": "text", "max": 2},
+            {"key": "zip", "label": "ZIP", "type": "text", "max": 10}
+          ]
+        },
+        {"key": "facebook", "label": "Facebook page", "type": "link"}
+      ]
+    },
+    {
+      "id": "needs",
+      "label": "Items we need",
+      "file": "content/needs.json",
+      "fields": [
+        {
+          "key": "items",
+          "label": "Most needed right now",
+          "type": "list",
+          "itemLabel": "item",
+          "min": 0,
+          "max": 8,
+          "item": {"type": "text", "max": 30}
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "file": "content/events.json",
+      "fields": [
+        {
+          "key": "fundraiser",
+          "label": "Main fundraiser",
+          "type": "group",
+          "fields": [
+            {"key": "name", "label": "Name", "type": "text", "max": 30},
+            {"key": "date", "label": "Date", "type": "text", "max": 30},
+            {"key": "time", "label": "Time", "type": "text", "max": 30},
+            {"key": "location", "label": "Place", "type": "text", "max": 50},
+            {"key": "ticketLink", "label": "Ticket link", "type": "link"}
+          ]
+        },
+        {
+          "key": "calendar",
+          "label": "Calendar",
+          "type": "group",
+          "fields": [
+            {"key": "month", "label": "Month shown", "type": "text", "max": 20},
+            {
+              "key": "rows",
+              "label": "Events",
+              "type": "list",
+              "itemLabel": "event",
+              "min": 0,
+              "max": 12,
+              "fields": [
+                {"key": "weekday", "label": "Day", "type": "text", "max": 6},
+                {"key": "day", "label": "Date", "type": "text", "max": 4},
+                {"key": "title", "label": "Event", "type": "text", "max": 50},
+                {"key": "detail", "label": "Time and place", "type": "text", "max": 80},
+                {
+                  "key": "kind",
+                  "label": "Type",
+                  "type": "select",
+                  "options": [
+                    {"value": "Pantry", "label": "Pantry"},
+                    {"value": "Food drive", "label": "Food drive"},
+                    {"value": "Volunteer", "label": "Volunteer"},
+                    {"value": "Fundraiser", "label": "Fundraiser"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "file": "content/team.json",
+      "fields": [
+        {
+          "key": "staff",
+          "label": "Staff",
+          "type": "list",
+          "itemLabel": "person",
+          "min": 1,
+          "max": 12,
+          "fields": [
+            {"key": "name", "label": "Name", "type": "text", "max": 60},
+            {"key": "role", "label": "Role", "type": "text", "max": 60},
+            {"key": "since", "label": "Since", "type": "text", "max": 30, "required": false},
+            {"key": "photo", "label": "Photo", "type": "imageFile", "required": false}
+          ]
+        },
+        {
+          "key": "ambassadors",
+          "label": "Pantry Ambassadors",
+          "type": "list",
+          "itemLabel": "person",
+          "min": 0,
+          "max": 12,
+          "fields": [
+            {"key": "name", "label": "Name", "type": "text", "max": 60},
+            {"key": "role", "label": "Role", "type": "text", "max": 60},
+            {"key": "since", "label": "Since", "type": "text", "max": 30, "required": false},
+            {"key": "photo", "label": "Photo", "type": "imageFile", "required": false}
+          ]
+        },
+        {
+          "key": "board",
+          "label": "Board of Directors",
+          "type": "list",
+          "itemLabel": "seat",
+          "min": 1,
+          "max": 15,
+          "fields": [
+            {"key": "role", "label": "Role", "type": "text", "max": 40},
+            {"key": "name", "label": "Name", "type": "text", "max": 90, "required": false, "help": "Leave empty to show \"Currently vacant\"."},
+            {"key": "note", "label": "Note", "type": "text", "max": 90, "required": false}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giving",
+      "label": "Donations & partners",
+      "file": "content/site.json",
+      "fields": [
+        {
+          "key": "giving",
+          "label": "Donations",
+          "type": "group",
+          "fields": [
+            {"key": "link", "label": "Donation page", "type": "link"},
+            {
+              "key": "amounts",
+              "label": "Suggested amounts",
+              "type": "list",
+              "itemLabel": "amount",
+              "min": 3,
+              "max": 3,
+              "fields": [
+                {"key": "amount", "label": "Dollars", "type": "number", "min": 1, "max": 10000},
+                {"key": "suggested", "label": "Highlight this one", "type": "toggle"}
+              ]
+            }
+          ]
+        },
+        {"key": "partnersTitle", "label": "Partners heading", "type": "text", "max": 50},
+        {"key": "partners", "label": "Partners", "type": "list", "itemLabel": "partner", "min": 0, "max": 12, "item": {"type": "text", "max": 50}}
+      ]
+    }
+  ],
+  "pages": [
+    {"id": "home", "label": "Home", "file": "content/pages/home.json"},
+    {"id": "get-food", "label": "Get food", "file": "content/pages/get-food.json"},
+    {"id": "get-involved", "label": "Get involved", "file": "content/pages/get-involved.json"},
+    {"id": "events", "label": "Events", "file": "content/pages/events.json"},
+    {"id": "resources", "label": "Resources", "file": "content/pages/resources.json"},
+    {"id": "about", "label": "Our story", "file": "content/pages/about.json"}
+  ],
+  "pageFields": [
+    {"key": "title", "label": "Title in Google and browser tabs", "type": "text", "max": 70},
+    {"key": "description", "label": "Description in Google and when shared", "type": "longtext", "max": 200}
+  ],
+  "sections": {
+    "home-hero": {
+      "label": "Top of page",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "titleStart", "label": "Heading", "type": "text", "max": 40},
+        {"key": "titleHighlight", "label": "Heading, underlined part", "type": "text", "max": 30},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 200},
+        {
+          "key": "primary",
+          "label": "Main button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {
+          "key": "secondary",
+          "label": "Second button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {"key": "note", "label": "Note", "type": "text", "max": 40},
+        {"key": "photo", "label": "Photo", "type": "image"}
+      ]
+    },
+    "quick-info": {
+      "label": "Hours, address and contact",
+      "fields": [
+        {"key": "hoursTitle", "label": "Hours heading", "type": "text", "max": 30},
+        {"key": "whereTitle", "label": "Address heading", "type": "text", "max": 30},
+        {"key": "questionsTitle", "label": "Contact heading", "type": "text", "max": 30},
+        {"key": "directionsLabel", "label": "Directions link text", "type": "text", "max": 30},
+        {"key": "facebookLabel", "label": "Facebook link text", "type": "text", "max": 30}
+      ]
+    },
+    "two-doors": {
+      "label": "Get food / Help out cards",
+      "fields": [
+        {
+          "key": "food",
+          "label": "Get food card",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "points", "label": "Points", "type": "list", "itemLabel": "point", "min": 1, "max": 6, "item": {"type": "text", "max": 70}},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 40}
+          ]
+        },
+        {
+          "key": "help",
+          "label": "Help out card",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 40},
+            {"key": "points", "label": "Points", "type": "list", "itemLabel": "point", "min": 1, "max": 6, "item": {"type": "text", "max": 60}},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+          ]
+        }
+      ]
+    },
+    "shelves": {
+      "label": "What's on our shelves",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "items",
+          "label": "Items",
+          "type": "list",
+          "itemLabel": "item",
+          "min": 1,
+          "max": 8,
+          "fields": [{"key": "name", "label": "Name", "type": "text", "max": 30}, {"key": "icon", "label": "Picture", "type": "icon"}]
+        }
+      ]
+    },
+    "board": {
+      "label": "Coming up",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "cards",
+          "label": "Cards",
+          "type": "list",
+          "itemLabel": "card",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "icon", "label": "Picture", "type": "icon"}
+          ]
+        },
+        {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+        {
+          "key": "featured",
+          "label": "Fundraiser card",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+          ]
+        },
+        {"key": "calendarNote", "label": "Calendar note", "type": "text", "max": 90},
+        {"key": "calendarLinkLabel", "label": "Calendar link text", "type": "text", "max": 30}
+      ]
+    },
+    "photo-row": {
+      "label": "Community photos",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 50},
+        {
+          "key": "photos",
+          "label": "Photos",
+          "type": "list",
+          "itemLabel": "photo",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "src", "label": "Photo", "type": "imageFile"},
+            {"key": "alt", "label": "Describe the photo", "type": "text", "max": 140, "help": "Read aloud to people who can't see it."},
+            {"key": "caption", "label": "Caption", "type": "text", "max": 40}
+          ]
+        }
+      ]
+    },
+    "give-band": {
+      "label": "Giving banner",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
+        {"key": "links", "label": "Links", "type": "list", "itemLabel": "link", "min": 1, "max": 6, "item": {"type": "text", "max": 40}}
+      ]
+    },
+    "page-hero-photo": {
+      "label": "Top of page",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "titleStart", "label": "Heading", "type": "text", "max": 40},
+        {"key": "titleHighlight", "label": "Heading, underlined part", "type": "text", "max": 30},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 180},
+        {
+          "key": "primary",
+          "label": "Main button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {
+          "key": "secondary",
+          "label": "Second button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {"key": "photo", "label": "Photo", "type": "image"}
+      ]
+    },
+    "steps": {
+      "label": "Your first visit",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "steps",
+          "label": "Steps",
+          "type": "list",
+          "itemLabel": "step",
+          "min": 1,
+          "max": 7,
+          "fields": [{"key": "title", "label": "Heading", "type": "text", "max": 30}, {"key": "text", "label": "Text", "type": "longtext", "max": 160}]
+        }
+      ]
+    },
+    "when-where": {
+      "label": "When and where",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
+        {"key": "mapNote", "label": "Map placeholder", "type": "text", "max": 90}
+      ]
+    },
+    "programs": {
+      "label": "What you can receive",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "programs",
+          "label": "Programs",
+          "type": "list",
+          "itemLabel": "program",
+          "min": 1,
+          "max": 7,
+          "fields": [
+            {"key": "name", "label": "Name", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {"key": "who", "label": "Who it's for", "type": "text", "max": 30}
+          ]
+        }
+      ]
+    },
+    "pre-register": {
+      "label": "Pre-register",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 40},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+        {"key": "bring", "label": "What to have ready", "type": "list", "itemLabel": "item", "min": 1, "max": 6, "item": {"type": "text", "max": 60}},
+        {"key": "privacyNote", "label": "Privacy note", "type": "text", "max": 100},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 50}
+      ]
+    },
+    "questions": {
+      "label": "Common questions",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "questions",
+          "label": "Questions",
+          "type": "list",
+          "itemLabel": "question",
+          "min": 1,
+          "max": 6,
+          "fields": [{"key": "question", "label": "Question", "type": "text", "max": 40}, {"key": "answer", "label": "Answer", "type": "longtext", "max": 160}]
+        }
+      ]
+    },
+    "give-online": {
+      "label": "Give online",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 50},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 180},
+        {"key": "formTitle", "label": "Heading", "type": "text", "max": 30},
+        {"key": "monthlyNote", "label": "Note under the button", "type": "text", "max": 60},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30}
+      ]
+    },
+    "ways-to-help": {
+      "label": "More ways to help",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "ways",
+          "label": "Ways to help",
+          "type": "list",
+          "itemLabel": "way to help",
+          "min": 1,
+          "max": 7,
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 190},
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {"key": "note", "label": "Note", "type": "text", "max": 80, "required": false},
+            {"key": "showNeeds", "label": "Show the needs list here", "type": "toggle"},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+            {"key": "link", "label": "Goes to", "type": "link", "required": false}
+          ]
+        }
+      ]
+    },
+    "photo-band": {
+      "label": "Volunteer photos",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "photos",
+          "label": "Photos",
+          "type": "list",
+          "itemLabel": "photo",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "src", "label": "Photo", "type": "imageFile"},
+            {"key": "alt", "label": "Describe the photo", "type": "text", "max": 140, "help": "Read aloud to people who can't see it."},
+            {"key": "caption", "label": "Caption", "type": "text", "max": 40}
+          ]
+        }
+      ]
+    },
+    "sponsor": {
+      "label": "Sponsor box",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+        {
+          "key": "button",
+          "label": "Button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        }
+      ]
+    },
+    "events-hero": {
+      "label": "Top of page",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 50},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30}
+      ]
+    },
+    "fundraiser": {
+      "label": "Fundraiser",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 180},
+        {"key": "primary", "label": "Main button", "type": "group", "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}]},
+        {
+          "key": "secondary",
+          "label": "Second button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        }
+      ]
+    },
+    "calendar": {
+      "label": "Calendar and side boxes",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {"key": "calendarNote", "label": "Calendar note", "type": "longtext", "max": 170},
+        {"key": "calendarLinkLabel", "label": "Calendar link text", "type": "text", "max": 40},
+        {"key": "hoursTitle", "label": "Hours heading", "type": "text", "max": 30},
+        {"key": "hoursLinkLabel", "label": "Hours link text", "type": "text", "max": 30},
+        {
+          "key": "drive",
+          "label": "Food drive box",
+          "type": "group",
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {
+              "key": "button",
+              "label": "Button",
+              "type": "group",
+              "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+            }
+          ]
+        },
+        {
+          "key": "volunteer",
+          "label": "Volunteer box",
+          "type": "group",
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+          ]
+        }
+      ]
+    },
+    "resources-hero": {
+      "label": "Top of page",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+        {
+          "key": "primary",
+          "label": "Main button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {
+          "key": "secondary",
+          "label": "Second button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {
+          "key": "urgent",
+          "label": "Need help now box",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {
+              "key": "button",
+              "label": "Button",
+              "type": "group",
+              "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+            }
+          ]
+        }
+      ]
+    },
+    "resource-panels": {
+      "label": "Hurricane and unhoused resources",
+      "fields": [
+        {
+          "key": "panels",
+          "label": "Resource groups",
+          "type": "list",
+          "itemLabel": "group",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {
+              "key": "links",
+              "label": "Links",
+              "type": "list",
+              "itemLabel": "link",
+              "min": 1,
+              "max": 6,
+              "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+            }
+          ]
+        }
+      ]
+    },
+    "assistance": {
+      "label": "Food assistance programs",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
+        {"key": "title", "label": "Heading", "type": "text", "max": 40},
+        {
+          "key": "programs",
+          "label": "Programs",
+          "type": "list",
+          "itemLabel": "program",
+          "min": 1,
+          "max": 7,
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {"key": "link", "label": "Goes to", "type": "link", "required": false},
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+          ]
+        }
+      ]
+    },
+    "suggest": {
+      "label": "Suggest a resource",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
+        {"key": "title", "label": "Heading", "type": "text", "max": 40},
+        {
+          "key": "button",
+          "label": "Button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        }
+      ]
+    },
+    "story-hero": {
+      "label": "Top of page",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 80},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 280},
+        {"key": "quote", "label": "Quote", "type": "longtext", "max": 160},
+        {
+          "key": "primary",
+          "label": "Main button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {
+          "key": "secondary",
+          "label": "Second button",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
+        },
+        {"key": "photo", "label": "Photo", "type": "image"}
+      ]
+    },
+    "numbers": {
+      "label": "By the numbers",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {
+          "key": "stats",
+          "label": "Numbers",
+          "type": "list",
+          "itemLabel": "number",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {"key": "number", "label": "Number", "type": "text", "max": 30},
+            {"key": "label", "label": "Text", "type": "text", "max": 70}
+          ]
+        }
+      ]
+    },
+    "reasons": {
+      "label": "The need",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 60},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 240},
+        {
+          "key": "reasons",
+          "label": "Reasons",
+          "type": "list",
+          "itemLabel": "reason",
+          "min": 1,
+          "max": 6,
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160},
+            {"key": "icon", "label": "Picture", "type": "icon"}
+          ]
+        }
+      ]
+    },
+    "plan": {
+      "label": "Our plan",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {
+          "key": "steps",
+          "label": "Steps",
+          "type": "list",
+          "itemLabel": "step",
+          "min": 1,
+          "max": 7,
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 50},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 230},
+            {"key": "icon", "label": "Picture", "type": "icon"}
+          ]
+        }
+      ]
+    },
+    "carry-out": {
+      "label": "Help us carry out the plan",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 50},
+        {"key": "title", "label": "Heading", "type": "text", "max": 40},
+        {
+          "key": "ways",
+          "label": "Ways to help",
+          "type": "list",
+          "itemLabel": "way to help",
+          "min": 1,
+          "max": 8,
+          "fields": [
+            {"key": "link", "label": "Goes to", "type": "link", "required": false},
+            {"key": "icon", "label": "Picture", "type": "icon"},
+            {"key": "label", "label": "Text", "type": "text", "max": 60}
+          ]
+        }
+      ]
+    },
+    "team": {
+      "label": "Our team",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {"key": "text", "label": "Text", "type": "longtext", "max": 370},
+        {
+          "key": "staff",
+          "label": "Staff heading",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160}
+          ]
+        },
+        {
+          "key": "ambassadors",
+          "label": "Ambassadors heading",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 160}
+          ]
+        },
+        {
+          "key": "board",
+          "label": "Board heading",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 30},
+            {"key": "text", "label": "Text", "type": "longtext", "max": 280}
+          ]
+        }
+      ]
+    },
+    "find-us": {
+      "label": "Find us and credentials",
+      "fields": [
+        {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+        {"key": "title", "label": "Heading", "type": "text", "max": 30},
+        {"key": "facebookLabel", "label": "Facebook link text", "type": "text", "max": 30},
+        {
+          "key": "credentials",
+          "label": "Partners & credentials",
+          "type": "group",
+          "fields": [
+            {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
+            {"key": "title", "label": "Heading", "type": "text", "max": 40},
+            {"key": "footnote", "label": "Last line", "type": "text", "max": 90},
+            {
+              "key": "paragraphs",
+              "label": "Paragraphs",
+              "type": "list",
+              "itemLabel": "paragraph",
+              "min": 1,
+              "max": 6,
+              "item": {"type": "rich", "max": 130}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "icons": [
+    "backpack",
+    "basket",
+    "bowl",
+    "bread",
+    "briefcase",
+    "calendar",
+    "can",
+    "carrot",
+    "cart",
+    "clipboard",
+    "cyclone",
+    "family",
+    "hearthands",
+    "house",
+    "hug",
+    "mailbox",
+    "meat",
+    "package",
+    "phone",
+    "pin",
+    "raising-hands",
+    "senior",
+    "sprig",
+    "ticket",
+    "toiletries",
+    "tomato",
+    "truck"
+  ],
+  "images": {"folder": "assets/img", "maxWidth": 1600},
+  "managedByDeveloper": ["content/site.json: name, timeZone, calendarUrl, calendarAddUrl, nav", "content/pages/*.json: section type, giveForm"]
+}
