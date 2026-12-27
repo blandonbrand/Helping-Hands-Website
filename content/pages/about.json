@@ -1,0 +1,164 @@
+{
+  "title": "Our Story — Helping Hands of Goose Creek",
+  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "sections": [
+    {
+      "type": "story-hero",
+      "eyebrow": "our story since 1989",
+      "title": "Ending hunger so people can thrive, one cart at a time.",
+      "text": "Helping Hands was started by the Goose Creek Clergy Association after Hurricane Hugo in 1989. Ever since, we've focused on one thing: getting groceries and extra resources to families in crisis.",
+      "quote": "\"We truly believe bellies must be filled for families, children and adults to thrive in life.\"",
+      "primary": {
+        "label": "Lend a hand",
+        "link": "page:get-involved"
+      },
+      "secondary": {
+        "label": "Get food",
+        "link": "page:get-food"
+      },
+      "photo": {
+        "src": "assets/img/photo-1651.jpg",
+        "alt": "Volunteers in green shirts working inside the pantry beside a hand-painted banner"
+      }
+    },
+    {
+      "type": "numbers",
+      "stats": [
+        {
+          "icon": "house",
+          "number": "1989",
+          "label": "founded after Hurricane Hugo"
+        },
+        {
+          "icon": "cart",
+          "number": "6,000+",
+          "label": "carts of groceries shared in 2025"
+        },
+        {
+          "icon": "family",
+          "number": "3",
+          "label": "counties served: Berkeley, Charleston & Dorchester"
+        }
+      ],
+      "eyebrow": "by the numbers"
+    },
+    {
+      "type": "reasons",
+      "reasons": [
+        {
+          "icon": "backpack",
+          "title": "For children",
+          "text": "Hunger gets in the way of learning."
+        },
+        {
+          "icon": "briefcase",
+          "title": "For adults",
+          "text": "Hunger makes it harder to work safely."
+        },
+        {
+          "icon": "senior",
+          "title": "For seniors",
+          "text": "Hunger makes it harder to manage illness and stay healthy."
+        }
+      ],
+      "eyebrow": "the need we focus on",
+      "title": "When groceries get cut, everyone pays.",
+      "text": "For thousands of households, making ends meet means cutting back on groceries, or parents going hungry so their little ones go to bed full. That comes at a steep price."
+    },
+    {
+      "type": "plan",
+      "steps": [
+        {
+          "icon": "basket",
+          "title": "Full shelves, every day",
+          "text": "We keep the pantry well stocked, and fill a blessing box on weekends and the days we're closed for holidays."
+        },
+        {
+          "icon": "calendar",
+          "title": "Hours that fit real life",
+          "text": "Monday to Friday 9–11:15 AM, Thursday evenings 4:30–6:30 PM, and Saturday hours for working families."
+        },
+        {
+          "icon": "hearthands",
+          "title": "Compassion, gratitude and hope",
+          "text": "Our volunteers are trained to meet every neighbor with compassion, gratitude and HOPE."
+        },
+        {
+          "icon": "hug",
+          "title": "Help beyond groceries",
+          "text": "Showers and cooking options for the unhoused, HALO and Toys for Tots for Kindred Care families, and extra grocery help for families who don't qualify for TEFAP."
+        }
+      ],
+      "eyebrow": "how we tackle it",
+      "title": "Our plan"
+    },
+    {
+      "type": "carry-out",
+      "ways": [
+        {
+          "link": "page:get-involved",
+          "icon": "package",
+          "label": "Donate through food drives"
+        },
+        {
+          "link": "page:events",
+          "icon": "ticket",
+          "label": "Join a fundraiser event"
+        },
+        {
+          "link": "page:get-involved",
+          "icon": "raising-hands",
+          "label": "Choose us as your fundraiser recipient"
+        },
+        {
+          "link": "page:get-involved",
+          "icon": "cart",
+          "label": "Sponsor a cart"
+        },
+        {
+          "link": "page:get-involved",
+          "icon": "hearthands",
+          "label": "Lend a hand by volunteering"
+        }
+      ],
+      "eyebrow": "we love the many ways people help",
+      "title": "Help us carry out the plan"
+    },
+    {
+      "type": "team",
+      "eyebrow": "the people behind the pantry",
+      "title": "Our team",
+      "text": "Helping Hands is led by a volunteer Board of Directors: representatives appointed by local churches, community leaders, and a liaison from the Goose Creek Clergy Association. A small paid staff and a crew of dedicated volunteer leads keep the doors open every day.",
+      "staff": {
+        "eyebrow": "daily operations",
+        "title": "Staff",
+        "text": "Our paid team, serving alongside volunteers to run the pantry day to day."
+      },
+      "ambassadors": {
+        "eyebrow": "volunteer leads",
+        "title": "Pantry Ambassadors",
+        "text": "Volunteer leads who BLEED for Helping Hands with their service and leadership."
+      },
+      "board": {
+        "eyebrow": "guiding the mission",
+        "title": "Board of Directors",
+        "text": "Volunteers who show up to make decisions and guide the work of Helping Hands. Members are appointed by their churches; officers are elected from the Board to serve one-year terms, January to December."
+      }
+    },
+    {
+      "type": "find-us",
+      "eyebrow": "come say hello",
+      "title": "Find us",
+      "facebookLabel": "Say hi on Facebook",
+      "credentials": {
+        "eyebrow": "good to know",
+        "title": "Partners & credentials",
+        "footnote": "This institution is an equal opportunity provider and employer.",
+        "paragraphs": [
+          "A proud partner of the **Lowcountry Food Bank** and a **USDA Food Assistance Provider**.",
+          "Helping Hands of Goose Creek is a 501(c)(3) organization. Federal Tax ID **57-0891298**."
+        ]
+      }
+    }
+  ]
+}

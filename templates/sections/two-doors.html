@@ -1,0 +1,16 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 20px clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px">
+<a class="lift" href="get-food.html" style="display: block; text-decoration: none; color: #1F3315; background: #E4F5D6; border: 2px solid #1F3315; border-radius: 30px 24px 34px 26px; padding: clamp(26px, 3vw, 40px); transition: transform .2s">
+<img src="assets/img/cart.svg" alt="" aria-hidden="true" style="width: 76px; height: 76px; margin-bottom: 10px; display: block">
+<div style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #2F5711; line-height: 1">{{s.food.eyebrow}}</div>
+<h2 style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(30px, 2.8vw, 38px); margin: 8px 0 16px">{{s.food.title}}</h2>
+<ul style="list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; font-size: 17px">{{#each s.food.points as point}}<li style="display: flex; gap: 10px; align-items: baseline"><span style="color: #2F5711; font-weight: 800">✓</span>{{point}}</li>{{/each}}</ul>
+<span style="font-weight: 800; color: #163300; font-size: 18px">{{s.food.linkLabel}} →</span>
+</a>
+<a class="lift" href="get-involved.html" style="display: block; text-decoration: none; color: #FAF6EA; background: #2F5711; border: 2px solid #1F3315; border-radius: 24px 32px 26px 34px; padding: clamp(26px, 3vw, 40px); transition: transform .2s">
+<div style="width: 76px; height: 76px; border-radius: 999px; background: #FAF6EA; display: flex; align-items: center; justify-content: center; margin-bottom: 10px"><img src="assets/img/hearthands.svg" alt="" aria-hidden="true" style="width: 62px; height: 62px; display: block"></div>
+<div style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #9FE870; line-height: 1">{{s.help.eyebrow}}</div>
+<h2 style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(30px, 2.8vw, 38px); margin: 8px 0 16px; color: #FFFFFF">{{s.help.title}}</h2>
+<ul style="list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; font-size: 17px">{{#each s.help.points as point}}<li style="display: flex; gap: 10px; align-items: baseline"><span style="color: #9FE870; font-weight: 800">✓</span>{{point}}</li>{{/each}}</ul>
+<span style="font-weight: 800; color: #9FE870; font-size: 18px">{{s.help.linkLabel}} →</span>
+</a>
+</section>

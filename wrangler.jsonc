@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "helping-hands-website",
+  "compatibility_date": "2026-12-01",
+  // Runs before every deploy and every preview.
+  "build": { "command": "node build/build.mjs" },
+  "assets": { "directory": "./dist" }
+}

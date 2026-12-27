@@ -1,0 +1,118 @@
+{
+  "title": "Resources — Helping Hands of Goose Creek",
+  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "sections": [
+    {
+      "type": "resources-hero",
+      "eyebrow": "help beyond the pantry",
+      "title": "Trusted local help, all in one place.",
+      "text": "Housing, storms and everyday needs. Not sure where to start? Call us and we'll point you in the right direction.",
+      "primary": {
+        "label": "Call {phone}",
+        "link": "phone"
+      },
+      "secondary": {
+        "label": "Visit the pantry",
+        "link": "page:get-food"
+      },
+      "urgent": {
+        "eyebrow": "need help right now?",
+        "title": "Dial 2-1-1, any time.",
+        "text": "SC 211 connects you with local services for food, housing, utilities and more.",
+        "button": {
+          "label": "Call 2-1-1",
+          "link": "tel:211"
+        }
+      }
+    },
+    {
+      "type": "resource-panels",
+      "panels": [
+        {
+          "icon": "cyclone",
+          "eyebrow": "before & after the storm",
+          "title": "Hurricane resources",
+          "text": "Prepare before a storm and find help after it.",
+          "links": [
+            {
+              "label": "[Evacuation zones & routes]",
+              "link": ""
+            },
+            {
+              "label": "[Emergency shelters]",
+              "link": ""
+            },
+            {
+              "label": "[Disaster food assistance]",
+              "link": ""
+            }
+          ]
+        },
+        {
+          "icon": "house",
+          "eyebrow": "a safe place to land",
+          "title": "Unhoused resources",
+          "text": "Shelter, meals, showers and case management nearby.",
+          "links": [
+            {
+              "label": "[Shelters]",
+              "link": ""
+            },
+            {
+              "label": "[Hot meals]",
+              "link": ""
+            },
+            {
+              "label": "[Showers, laundry & mail]",
+              "link": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "assistance",
+      "programs": [
+        {
+          "icon": "cart",
+          "title": "SNAP benefits",
+          "text": "Apply for monthly grocery benefits through SC DSS.",
+          "link": "",
+          "linkLabel": "How to apply"
+        },
+        {
+          "icon": "can",
+          "title": "TEFAP",
+          "text": "USDA food assistance based on income, through Lowcountry Food Bank.",
+          "link": "",
+          "linkLabel": "Income guidelines"
+        },
+        {
+          "icon": "senior",
+          "title": "CSFP senior boxes",
+          "text": "About 35 extra pounds of food each month for households with a senior.",
+          "link": "",
+          "linkLabel": "Check eligibility"
+        },
+        {
+          "icon": "basket",
+          "title": "Our Choice Pantry",
+          "text": "Every family qualifies. See hours, parking and what to bring.",
+          "link": "page:get-food",
+          "linkLabel": "Plan your visit"
+        }
+      ],
+      "eyebrow": "more groceries for your family",
+      "title": "Food assistance programs"
+    },
+    {
+      "type": "suggest",
+      "eyebrow": "know a resource we should list?",
+      "title": "Tell us and we'll add it.",
+      "button": {
+        "label": "Call {phone}",
+        "link": "phone"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<section style="background: #163300; padding: clamp(36px, 5vw, 56px) 20px">
+<div style="max-width: 1200px; margin: 0 auto"><div style="font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #9FE870; margin-bottom: 18px; text-align: center">{{s.eyebrow}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">{{#each s.stats as stat}}<div class="tilt" style="flex: 1 1 240px; background: #FFFEF8; color: #1F3315; border: 2px solid #1F3315; border-radius: 26px 30px 24px 32px; padding: 24px; display: flex; gap: 16px; align-items: center"><img src="assets/img/{{stat.icon}}.svg" alt="" aria-hidden="true" style="width: 64px; height: 64px; flex: none; display: block"><div><div style="font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1; color: #2F5711">{{stat.number}}</div><div style="font-size: 16px; font-weight: 700; margin-top: 6px">{{stat.label}}</div></div></div>{{/each}}</div></div>
+</section>

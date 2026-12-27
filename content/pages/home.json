@@ -1,0 +1,145 @@
+{
+  "title": "Helping Hands of Goose Creek",
+  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "sections": [
+    {
+      "type": "home-hero",
+      "eyebrow": "a Goose Creek food pantry",
+      "titleStart": "Good food, shared with",
+      "titleHighlight": "every neighbor.",
+      "text": "Helping Hands is a crisis food pantry serving 600+ Tri-County families every month. Come shop with us, or help us keep the shelves full.",
+      "primary": {
+        "label": "Find food",
+        "link": "page:get-food"
+      },
+      "secondary": {
+        "label": "Lend a hand",
+        "link": "page:get-involved"
+      },
+      "note": "every family qualifies!",
+      "photo": {
+        "src": "assets/img/photo-1646.jpg",
+        "alt": "Volunteer in a green Helping Hands shirt handing canned food across the pantry counter"
+      }
+    },
+    {
+      "type": "quick-info",
+      "hoursTitle": "when we're open",
+      "whereTitle": "where to find us",
+      "questionsTitle": "questions?",
+      "directionsLabel": "Parking & directions",
+      "facebookLabel": "Say hi on Facebook"
+    },
+    {
+      "type": "two-doors",
+      "food": {
+        "points": [
+          "Every family qualifies for the Choice Pantry",
+          "Bring a photo ID, or pre-register to save time",
+          "Senior boxes and grocery gift cards available"
+        ],
+        "eyebrow": "need groceries?",
+        "title": "Get food this week",
+        "linkLabel": "First visit? Start here"
+      },
+      "help": {
+        "points": [
+          "Give online, and every dollar stays local",
+          "Drop off food or host a food drive",
+          "Volunteer a shift or complete PTI hours"
+        ],
+        "eyebrow": "want to help?",
+        "title": "Feed a family near you",
+        "linkLabel": "See ways to give"
+      }
+    },
+    {
+      "type": "shelves",
+      "items": [
+        {
+          "icon": "carrot",
+          "name": "Fresh produce"
+        },
+        {
+          "icon": "meat",
+          "name": "Frozen meat"
+        },
+        {
+          "icon": "bread",
+          "name": "Bakery"
+        },
+        {
+          "icon": "toiletries",
+          "name": "Toiletries"
+        },
+        {
+          "icon": "can",
+          "name": "Pantry staples"
+        }
+      ],
+      "eyebrow": "shop with a friendly volunteer",
+      "title": "What's on our shelves"
+    },
+    {
+      "type": "board",
+      "cards": [
+        {
+          "icon": "calendar",
+          "eyebrow": "every thursday",
+          "title": "Evening Pantry",
+          "text": "4:30–6:30 PM · {street}. Great for after work."
+        },
+        {
+          "icon": "cart",
+          "eyebrow": "3rd saturday of the month",
+          "title": "Saturday Pantry",
+          "text": "9:00–11:15 AM · same great Choice Pantry, on the weekend."
+        }
+      ],
+      "eyebrow": "pinned to the board",
+      "title": "Coming up",
+      "linkLabel": "Full calendar",
+      "featured": {
+        "eyebrow": "annual fundraiser",
+        "text": "A simple meal, a handmade bowl to take home, and full shelves all year.",
+        "linkLabel": "Get tickets"
+      },
+      "calendarNote": "Pulled automatically from the Helping Hands Google Calendar.",
+      "calendarLinkLabel": "See the full calendar"
+    },
+    {
+      "type": "photo-row",
+      "photos": [
+        {
+          "src": "assets/img/photo-1637.jpg",
+          "alt": "Volunteer packing canned food into boxes",
+          "caption": "packing boxes"
+        },
+        {
+          "src": "assets/img/photo-1636.jpg",
+          "alt": "Volunteer carrying grocery bags beside a cart",
+          "caption": "groceries for a neighbor"
+        },
+        {
+          "src": "assets/img/photo-1657.jpg",
+          "alt": "Volunteers unloading a donation truck",
+          "caption": "unloading a food drive"
+        }
+      ],
+      "eyebrow": "made by neighbors",
+      "title": "This is what community looks like"
+    },
+    {
+      "type": "give-band",
+      "eyebrow": "fill a bag, fill a table",
+      "title": "Every can, every dollar, every hour helps.",
+      "text": "Give once, or join Generous Hands 2026 as a monthly donor. Your gift stays right here in the Tri-County.",
+      "buttonLabel": "Donate now",
+      "links": [
+        "Donate food",
+        "Volunteer",
+        "PTI hours"
+      ]
+    }
+  ]
+}

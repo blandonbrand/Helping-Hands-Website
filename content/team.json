@@ -1,0 +1,75 @@
+{
+  "staff": [
+    {
+      "name": "Niccole Franklin",
+      "role": "Executive Director",
+      "since": "since 2023",
+      "photo": ""
+    },
+    {
+      "name": "Rodney Wise",
+      "role": "Warehouse Manager",
+      "since": "since 2024",
+      "photo": ""
+    },
+    {
+      "name": "Mary Van Scoy",
+      "role": "Client Assessment Coordinator",
+      "since": "since 2011",
+      "photo": ""
+    }
+  ],
+  "ambassadors": [
+    {
+      "name": "Sara Sinteff",
+      "role": "Tuesday Ambassador Lead",
+      "since": "since 2023",
+      "photo": ""
+    },
+    {
+      "name": "Theresa Radzinski",
+      "role": "Wednesday Ambassador Lead",
+      "since": "since 2022",
+      "photo": ""
+    },
+    {
+      "name": "Mark Hallbeck",
+      "role": "Event Ambassador",
+      "since": "since 2024",
+      "photo": ""
+    },
+    {
+      "name": "Nicole Hashagen",
+      "role": "Event Ambassador",
+      "since": "since 2024",
+      "photo": ""
+    }
+  ],
+  "board": [
+    {
+      "role": "President",
+      "name": "Gerald Stinson",
+      "note": "serving since 2016 · also Clergy Association Representative"
+    },
+    {
+      "role": "Vice President",
+      "name": "Ricky Tetor",
+      "note": "serving since 2024 · also Volunteer Coordinator"
+    },
+    {
+      "role": "Secretary",
+      "name": "Russ Whited",
+      "note": "serving since 2021"
+    },
+    {
+      "role": "Treasurer",
+      "name": "",
+      "note": ""
+    },
+    {
+      "role": "Board members",
+      "name": "Steve Amell, Theresa Whitney & William Snipe",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Helping Hands of Goose Creek",
+  "phone": "(843) 553-7132",
+  "email": "[EMAIL ADDRESS]",
+  "address": {
+    "street": "104 Commerce Pl",
+    "city": "Goose Creek",
+    "state": "SC",
+    "zip": "29445"
+  },
+  "facebook": "https://facebook.com/helpinghandsofGC",
+  "calendarUrl": "https://calendar.google.com/calendar/u/0/embed?src=niccole.hhgc@gmail.com&ctz=America/New_York",
+  "calendarAddUrl": "https://calendar.google.com/calendar/u/0/r?cid=niccole.hhgc@gmail.com",
+  "giving": {
+    "link": "https://www.zeffy.com",
+    "amounts": [
+      {
+        "amount": 25,
+        "suggested": false
+      },
+      {
+        "amount": 50,
+        "suggested": true
+      },
+      {
+        "amount": 100,
+        "suggested": false
+      }
+    ]
+  },
+  "nav": [
+    {
+      "label": "Get food",
+      "link": "page:get-food"
+    },
+    {
+      "label": "Events",
+      "link": "page:events"
+    },
+    {
+      "label": "Get involved",
+      "link": "page:get-involved"
+    },
+    {
+      "label": "Resources",
+      "link": "page:resources"
+    },
+    {
+      "label": "About",
+      "link": "page:about"
+    }
+  ],
+  "partnersTitle": "with a little help from our friends",
+  "partners": [
+    "Lowcountry Food Bank",
+    "Feeding America",
+    "Metro North Church",
+    "City of Goose Creek"
+  ]
+}

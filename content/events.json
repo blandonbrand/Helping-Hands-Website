@@ -1,0 +1,42 @@
+{
+  "fundraiser": {
+    "name": "Empty Bowls",
+    "date": "[DATE]",
+    "time": "[TIME]",
+    "location": "[LOCATION]",
+    "ticketLink": "page:events"
+  },
+  "calendar": {
+    "month": "January 2027",
+    "rows": [
+      {
+        "weekday": "thu",
+        "day": "[DD]",
+        "title": "Thursday Evening Pantry",
+        "detail": "4:30–6:30 PM · {street}",
+        "kind": "Pantry"
+      },
+      {
+        "weekday": "sat",
+        "day": "[DD]",
+        "title": "3rd Saturday Pantry",
+        "detail": "9:00–11:15 AM · {street}",
+        "kind": "Pantry"
+      },
+      {
+        "weekday": "[day]",
+        "day": "[DD]",
+        "title": "[Community food drive]",
+        "detail": "[TIME · LOCATION]",
+        "kind": "Food drive"
+      },
+      {
+        "weekday": "[day]",
+        "day": "[DD]",
+        "title": "[Volunteer orientation]",
+        "detail": "[TIME · LOCATION]",
+        "kind": "Volunteer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{page.title}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{page.description}}">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+{{> styles}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1F3315; background-color: #FAF6EA; background-image: radial-gradient(#E4E5D0 1.2px, transparent 1.2px); background-size: 22px 22px; min-height: 100vh; overflow-x: hidden">
+{{> ribbon}}
+{{> header}}
+<main id="main" tabindex="-1">
+{{sections}}</main>
+{{> partners}}
+{{> footer}}
+{{> quick-actions}}
+{{#if page.giveForm}}<script>
+{{> give-script}}
+</script>{{/if}}
+</div>
+</body>
+</html>
