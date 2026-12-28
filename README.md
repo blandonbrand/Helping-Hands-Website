@@ -10,7 +10,7 @@ A fully static site. Content lives in JSON, the design lives in templates, and a
 | Change events, team or needed items | Edit `content/events.json`, `team.json` or `needs.json` |
 | Change the words or photos on a page | Edit `content/pages/<page>.json` |
 | Put up an alert | Edit `content/alert.json` |
-| Change colors, fonts or the logo | Edit `content/design.json` |
+| Change colors, fonts, text sizes or the logo | Edit `content/design.json` |
 | Build the site into `dist/` | `npm run build` |
 | Run the checks | `npm test` |
 
@@ -41,6 +41,10 @@ An event repeats every week, or in the same week every month (a 5th Friday means
 
 `content/design.json` has three brand colors. The other tints are listed in `cms.config.json` under `design.shades`, each as "like this one, but from that brand color". A tint keeps its own lightness when the brand color changes, so text stays readable. The pairs in `design.readable` must reach a contrast of 4.5 to 1, or the build stops.
 
+## Text sizes
+
+`content/design.json` also picks how big headings (`head`), handwritten lines (`hand`) and everything else (`body`) are. The choices are in `cms.config.json` under `design.sizes`, as multiples of the original with a gentler step for phones. Every `font-size` in a template has to follow one of them, like `calc(28px * var(--size-hand))`. A test checks that.
+
 ## Styled words
 
 Any text in a page's sections can carry a little styling. It stays one plain string:
@@ -55,6 +59,15 @@ Any text in a page's sections can carry a little styling. It stays one plain str
 The names come from `design.text` in `cms.config.json`. A name that isn't listed there stops the build. Sizes are multiples of the design's own size, with a smaller step for phones. Colors and fonts follow the brand settings. Length limits count only the words.
 
 `renderSite({ …, marks: true })` is for the CMS: it notes on each piece of the page which content it came from, so people can click it to edit it. The real build never does this.
+
+Most of that happens by itself. Two tags help with the rest, and print nothing on the real site:
+
+| Write | For |
+| --- | --- |
+| `<div{{from site.hours}}>` | Something fixed or worked out, like "Open" or "Goose Creek, SC 29445". Clicking it means that content. |
+| `<p{{why "The USDA asks for this wording, so it stays as it is."}}>` | Something that has to stay. Clicking it shows the reason. |
+
+A test goes through every page and fails if anything a visitor can see has neither.
 
 ## Sections and pages
 

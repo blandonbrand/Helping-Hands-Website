@@ -1,7 +1,7 @@
 <header style="position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 2px dashed var(--dash)">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: nowrap; gap: 16px; align-items: center; justify-content: space-between">
 <a{{from design.logo}} href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink)">
-<img src="{{#if design.logo}}{{design.logo}}{{else}}assets/img/logo.svg{{/if}}" alt="{{site.name}} logo" style="width: 56px; height: 56px; display: block; flex: none; object-fit: contain">
+<img{{from design.logo}} src="{{#if design.logo}}{{design.logo}}{{else}}assets/img/logo.svg{{/if}}" alt="{{site.name}} logo" style="width: 56px; height: 56px; display: block; flex: none; object-fit: contain">
 <div style="line-height: 1"><div style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(22px * var(--size-head))">{{design.name.first}}</div><div style="font-family: var(--hand); font-weight: 700; font-size: calc(20px * var(--size-hand)); color: var(--leaf)">{{design.name.second}}</div></div>
 </a>
 <nav class="dnav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; font-weight: 700; font-size: calc(17px * var(--size-body))">

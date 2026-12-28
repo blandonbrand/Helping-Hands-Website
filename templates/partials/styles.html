@@ -9,8 +9,9 @@ a{color:var(--leaf)}a:hover{color:var(--dark)}
 .mnav[open] summary{background:var(--ink) !important;color:var(--paper) !important}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #C4572E;outline-offset:2px}
 @media (max-width: 820px){.dnav,.dk{display:none !important}.mob{display:flex !important}.ctas>a{flex:1 1 100%;text-align:center}footer{padding-bottom:96px !important}.tilt{transform:none !important}}
-/* Between a phone and a laptop the menu only just fits, so it keeps its own size there. */
+/* Between a phone and a laptop the menu only just fits, so it keeps its own size there. So does the name by the logo, up to a laptop. */
 @media (min-width: 821px) and (max-width: 1023px){header{--size-body:1}}
+@media (max-width: 1023px){header{--size-head:1;--size-hand:1}}
 
 /* ===== Motion & interaction layer ===== */
 html{scroll-behavior:smooth}
