@@ -62,8 +62,8 @@ details[open] > summary + *{animation:hh-fold .3s ease both}
   section:first-of-type img[aria-hidden]{animation:hh-bob 5s ease-in-out 1.2s infinite}
   section:first-of-type img[aria-hidden]:nth-of-type(2n){animation:hh-sway 6s ease-in-out 1.2s infinite;transform-origin:bottom center}
   img[src*="7880d397183a50795cf9242f0692127b"]{animation:hh-spin 40s linear infinite !important}
-  h1 span[style*="background-image"]{background-size:0 14px !important;animation:hh-underline .8s ease .9s forwards}
-  @keyframes hh-underline{to{background-size:100% 14px}}
+  h1 span[style*="background-image"]{animation:hh-underline .8s ease .9s both}
+  @keyframes hh-underline{from{background-size:0 14px}to{background-size:100% 14px}}
   .ctas .btn{animation:hh-up .6s ease both}
 }
 /* scroll reveal (supported browsers), everything else just shows */

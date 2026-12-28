@@ -133,3 +133,14 @@ test('everything on every page can be changed, or says why not', () => {
     });
   }
 });
+
+test('an animation never fights a rule marked !important, which would always win and leave it stuck', () => {
+  const css = site.templates['partials/styles'];
+  for (const [, name, steps] of css.matchAll(/@keyframes ([a-z-]+)\{((?:[^{}]*\{[^{}]*\})+)\}/g)) {
+    const moves = new Set([...steps.matchAll(/([a-z-]+):/g)].map((m) => m[1]));
+    for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!new RegExp(`animation(-name)?:[^;]*\\b${name}\\b`).test(body)) continue;
+      for (const [, property] of body.matchAll(/([a-z-]+):[^;]*!important/g)) assert.ok(!moves.has(property), `${selector.trim()} holds ${property} still, so ${name} can't move it`);
+    }
+  }
+});
