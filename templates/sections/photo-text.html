@@ -1,9 +1,9 @@
 <section style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 20px; display: flex; flex-wrap: wrap; {{#if s.photoFirst}}flex-direction: row-reverse; {{/if}}gap: 36px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0">
-{{#if s.eyebrow}}<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>{{/if}}
-<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: clamp(30px, 3.2vw, 44px); margin: 8px 0 16px">{{s.title}}</h2>
-{{#each s.paragraphs as paragraph}}<p style="font-size: 18px; line-height: 1.65; color: var(--soft); margin: 0 0 16px">{{rich paragraph}}</p>
-{{/each}}{{#if s.button.label}}<div class="ctas" style="display: flex; margin-top: 24px"><a class="btn" href="{{href s.button.link}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.button.label}}</a></div>{{/if}}
+{{#if s.eyebrow}}<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>{{/if}}
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(clamp(30px, 3.2vw, 44px) * var(--size-head)); margin: 8px 0 16px">{{s.title}}</h2>
+{{#each s.paragraphs as paragraph}}<p style="font-size: calc(18px * var(--size-body)); line-height: 1.65; color: var(--soft); margin: 0 0 16px">{{rich paragraph}}</p>
+{{/each}}{{#if s.button.label}}<div class="ctas" style="display: flex; margin-top: 24px"><a class="btn" href="{{href s.button.link}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: calc(16px * var(--size-body)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.button.label}}</a></div>{{/if}}
 </div>
 <div style="flex: 1 1 360px; min-width: 0"><img src="{{s.photo.src}}" alt="{{s.photo.alt}}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px 36px 26px 34px; border: 3px solid var(--ink); box-shadow: 6px 7px 0 var(--bright); display: block"></div>
 </section>

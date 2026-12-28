@@ -10,7 +10,7 @@ import { isInUse, pagesOf, sectionKeys, sectionNames } from './layout.mjs';
 import { plainText, readText, styleNames } from './text.mjs';
 
 const TYPES = new Set(['text', 'longtext', 'rich', 'image', 'imageFile', 'icon', 'link', 'phone', 'email', 'date', 'time',
-  'number', 'toggle', 'select', 'choices', 'list', 'group', 'id', 'color', 'font']);
+  'number', 'toggle', 'select', 'choices', 'list', 'group', 'id', 'color', 'font', 'size']);
 const STARTER = /\[\[[^\]]*\]\]/;
 const PLACEHOLDER = /\[[A-Z][A-Z :,/·-]*[A-Z\]]|\[[^\]]+\](?!\()/;
 
@@ -23,6 +23,7 @@ export function checkConfig(config) {
     if (field.with && !fields.some((f) => f.key === field.with)) add(where, `"with" points to "${field.with}", which isn't beside it`);
     if (['text', 'longtext', 'rich'].includes(field.type) && !(field.max > 0)) add(where, 'Text fields need a "max" length');
     if (['select', 'choices'].includes(field.type) && !field.options?.length) add(where, 'Needs "options"');
+    if (field.type === 'size' && !config.design?.sizes?.[field.key]) add(where, `There are no "sizes" for "${field.key}"`);
     if (field.type === 'group' && !field.fields) add(where, 'Groups need "fields"');
     if (field.type === 'list' && !field.fields && !field.item) add(where, 'Lists need "fields" or "item"');
     field.fields?.forEach((f) => walk(f, `${where} › ${f.key}`, field.fields));
@@ -49,6 +50,7 @@ export function checkConfig(config) {
     for (const { from } of Object.values(config.design.shades ?? {})) if (!config.design.brand[from]) add('design', `No brand color called "${from}"`);
     for (const p of config.design.readable ?? []) for (const c of [p.text, p.on]) if (!known.has(c)) add('design', `No color called "${c}"`);
     if (!config.design.fonts?.length) add('design', 'Needs at least one font pairing');
+    for (const [kind, options] of Object.entries(config.design.sizes ?? {})) if (!options.some((o) => o.scale === 1 && o.phone === 1)) add('design › sizes', `"${kind}" needs a choice that leaves the size as it was`);
     const { sizes = [], fonts = [], colors = [] } = config.design.text ?? {};
     const ids = [...sizes, ...fonts, ...colors].map((s) => s.id);
     if (new Set(ids).size !== ids.length) add('design › text', 'Two styles share an ID');
@@ -134,6 +136,7 @@ export function validate({ content, config, images }) {
         break;
       case 'color': if (!isHex(value)) push('error', where, 'Not a color'); break;
       case 'font': if (!config.design?.fonts.some((f) => f.id === value)) push('error', where, `"${value}" isn't one of the choices`); break;
+      case 'size': if (!config.design?.sizes?.[field.key]?.some((o) => o.id === value)) push('error', where, `"${value}" isn't one of the choices`); break;
       case 'time':
         attempt(where, () => timeRange(value, value));
         if (field.after && value <= siblings[field.after]) push('error', where, 'Must be later than the opening time');

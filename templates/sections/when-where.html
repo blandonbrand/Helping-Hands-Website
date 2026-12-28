@@ -1,12 +1,12 @@
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 20px clamp(56px, 7vw, 88px); display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 340px; background: var(--tint-1); border: 2px solid var(--ink); border-radius: 22px; padding: clamp(24px, 3vw, 36px); position: relative">
-<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
-<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: 32px; margin: 6px 0 18px">{{s.title}}</h2>
-<div style="display: grid; gap: 0; font-size: 17px">
+<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(32px * var(--size-head)); margin: 6px 0 18px">{{s.title}}</h2>
+<div style="display: grid; gap: 0; font-size: calc(17px * var(--size-body))">
 {{#each site.hours as h}}<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px dotted var(--dash); padding: 10px 0"><strong>{{h.label}}</strong><span style="white-space: nowrap">{{h.time}}</span></div>
 {{/each}}</div>
-<p style="font-size: 17px; line-height: 1.6; margin: 18px 0 20px">{{site.address.street}}<br>{{site.address.cityLine}}</p>
-<div class="ctas" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="{{href site.address.mapUrl}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</a></div>
+<p style="font-size: calc(17px * var(--size-body)); line-height: 1.6; margin: 18px 0 20px">{{site.address.street}}<br>{{site.address.cityLine}}</p>
+<div class="ctas" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="{{href site.address.mapUrl}}" style="display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: calc(16px * var(--size-body)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</a></div>
 </div>
-<div data-picture-slot style="flex: 1.3 1 420px; min-height: 360px; border: 2px dashed var(--ink); border-radius: 22px; background: var(--card); font-size: 15px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px">{{s.mapNote}}</div>
+<div data-picture-slot style="flex: 1.3 1 420px; min-height: 360px; border: 2px dashed var(--ink); border-radius: 22px; background: var(--card); font-size: calc(15px * var(--size-body)); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px">{{s.mapNote}}</div>
 </section>

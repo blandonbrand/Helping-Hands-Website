@@ -7,7 +7,10 @@
       "eyebrow": "mark your calendar",
       "title": "What's cooking at Helping Hands",
       "text": "Pantry days, food drives, fundraisers and volunteer get-togethers, all in one place.",
-      "buttonLabel": "+ Add to my calendar"
+      "buttonLabel": "+ Add to my calendar",
+      "icon": "calendar",
+      "corner": "sun",
+      "lower": "sprig"
     },
     {
       "type": "fundraiser",
@@ -19,7 +22,8 @@
       "secondary": {
         "label": "Sponsor or donate bowls",
         "link": "page:get-involved"
-      }
+      },
+      "icon": "bowl"
     },
     {
       "type": "calendar",
@@ -35,13 +39,18 @@
         "button": {
           "label": "Start a drive",
           "link": "page:get-involved"
-        }
+        },
+        "icon": "truck"
       },
       "volunteer": {
         "title": "Volunteer shifts",
         "text": "Shift schedules live on the operations calendar.",
-        "linkLabel": "See volunteer shifts"
-      }
+        "linkLabel": "See volunteer shifts",
+        "icon": "clipboard",
+        "link": "page:get-involved"
+      },
+      "hoursIcon": "cart",
+      "hoursLink": "page:get-food"
     }
   ]
 }

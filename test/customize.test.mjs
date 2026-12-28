@@ -43,7 +43,7 @@ test('colors that would be hard to read stop the build, and a working one is sug
   const content = copy();
   content.design.colors = { dark: '#163300', bright: '#1f5c1f', paper: '#FAF6EA' };
   const found = errorsIn(content);
-  assert.match(found[0], /^Colors, fonts and logo › Colors › Bright color: Bright words on the dark bars would be hard to read\. The closest color that works is #[0-9A-F]{6}$/);
+  assert.match(found[0], /^Theme › Colors › Bright color: Bright words on the dark bars would be hard to read\. The closest color that works is #[0-9A-F]{6}$/);
   content.design.colors.bright = closestReadable(config.design, content.design.colors, 'bright');
   assert.deepEqual(errorsIn(content), []);
   for (const bad of ['red', '#fff', '#12345g', 'url(x)', '']) { content.design.colors.dark = bad; assert.ok(errorsIn(content).length, bad); }

@@ -1,6 +1,6 @@
 <section aria-label="Our partners" style="max-width: 1200px; margin: 0 auto; padding: 48px 20px 24px; text-align: center">
-<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); margin-bottom: 12px">{{site.partnersTitle}}</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px 36px; justify-content: center; font-family: var(--head); font-weight: var(--head-weight); font-size: 20px; color: var(--soft)">
+<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); margin-bottom: 12px">{{site.partnersTitle}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 36px; justify-content: center; font-family: var(--head); font-weight: var(--head-weight); font-size: calc(20px * var(--size-head)); color: var(--soft)">
 {{#each site.partners as partner}}<span>{{partner}}</span>{{/each}}
 </div>
 </section>

@@ -1,17 +1,17 @@
 <section style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) 20px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 1 1 360px; background: var(--card); border: 2px solid var(--ink); border-radius: 26px 32px 24px 30px; box-shadow: 5px 6px 0 var(--bright); padding: clamp(24px, 3vw, 36px); display: grid; gap: 18px; align-content: start">
-<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
-<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: 32px; margin: 0">{{s.title}}</h2>
-<div style="display: flex; gap: 14px; align-items: center"><img src="assets/img/pin.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block"><div style="font-size: 17px; line-height: 1.5">{{site.address.street}}<br>{{site.address.cityLine}}</div></div><div style="display: flex; gap: 14px; align-items: center"><img src="assets/img/phone.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block"><div style="font-size: 17px; line-height: 1.5"><a href="tel:{{site.phoneHref}}" style="font-weight: 800">{{site.phone}}</a></div></div><div style="display: flex; gap: 14px; align-items: center"><img src="assets/img/mailbox.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block"><div style="font-size: 17px; line-height: 1.5">{{site.email}}<br><a href="{{href site.facebook}}">{{s.facebookLabel}}</a></div></div>
+<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(32px * var(--size-head)); margin: 0">{{s.title}}</h2>
+<div style="display: flex; gap: 14px; align-items: center">{{#if s.addressIcon}}<img src="assets/img/{{s.addressIcon}}.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block">{{/if}}<div style="font-size: calc(17px * var(--size-body)); line-height: 1.5">{{site.address.street}}<br>{{site.address.cityLine}}</div></div><div style="display: flex; gap: 14px; align-items: center">{{#if s.phoneIcon}}<img src="assets/img/{{s.phoneIcon}}.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block">{{/if}}<div style="font-size: calc(17px * var(--size-body)); line-height: 1.5"><a href="tel:{{site.phoneHref}}" style="font-weight: 800">{{site.phone}}</a></div></div><div style="display: flex; gap: 14px; align-items: center">{{#if s.emailIcon}}<img src="assets/img/{{s.emailIcon}}.svg" alt="" aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: block">{{/if}}<div style="font-size: calc(17px * var(--size-body)); line-height: 1.5">{{site.email}}<br><a href="{{href site.facebook}}">{{s.facebookLabel}}</a></div></div>
 </div>
 <div style="flex: 1.2 1 400px; background: var(--tint-1); border: 2px solid var(--ink); border-radius: 28px 24px 30px 26px; padding: clamp(24px, 3vw, 36px); display: grid; gap: 14px; align-content: start">
-<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.credentials.eyebrow}}</div>
-<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: 32px; margin: 0">{{s.credentials.title}}</h2>
-{{#each s.credentials.paragraphs as paragraph}}<p style="font-size: 17px; line-height: 1.6; margin: 0">{{rich paragraph}}</p>
-{{/each}}<details id="usda" style="background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px">
-<summary style="font-family: var(--head); font-weight: var(--head-weight); font-size: 18px; cursor: pointer">USDA nondiscrimination statement</summary>
-<div style="font-size: 14px; line-height: 1.6; color: var(--soft); margin-top: 10px; display: grid; gap: 10px">{{> usda-statement}}</div>
+<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); line-height: 1">{{s.credentials.eyebrow}}</div>
+<h2 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(32px * var(--size-head)); margin: 0">{{s.credentials.title}}</h2>
+{{#each s.credentials.paragraphs as paragraph}}<p style="font-size: calc(17px * var(--size-body)); line-height: 1.6; margin: 0">{{rich paragraph}}</p>
+{{/each}}<details id="usda"{{why "The USDA asks for this wording, so it stays as it is."}} style="background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px">
+<summary style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(18px * var(--size-head)); cursor: pointer">USDA nondiscrimination statement</summary>
+<div style="font-size: calc(14px * var(--size-body)); line-height: 1.6; color: var(--soft); margin-top: 10px; display: grid; gap: 10px">{{> usda-statement}}</div>
 </details>
-<p style="font-size: 14px; margin: 0; color: var(--soft)">{{s.credentials.footnote}}</p>
+<p style="font-size: calc(14px * var(--size-body)); margin: 0; color: var(--soft)">{{s.credentials.footnote}}</p>
 </div>
 </section>

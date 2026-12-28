@@ -1,5 +1,5 @@
 {{#if alert}}<div role="region" aria-label="Alert" data-alert="{{json alert.when}}" style="{{#if alert.early}}display: none; {{/if}}background: {{#if alert.urgent}}#A63F1C{{else}}var(--bright){{/if}}; color: {{#if alert.urgent}}#FFFFFF{{else}}var(--dark){{/if}}; border-bottom: 2px solid var(--ink)">
-<p style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; font-size: 18px; line-height: 1.45; font-weight: 700; text-align: center; overflow-wrap: anywhere">{{alert.text}}{{#if alert.linkLabel}} <a href="{{href alert.link}}" style="color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px">{{alert.linkLabel}}</a>{{/if}}</p>
+<p{{from alert.text}} style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; font-size: calc(18px * var(--size-body)); line-height: 1.45; font-weight: 700; text-align: center; overflow-wrap: anywhere">{{alert.text}}{{#if alert.linkLabel}} <a href="{{href alert.link}}" style="color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px">{{alert.linkLabel}}</a>{{/if}}</p>
 </div>
 <script>
 {{> alert-script}}

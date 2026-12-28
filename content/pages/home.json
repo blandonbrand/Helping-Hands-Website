@@ -20,7 +20,10 @@
       "photo": {
         "src": "assets/img/photo-1646.jpg",
         "alt": "Volunteer in a green Helping Hands shirt handing canned food across the pantry counter"
-      }
+      },
+      "icon": "hero-basket",
+      "corner": "sun",
+      "arrow": true
     },
     {
       "type": "quick-info",
@@ -28,7 +31,8 @@
       "whereTitle": "where to find us",
       "questionsTitle": "questions?",
       "directionsLabel": "Parking & directions",
-      "facebookLabel": "Say hi on Facebook"
+      "facebookLabel": "Say hi on Facebook",
+      "directionsLink": "page:get-food"
     },
     {
       "type": "two-doors",
@@ -40,7 +44,9 @@
         ],
         "eyebrow": "need groceries?",
         "title": "Get food this week",
-        "linkLabel": "First visit? Start here"
+        "linkLabel": "First visit? Start here",
+        "icon": "cart",
+        "link": "page:get-food"
       },
       "help": {
         "points": [
@@ -50,7 +56,9 @@
         ],
         "eyebrow": "want to help?",
         "title": "Feed a family near you",
-        "linkLabel": "See ways to give"
+        "linkLabel": "See ways to give",
+        "icon": "hearthands",
+        "link": "page:get-involved"
       }
     },
     {
@@ -102,10 +110,12 @@
       "featured": {
         "eyebrow": "annual fundraiser",
         "text": "A simple meal, a handmade bowl to take home, and full shelves all year.",
-        "linkLabel": "Get tickets"
+        "linkLabel": "Get tickets",
+        "icon": "bowl"
       },
       "calendarNote": "Past dates come down on their own.",
-      "calendarLinkLabel": "See the full calendar"
+      "calendarLinkLabel": "See the full calendar",
+      "link": "page:events"
     },
     {
       "type": "photo-row",
@@ -139,7 +149,9 @@
         "Donate food",
         "Volunteer",
         "PTI hours"
-      ]
+      ],
+      "icon": "hearthands",
+      "buttonLink": "page:get-involved"
     }
   ]
 }

@@ -18,10 +18,12 @@
  *   {{#each path as x}}…{{else}}…{{/each}}
  *   {{#if path}}…{{else}}…{{/if}}     {{#unless path}}…{{/unless}}
  *   {{> partial}}                shared template
+ *   {{from path}}                goes inside a tag and prints nothing. In the CMS, clicking that tag means this content.
+ *   {{why "words"}}              the same, for something that has to stay as it is: what to say when it's clicked
  *   {{sections}}                 the page's sections, in content order
  */
 
-import { dateWords, isDate, prepareDesign, todayIn, upcoming } from './design.mjs';
+import { ORIGIN, dateWords, isDate, prepareDesign, todayIn, upcoming } from './design.mjs';
 import { sectionKeys } from './layout.mjs';
 import { plainText, readText, styleNames } from './text.mjs';
 
@@ -92,6 +94,12 @@ export function parse(source, name = 'template') {
       const values = [...tag.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
       if (values.length % 2 !== 1) throw new SiteError('{{match}} needs pairs and a default', name);
       top().out.push({ type: 'match', path: tag.split(/\s+/)[1], values });
+    } else if (/^(from|why)\s/.test(tag)) {
+      const from = /^from\s+(\S+)$/.exec(tag);
+      const why = /^why\s+"([^"]+)"$/.exec(tag);
+      if (!from && !why) throw new SiteError(`Can't read tag {{${tag}}}`, name);
+      if (!inTag) throw new SiteError(`{{${tag}}} belongs inside a tag, like <div{{${tag}}}>`, name);
+      top().out.push(from ? { type: 'from', path: from[1] } : { type: 'why', words: why[1] });
     } else {
       const parts = tag.split(/\s+/);
       const filter = parts.length > 1 ? parts[0] : 'text';
@@ -219,6 +227,13 @@ function renderNodes(nodes, env) {
         else out += `<span data-at="${escapeHtml(at, true)}">${html}</span>`;
         break;
       }
+      case 'from': {
+        if ((lookup(node.path, env) ?? undefined) === undefined) throw new SiteError(`Missing content: ${node.path}`, env.where);
+        const at = env.marks && addressOf(node.path, env);
+        if (at) out += `\u0001${at}\u0002`;
+        break;
+      }
+      case 'why': if (env.marks) out += `\u0001!${node.words}\u0002`; break;
       case 'cycle': {
         if (!env.loop) throw new SiteError('{{cycle}} used outside a list', env.where);
         out += node.values[env.loop.index % node.values.length];
@@ -237,8 +252,10 @@ function renderNodes(nodes, env) {
         list.forEach((item, index) => {
           const scope = Object.assign(Object.create(env.scope), { [node.as]: item });
           const loop = { index, number: index + 1, first: index === 0, last: index === list.length - 1 };
-          const at = addressOf(node.path, env);
-          out += renderNodes(node.body, { ...env, scope, loop, at: { ...env.at, [node.as]: at ? `${at}/${index}` : undefined } });
+          // Something worked out from another list, like the days on a calendar, came from there.
+          const from = item?.[ORIGIN];
+          const at = from ? env.at[node.path.split('.')[0]] : addressOf(node.path, env);
+          out += renderNodes(node.body, { ...env, scope, loop, at: { ...env.at, [node.as]: at ? (from ? at + from : `${at}/${index}`) : undefined } });
         });
         break;
       }
@@ -290,9 +307,10 @@ function prepareEvents(events, site, today) {
   const date = events.fundraiser?.date;
   const out = { ...events, ...(events.fundraiser ? { fundraiser: { ...events.fundraiser, over: isDate(date) && date < today } } : {}) };
   if (!Array.isArray(events.items)) return out;
+  const items = events.items.map((item, i) => ({ ...item, [ORIGIN]: `items/${i}` }));
   return {
-    ...out, ...upcoming(events.items, today, closures),
-    all: events.items.map((item) => ({ ...item, weekday: '', day: '' })),
+    ...out, ...upcoming(items, today, closures),
+    all: items.map((item) => ({ ...item, weekday: '', day: '' })),
     data: { timeZone: site.timeZone, closures, items: events.items.map(({ date: d, repeat }) => ({ date: d, repeat })) },
   };
 }
@@ -318,14 +336,16 @@ export function prepare(content, { config, now } = {}) {
   tokens.hours = spoken.length > 1 ? `${spoken.slice(0, -1).join(', ')} and ${spoken.at(-1)}` : (spoken[0] ?? '');
   for (const h of site.hours) tokens[`hours.${h.id}`] = h.time;
   const today = todayIn(site.timeZone, now);
-  site.today = { timeZone: site.timeZone, date: today };
+  site.today = { timeZone: site.timeZone, date: today, year: today.slice(0, 4) };
   return { site, tokens, events: prepareEvents(content.events, site, today), alert: prepareAlert(content.alert, site, today), design: prepareDesign(config?.design, content.design) };
 }
 
-/** Moves the notes left inside a tag's attributes into an attribute of their own. */
+/** Moves the notes left inside a tag's attributes into attributes of their own. */
 const noteTags = (html) => html.replace(/<([a-z][a-z0-9-]*)([^<>]*\u0001[^<>]*)>/gi, (_, name, rest) => {
-  const from = [...rest.matchAll(/\u0001([^\u0002]*)\u0002/g)].map((m) => m[1]);
-  return `<${name} data-in="${escapeHtml([...new Set(from)].join(' '), true)}"${rest.replace(/\u0001[^\u0002]*\u0002/g, '')}>`;
+  const notes = [...new Set([...rest.matchAll(/\u0001([^\u0002]*)\u0002/g)].map((m) => m[1]))];
+  const from = notes.filter((n) => !n.startsWith('!'));
+  const why = notes.find((n) => n.startsWith('!'));
+  return `<${name}${from.length ? ` data-in="${escapeHtml(from.join(' '), true)}"` : ''}${why ? ` data-why="${escapeHtml(why.slice(1), true)}"` : ''}${rest.replace(/\u0001[^\u0002]*\u0002/g, '')}>`;
 }).replace(/\u0001[^\u0002]*\u0002/g, '');
 
 /* ---------- public API ---------- */
@@ -342,8 +362,8 @@ export function renderSite({ templates, content, config, now, marks = false }, o
   const cache = {};
   const files = {};
   const styles = styleNames(config?.design);
-  // Pages and design are left out: they fill the head of the page, not what visitors read.
-  const at = Object.fromEntries(['site', ...Object.keys(shared)].filter((k) => k !== 'design').map((k) => [k, `content/${k}.json#`]));
+  // Pages are left out: they fill the head of the page, not what visitors read.
+  const at = Object.fromEntries(['site', ...Object.keys(shared)].map((k) => [k, `content/${k}.json#`]));
   for (const slug of only ? [only] : slugs) {
     const page = pages[slug];
     if (!page) throw new SiteError(`There is no page called ${slug}`);

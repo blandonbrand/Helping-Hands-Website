@@ -19,7 +19,9 @@
       "photo": {
         "src": "assets/img/photo-1651.jpg",
         "alt": "Volunteers in green shirts working inside the pantry beside a hand-painted banner"
-      }
+      },
+      "icon": "hug",
+      "corner": "sun"
     },
     {
       "type": "numbers",
@@ -158,7 +160,10 @@
           "A proud partner of the **Lowcountry Food Bank** and a **USDA Food Assistance Provider**.",
           "Helping Hands of Goose Creek is a 501(c)(3) organization. Federal Tax ID **57-0891298**."
         ]
-      }
+      },
+      "addressIcon": "pin",
+      "phoneIcon": "phone",
+      "emailIcon": "mailbox"
     }
   ]
 }
