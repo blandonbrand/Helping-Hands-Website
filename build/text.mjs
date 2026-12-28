@@ -91,6 +91,6 @@ export function styleRules(design) {
     ...sizes.map((s) => `.t-${s.id}{font-size:${s.scale}em;overflow-wrap:break-word${s.scale > 1 ? ";white-space:normal" : ""}}`),
     ...(sizes.length ? [`@media (max-width: 700px){${sizes.map((s) => `.t-${s.id}{font-size:${s.phone}em}`).join('')}}`] : []),
     ...fonts.map((f) => `.t-${f.id}{font-family:var(--${f.id})${f.id === 'head' ? ';font-weight:var(--head-weight)' : ''}}`),
-    ...colors.map((c) => `.t-${c.id}{color:${color(c.text)}${c.behind ? `;background:${color(c.behind)};padding:0 .16em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone` : ''}}`),
+    ...colors.map((c) => `.t-${c.id}{color:${color(c.text)}${c.behind ? `;background:linear-gradient(${color(c.behind)},${color(c.behind)}) 50%/100% 1.14em no-repeat;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone` : ''}}`),
   ].join('');
 }
