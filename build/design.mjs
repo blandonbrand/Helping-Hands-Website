@@ -89,6 +89,15 @@ export function closestReadable(design, chosen, name) {
   return null;
 }
 
+/** How big each kind of text is, next to the original. Templates multiply by these, so everything keeps its proportions. */
+function sizeRules({ sizes }, chosen = {}) {
+  if (!sizes) return '';
+  const picked = Object.entries(sizes).map(([kind, options]) => [kind, options.find((o) => o.id === chosen?.[kind]) ?? options.find((o) => o.scale === 1) ?? options[0]]);
+  const rule = (by) => `:root{${picked.map(([kind, o]) => `--size-${kind}:${o[by]}`).join(';')}}`;
+  // A narrow screen has less room to grow into.
+  return `${rule('scale')}@media (max-width: 700px){${rule('phone')}}`;
+}
+
 /** Everything the templates need to draw the site in its own colors and fonts. */
 export function prepareDesign(design, chosen = {}) {
   if (!design) return null;
@@ -96,15 +105,20 @@ export function prepareDesign(design, chosen = {}) {
   const fonts = design.fonts.find((f) => f.id === chosen.fonts) ?? design.fonts[0];
   const vars = [...Object.entries(colors), ['head', fonts.heading], ['head-weight', fonts.headingWeight ?? 400], ['body', fonts.body], ['hand', fonts.hand]];
   return {
-    css: `:root{${vars.map(([k, v]) => `--${k}:${v}`).join(';')}}${styleRules(design)}`,
+    css: `:root{${vars.map(([k, v]) => `--${k}:${v}`).join(';')}}${sizeRules(design, chosen.sizes)}${styleRules(design)}`,
     hex: Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, v.slice(1)])),
     fontUrl: fonts.url,
     logo: chosen.logo ?? '',
+    name: chosen.name,
+    skyline: chosen.skyline ?? true,
     icon: chosen.icon || chosen.logo || '',
   };
 }
 
 /* ---------- dates ---------- */
+
+/** On something worked out from a list, where in the file it came from. Never printed. */
+export const ORIGIN = Symbol('origin');
 
 const DAY = 864e5;
 const at = (iso) => new Date(`${iso}T00:00:00Z`);

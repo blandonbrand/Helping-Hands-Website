@@ -6,5 +6,15 @@
   },
   "fonts": "storybook",
   "logo": "",
-  "icon": ""
+  "icon": "",
+  "sizes": {
+    "head": "original",
+    "hand": "original",
+    "body": "original"
+  },
+  "name": {
+    "first": "Helping Hands",
+    "second": "of Goose Creek"
+  },
+  "skyline": true
 }

@@ -9,7 +9,11 @@
       "text": "600+ Tri-County families count on us every month. Every can, every dollar and every volunteer hour comes from people like you.",
       "formTitle": "Give online",
       "monthlyNote": "monthly gifts join Generous Hands 2026",
-      "buttonLabel": "Donate with Zeffy"
+      "buttonLabel": "Donate with Zeffy",
+      "icon": "hearthands",
+      "monthlyLabel": "Monthly",
+      "onceLabel": "One time",
+      "otherLabel": "Other"
     },
     {
       "type": "ways-to-help",
@@ -84,7 +88,8 @@
       "button": {
         "label": "Talk with us · {phone}",
         "link": "phone"
-      }
+      },
+      "icon": "bowl"
     }
   ],
   "giveForm": true

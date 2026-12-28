@@ -1,17 +1,17 @@
 <section style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) 20px clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0">
-<div style="font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
-<h1 style="font-family: var(--head); font-weight: var(--head-weight); font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.01em; margin: 14px 0 22px">{{s.titleStart}} <span style="white-space: nowrap; background-image: var(--squiggle); background-repeat: no-repeat; background-size: 100% 16px; background-position: 0 96%; padding-bottom: 6px">{{s.titleHighlight}}</span></h1>
-<p style="font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--soft); margin: 0 0 30px; max-width: 540px">{{s.text}}</p>
+<div style="font-family: var(--hand); font-weight: 700; font-size: calc(28px * var(--size-hand)); color: var(--leaf); line-height: 1">{{s.eyebrow}}</div>
+<h1 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(clamp(42px, 5.6vw, 76px) * var(--size-head)); line-height: 1.02; letter-spacing: -0.01em; margin: 14px 0 22px">{{s.titleStart}} <span style="display: inline-block; max-width: 100%"><span style="background-image: var(--squiggle); background-repeat: no-repeat; background-size: 100% 16px; background-position: 0 96%; padding-bottom: 6px">{{s.titleHighlight}}</span></span></h1>
+<p style="font-size: calc(clamp(18px, 1.5vw, 21px) * var(--size-body)); line-height: 1.6; color: var(--soft); margin: 0 0 30px; max-width: 540px">{{s.text}}</p>
 <div class="ctas" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a class="btn" href="{{href s.primary.link}}" style="display: inline-block; padding: 18px 30px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 19px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.primary.label}}</a>
-<a class="btn" href="{{href s.secondary.link}}" style="display: inline-block; padding: 18px 30px; border-radius: 999px; background: var(--bright); color: var(--dark); text-decoration: none; font-weight: 800; font-size: 19px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.secondary.label}}</a>
+<a class="btn" href="{{href s.primary.link}}" style="display: inline-block; padding: 18px 30px; border-radius: 999px; background: var(--dark); color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: calc(19px * var(--size-body)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.primary.label}}</a>
+<a class="btn" href="{{href s.secondary.link}}" style="display: inline-block; padding: 18px 30px; border-radius: 999px; background: var(--bright); color: var(--dark); text-decoration: none; font-weight: 800; font-size: calc(19px * var(--size-body)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.secondary.label}}</a>
 </div>
-<div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 18px"><img src="assets/img/arrow.svg" alt="" aria-hidden="true" style="width: 64px; height: 46px; transform: scaleY(-1) rotate(-10deg); display: block"><span style="font-family: var(--hand); font-weight: 700; font-size: 26px; color: var(--leaf); padding-top: 18px">{{s.note}}</span></div>
+<div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 18px">{{#if s.arrow}}<img{{from s.arrow}} src="assets/img/arrow.svg" alt="" aria-hidden="true" style="width: 64px; height: 46px; transform: scaleY(-1) rotate(-10deg); display: block">{{/if}}<span style="font-family: var(--hand); font-weight: 700; font-size: calc(26px * var(--size-hand)); color: var(--leaf); padding-top: 18px">{{s.note}}</span></div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; position: relative; min-height: 440px">
 <img src="{{s.photo.src}}" alt="{{s.photo.alt}}" style="position: absolute; right: 0; top: 0; width: 78%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 30% 30%; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; border: 3px solid var(--ink); display: block">
-<img src="assets/img/sun.svg" alt="" aria-hidden="true" style="position: absolute; right: -6px; top: -26px; width: 92px; height: 92px; display: block">
-<img src="assets/img/hero-basket.svg" alt="" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 56%; height: auto; display: block">
+{{#if s.corner}}<img src="assets/img/{{s.corner}}.svg" alt="" aria-hidden="true" style="position: absolute; right: -6px; top: -26px; width: 92px; height: 92px; display: block">{{/if}}
+{{#if s.icon}}<img src="assets/img/{{s.icon}}.svg" alt="" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 56%; height: auto; display: block">{{/if}}
 </div>
 </section>

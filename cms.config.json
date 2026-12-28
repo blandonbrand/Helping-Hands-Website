@@ -90,6 +90,7 @@
       "label": "Contact details",
       "file": "content/site.json",
       "fields": [
+        {"key": "name", "label": "Full name", "type": "text", "max": 60, "help": "At the bottom of every page, and read aloud for the logo"},
         {"key": "phone", "label": "Phone", "type": "phone"},
         {"key": "email", "label": "Email", "type": "email"},
         {
@@ -103,7 +104,9 @@
             {"key": "zip", "label": "ZIP", "type": "text", "max": 10}
           ]
         },
-        {"key": "facebook", "label": "Facebook page", "type": "link"}
+        {"key": "facebook", "label": "Facebook page", "type": "link"},
+        {"key": "calendarUrl", "label": "Google Calendar page", "type": "link", "help": "Where \"Open the full calendar\" goes"},
+        {"key": "calendarAddUrl", "label": "Add our calendar", "type": "link", "help": "Where \"Add to my calendar\" goes"}
       ]
     },
     {
@@ -256,26 +259,8 @@
       ]
     },
     {
-      "id": "menu",
-      "label": "Menu",
-      "file": "content/site.json",
-      "area": "look",
-      "fields": [
-        {
-          "key": "nav",
-          "label": "Menu",
-          "type": "list",
-          "itemLabel": "menu item",
-          "min": 1,
-          "max": 7,
-          "help": "Shown at the top of every page. The Donate button is always there too.",
-          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 16}, {"key": "link", "label": "Goes to", "type": "link", "required": true}]
-        }
-      ]
-    },
-    {
-      "id": "design",
-      "label": "Colors, fonts and logo",
+      "id": "theme",
+      "label": "Theme",
       "file": "content/design.json",
       "area": "look",
       "fields": [
@@ -290,8 +275,116 @@
           ]
         },
         {"key": "fonts", "label": "Fonts", "type": "font"},
+        {
+          "key": "sizes",
+          "label": "Text sizes",
+          "type": "group",
+          "fields": [
+            {"key": "head", "label": "Headings", "type": "size"},
+            {"key": "hand", "label": "Handwritten lines", "type": "size"},
+            {"key": "body", "label": "Everything else", "type": "size", "help": "Paragraphs, buttons, the menu and small print"}
+          ]
+        },
         {"key": "logo", "label": "Logo", "type": "imageFile", "required": false, "help": "Square works best. Leave empty to use the original."},
-        {"key": "icon", "label": "Browser tab picture", "type": "imageFile", "required": false, "help": "Leave empty to use the logo."}
+        {"key": "icon", "label": "Browser tab picture", "type": "imageFile", "required": false, "help": "Leave empty to use the logo."},
+        {
+          "key": "name",
+          "label": "Name beside the logo",
+          "type": "group",
+          "fields": [
+            {"key": "first", "label": "First line", "type": "text", "max": 24},
+            {"key": "second", "label": "Second line", "type": "text", "max": 24, "required": false}
+          ]
+        },
+        {"key": "skyline", "label": "Show the town drawing above the footer", "type": "toggle"}
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Menu and footer",
+      "file": "content/site.json",
+      "area": "look",
+      "fields": [
+        {
+          "key": "nav",
+          "label": "Menu",
+          "type": "list",
+          "itemLabel": "menu item",
+          "min": 1,
+          "max": 7,
+          "help": "Shown at the top of every page.",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 16}, {"key": "link", "label": "Goes to", "type": "link", "required": true}]
+        },
+        {
+          "key": "donate",
+          "label": "Button beside the menu",
+          "type": "group",
+          "fields": [{"key": "label", "label": "Text", "type": "text", "max": 16}, {"key": "link", "label": "Goes to", "type": "link", "required": true}]
+        },
+        {
+          "key": "phoneButtons",
+          "label": "Buttons at the bottom on phones",
+          "type": "group",
+          "fields": [
+            {
+              "key": "first",
+              "label": "Left button",
+              "type": "group",
+              "fields": [
+                {"key": "label", "label": "Text", "type": "text", "max": 14},
+                {
+                  "key": "link",
+                  "label": "Goes to",
+                  "type": "link",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "key": "second",
+              "label": "Right button",
+              "type": "group",
+              "fields": [
+                {"key": "label", "label": "Text", "type": "text", "max": 14},
+                {
+                  "key": "link",
+                  "label": "Goes to",
+                  "type": "link",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "footer",
+          "label": "Links at the bottom of every page",
+          "type": "list",
+          "itemLabel": "column",
+          "min": 1,
+          "max": 4,
+          "help": "Facebook is always last. Change its address under Contact details.",
+          "fields": [
+            {"key": "title", "label": "Heading", "type": "text", "max": 20},
+            {
+              "key": "links",
+              "label": "Links",
+              "type": "list",
+              "itemLabel": "link",
+              "min": 0,
+              "max": 6,
+              "fields": [
+                {"key": "label", "label": "Text", "type": "text", "max": 24},
+                {
+                  "key": "link",
+                  "label": "Goes to",
+                  "type": "link",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
@@ -369,6 +462,25 @@
         {"id": "white", "label": "White", "text": "white"},
         {"id": "bright", "label": "Bright", "text": "bright"},
         {"id": "marker", "label": "Highlighter", "text": "ink", "behind": "bright"}
+      ]
+    },
+    "sizes": {
+      "head": [
+        {"id": "small", "label": "Smaller", "scale": 0.88, "phone": 0.92},
+        {"id": "original", "label": "Original", "scale": 1, "phone": 1},
+        {"id": "large", "label": "Larger", "scale": 1.12, "phone": 1.06},
+        {"id": "largest", "label": "Largest", "scale": 1.25, "phone": 1.12}
+      ],
+      "hand": [
+        {"id": "small", "label": "Smaller", "scale": 0.88, "phone": 0.92},
+        {"id": "original", "label": "Original", "scale": 1, "phone": 1},
+        {"id": "large", "label": "Larger", "scale": 1.12, "phone": 1.08},
+        {"id": "largest", "label": "Largest", "scale": 1.25, "phone": 1.15}
+      ],
+      "body": [
+        {"id": "original", "label": "Original", "scale": 1, "phone": 1},
+        {"id": "large", "label": "Larger", "scale": 1.1, "phone": 1.08},
+        {"id": "largest", "label": "Largest", "scale": 1.2, "phone": 1.15}
       ]
     },
     "fonts": [
@@ -523,7 +635,10 @@
           "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
         },
         {"key": "note", "label": "Note", "type": "text", "max": 40},
-        {"key": "photo", "label": "Photo", "type": "image"}
+        {"key": "photo", "label": "Photo", "type": "image"},
+        {"key": "icon", "label": "Drawing over the photo", "type": "icon", "required": false},
+        {"key": "corner", "label": "Drawing in the corner", "type": "icon", "required": false},
+        {"key": "arrow", "label": "Show the little arrow by the note", "type": "toggle"}
       ]
     },
     "quick-info": {
@@ -533,6 +648,7 @@
         {"key": "whereTitle", "label": "Address heading", "type": "text", "max": 30},
         {"key": "questionsTitle", "label": "Contact heading", "type": "text", "max": 30},
         {"key": "directionsLabel", "label": "Directions link text", "type": "text", "max": 30},
+        {"key": "directionsLink", "label": "Directions go to", "type": "link"},
         {"key": "facebookLabel", "label": "Facebook link text", "type": "text", "max": 30}
       ]
     },
@@ -547,7 +663,9 @@
             {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
             {"key": "title", "label": "Heading", "type": "text", "max": 30},
             {"key": "points", "label": "Points", "type": "list", "itemLabel": "point", "min": 1, "max": 6, "item": {"type": "text", "max": 70}},
-            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 40}
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 40},
+            {"key": "link", "label": "Goes to", "type": "link"},
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
         },
         {
@@ -558,7 +676,9 @@
             {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
             {"key": "title", "label": "Heading", "type": "text", "max": 40},
             {"key": "points", "label": "Points", "type": "list", "itemLabel": "point", "min": 1, "max": 6, "item": {"type": "text", "max": 60}},
-            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+            {"key": "link", "label": "Goes to", "type": "link"},
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
         }
       ]
@@ -608,6 +728,7 @@
           ]
         },
         {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+        {"key": "link", "label": "Goes to", "type": "link"},
         {
           "key": "featured",
           "label": "Fundraiser card",
@@ -615,7 +736,8 @@
           "fields": [
             {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
             {"key": "text", "label": "Text", "type": "longtext", "max": 160},
-            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
         },
         {"key": "calendarNote", "label": "Calendar note", "type": "text", "max": 90},
@@ -662,7 +784,9 @@
         {"key": "title", "label": "Heading", "type": "text", "max": 60},
         {"key": "text", "label": "Text", "type": "longtext", "max": 160},
         {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
-        {"key": "links", "label": "Links", "type": "list", "itemLabel": "link", "min": 1, "max": 6, "item": {"type": "text", "max": 40}}
+        {"key": "buttonLink", "label": "Button goes to", "type": "link"},
+        {"key": "links", "label": "Links", "type": "list", "itemLabel": "link", "min": 1, "max": 6, "item": {"type": "text", "max": 40}},
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
     "page-hero-photo": {
@@ -755,7 +879,11 @@
         {"key": "text", "label": "Text", "type": "longtext", "max": 160},
         {"key": "bring", "label": "What to have ready", "type": "list", "itemLabel": "item", "min": 1, "max": 6, "item": {"type": "text", "max": 60}},
         {"key": "privacyNote", "label": "Privacy note", "type": "text", "max": 100},
-        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 50}
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 50},
+        {"key": "firstLabel", "label": "Label: first name", "type": "text", "max": 30},
+        {"key": "lastLabel", "label": "Label: last name", "type": "text", "max": 30},
+        {"key": "phoneLabel", "label": "Label: phone", "type": "text", "max": 30},
+        {"key": "householdLabel", "label": "Label: household size", "type": "text", "max": 30}
       ]
     },
     "questions": {
@@ -794,7 +922,11 @@
         {"key": "text", "label": "Text", "type": "longtext", "max": 180},
         {"key": "formTitle", "label": "Heading", "type": "text", "max": 30},
         {"key": "monthlyNote", "label": "Note under the button", "type": "text", "max": 60},
-        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30}
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false},
+        {"key": "monthlyLabel", "label": "Monthly button", "type": "text", "max": 14},
+        {"key": "onceLabel", "label": "One time button", "type": "text", "max": 14},
+        {"key": "otherLabel", "label": "Other amount button", "type": "text", "max": 10}
       ]
     },
     "ways-to-help": {
@@ -852,7 +984,8 @@
           "label": "Button",
           "type": "group",
           "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
-        }
+        },
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
     "events-hero": {
@@ -862,7 +995,10 @@
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 30},
         {"key": "title", "label": "Heading", "type": "text", "max": 50},
         {"key": "text", "label": "Text", "type": "longtext", "max": 160},
-        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30}
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
+        {"key": "icon", "label": "Main drawing", "type": "icon", "required": false},
+        {"key": "corner", "label": "Drawing at the top", "type": "icon", "required": false},
+        {"key": "lower", "label": "Drawing at the bottom", "type": "icon", "required": false}
       ]
     },
     "fundraiser": {
@@ -876,7 +1012,8 @@
           "label": "Second button",
           "type": "group",
           "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
-        }
+        },
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
     "calendar": {
@@ -888,6 +1025,7 @@
         {"key": "calendarLinkLabel", "label": "Calendar link text", "type": "text", "max": 40},
         {"key": "hoursTitle", "label": "Hours heading", "type": "text", "max": 30},
         {"key": "hoursLinkLabel", "label": "Hours link text", "type": "text", "max": 30},
+        {"key": "hoursLink", "label": "Hours link goes to", "type": "link"},
         {
           "key": "drive",
           "label": "Food drive box",
@@ -900,7 +1038,8 @@
               "label": "Button",
               "type": "group",
               "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
-            }
+            },
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
         },
         {
@@ -910,9 +1049,12 @@
           "fields": [
             {"key": "title", "label": "Heading", "type": "text", "max": 30},
             {"key": "text", "label": "Text", "type": "longtext", "max": 160},
-            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30}
+            {"key": "linkLabel", "label": "Link text", "type": "text", "max": 30},
+            {"key": "link", "label": "Goes to", "type": "link"},
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
-        }
+        },
+        {"key": "hoursIcon", "label": "Drawing by the hours", "type": "icon", "required": false}
       ]
     },
     "resources-hero": {
@@ -947,7 +1089,8 @@
               "label": "Button",
               "type": "group",
               "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
-            }
+            },
+            {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
           ]
         }
       ]
@@ -1010,7 +1153,8 @@
         "starter": {
           "eyebrow": "[[Small heading]]",
           "title": "[[Your heading]]",
-          "button": {"label": "[[Button text]]", "link": "phone"}
+          "button": {"label": "[[Button text]]", "link": "phone"},
+          "icon": "hearthands"
         }
       },
       "fields": [
@@ -1021,7 +1165,8 @@
           "label": "Button",
           "type": "group",
           "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
-        }
+        },
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
     "story-hero": {
@@ -1044,7 +1189,9 @@
           "type": "group",
           "fields": [{"key": "label", "label": "Text", "type": "text", "max": 30}, {"key": "link", "label": "Goes to", "type": "link", "required": false}]
         },
-        {"key": "photo", "label": "Photo", "type": "image"}
+        {"key": "photo", "label": "Photo", "type": "image"},
+        {"key": "icon", "label": "Drawing over the photo", "type": "icon", "required": false},
+        {"key": "corner", "label": "Drawing in the corner", "type": "icon", "required": false}
       ]
     },
     "numbers": {
@@ -1228,7 +1375,10 @@
               "item": {"type": "rich", "max": 130}
             }
           ]
-        }
+        },
+        {"key": "addressIcon", "label": "Drawing by the address", "type": "icon", "required": false},
+        {"key": "phoneIcon", "label": "Drawing by the phone", "type": "icon", "required": false},
+        {"key": "emailIcon", "label": "Drawing by the email", "type": "icon", "required": false}
       ]
     }
   },
@@ -1246,6 +1396,7 @@
     "cyclone",
     "family",
     "hearthands",
+    "hero-basket",
     "house",
     "hug",
     "mailbox",
@@ -1256,6 +1407,7 @@
     "raising-hands",
     "senior",
     "sprig",
+    "sun",
     "ticket",
     "toiletries",
     "tomato",

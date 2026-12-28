@@ -22,7 +22,8 @@
         "button": {
           "label": "Call 2-1-1",
           "link": "tel:211"
-        }
+        },
+        "icon": "phone"
       }
     },
     {
@@ -112,7 +113,8 @@
       "button": {
         "label": "Call {phone}",
         "link": "phone"
-      }
+      },
+      "icon": "hearthands"
     }
   ]
 }

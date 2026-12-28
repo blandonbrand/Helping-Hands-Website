@@ -94,5 +94,68 @@
     "Feeding America",
     "Metro North Church",
     "City of Goose Creek"
+  ],
+  "donate": {
+    "label": "Donate",
+    "link": "page:get-involved"
+  },
+  "phoneButtons": {
+    "first": {
+      "label": "Get food",
+      "link": "page:get-food"
+    },
+    "second": {
+      "label": "Donate",
+      "link": "page:get-involved"
+    }
+  },
+  "footer": [
+    {
+      "title": "Get food",
+      "links": [
+        {
+          "label": "First visit",
+          "link": "page:get-food"
+        },
+        {
+          "label": "Pre-register",
+          "link": "page:get-food"
+        },
+        {
+          "label": "Resources",
+          "link": "page:resources"
+        }
+      ]
+    },
+    {
+      "title": "Give",
+      "links": [
+        {
+          "label": "Donate",
+          "link": "page:get-involved"
+        },
+        {
+          "label": "Volunteer",
+          "link": "page:get-involved"
+        },
+        {
+          "label": "Events",
+          "link": "page:events"
+        }
+      ]
+    },
+    {
+      "title": "About",
+      "links": [
+        {
+          "label": "Our story",
+          "link": "page:about"
+        },
+        {
+          "label": "Staff",
+          "link": "page:about"
+        }
+      ]
+    }
   ]
 }
