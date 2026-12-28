@@ -90,6 +90,7 @@
       "label": "Contact details",
       "file": "content/site.json",
       "fields": [
+        {"key": "name", "label": "Full name", "type": "text", "max": 60, "help": "At the bottom of every page, and read aloud for the logo"},
         {"key": "phone", "label": "Phone", "type": "phone"},
         {"key": "email", "label": "Email", "type": "email"},
         {
@@ -258,6 +259,47 @@
       ]
     },
     {
+      "id": "theme",
+      "label": "Theme",
+      "file": "content/design.json",
+      "area": "look",
+      "fields": [
+        {
+          "key": "colors",
+          "label": "Colors",
+          "type": "group",
+          "fields": [
+            {"key": "dark", "label": "Dark color", "type": "color", "help": "The bars at the top and bottom, and main buttons"},
+            {"key": "bright", "label": "Bright color", "type": "color", "help": "The Donate button and highlights. Softer tints are made from it"},
+            {"key": "paper", "label": "Background", "type": "color", "help": "Behind everything. Keep it very light"}
+          ]
+        },
+        {"key": "fonts", "label": "Fonts", "type": "font"},
+        {
+          "key": "sizes",
+          "label": "Text sizes",
+          "type": "group",
+          "fields": [
+            {"key": "head", "label": "Headings", "type": "size"},
+            {"key": "hand", "label": "Handwritten lines", "type": "size"},
+            {"key": "body", "label": "Everything else", "type": "size", "help": "Paragraphs, buttons, the menu and small print"}
+          ]
+        },
+        {"key": "logo", "label": "Logo", "type": "imageFile", "required": false, "help": "Square works best. Leave empty to use the original."},
+        {"key": "icon", "label": "Browser tab picture", "type": "imageFile", "required": false, "help": "Leave empty to use the logo."},
+        {
+          "key": "name",
+          "label": "Name beside the logo",
+          "type": "group",
+          "fields": [
+            {"key": "first", "label": "First line", "type": "text", "max": 24},
+            {"key": "second", "label": "Second line", "type": "text", "max": 24, "required": false}
+          ]
+        },
+        {"key": "skyline", "label": "Show the town drawing above the footer", "type": "toggle"}
+      ]
+    },
+    {
       "id": "menu",
       "label": "Menu and footer",
       "file": "content/site.json",
@@ -343,47 +385,6 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "theme",
-      "label": "Theme",
-      "file": "content/design.json",
-      "area": "look",
-      "fields": [
-        {
-          "key": "colors",
-          "label": "Colors",
-          "type": "group",
-          "fields": [
-            {"key": "dark", "label": "Dark color", "type": "color", "help": "The bars at the top and bottom, and main buttons"},
-            {"key": "bright", "label": "Bright color", "type": "color", "help": "The Donate button and highlights. Softer tints are made from it"},
-            {"key": "paper", "label": "Background", "type": "color", "help": "Behind everything. Keep it very light"}
-          ]
-        },
-        {"key": "fonts", "label": "Fonts", "type": "font"},
-        {
-          "key": "sizes",
-          "label": "Text sizes",
-          "type": "group",
-          "fields": [
-            {"key": "head", "label": "Headings", "type": "size"},
-            {"key": "hand", "label": "Handwritten lines", "type": "size"},
-            {"key": "body", "label": "Everything else", "type": "size", "help": "Paragraphs, buttons, the menu and small print"}
-          ]
-        },
-        {"key": "logo", "label": "Logo", "type": "imageFile", "required": false, "help": "Square works best. Leave empty to use the original."},
-        {"key": "icon", "label": "Browser tab picture", "type": "imageFile", "required": false, "help": "Leave empty to use the logo."},
-        {
-          "key": "name",
-          "label": "Name beside the logo",
-          "type": "group",
-          "fields": [
-            {"key": "first", "label": "First line", "type": "text", "max": 24},
-            {"key": "second", "label": "Second line", "type": "text", "max": 24, "required": false}
-          ]
-        },
-        {"key": "skyline", "label": "Show the town drawing above the footer", "type": "toggle"}
       ]
     }
   ],
