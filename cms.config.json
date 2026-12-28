@@ -8,6 +8,7 @@
     {
       "id": "alert",
       "label": "Alert banner",
+      "about": "A strip across the top of every page, for closings and other news people need right away.",
       "file": "content/alert.json",
       "skipApproval": true,
       "fields": [
@@ -31,6 +32,7 @@
     {
       "id": "hours",
       "label": "Hours & closures",
+      "about": "When you are open. This fills in every place the site shows your hours.",
       "file": "content/site.json",
       "fields": [
         {
@@ -88,6 +90,7 @@
     {
       "id": "contact",
       "label": "Contact details",
+      "about": "Your phone, email, address and links, everywhere they appear.",
       "file": "content/site.json",
       "fields": [
         {"key": "name", "label": "Full name", "type": "text", "max": 60, "help": "At the bottom of every page, and read aloud for the logo"},
@@ -112,6 +115,7 @@
     {
       "id": "needs",
       "label": "Items we need",
+      "about": "What the pantry is short on right now. Shows on the Get involved page.",
       "file": "content/needs.json",
       "fields": [
         {
@@ -127,21 +131,10 @@
     },
     {
       "id": "events",
-      "label": "Events",
+      "label": "Event calendar",
+      "about": "Pantry days, fundraisers and other dates. Past ones hide themselves.",
       "file": "content/events.json",
       "fields": [
-        {
-          "key": "fundraiser",
-          "label": "Main fundraiser",
-          "type": "group",
-          "fields": [
-            {"key": "name", "label": "Name", "type": "text", "max": 30},
-            {"key": "date", "label": "Date", "type": "date", "required": false, "help": "Leave it empty until you know. The fundraiser comes off the site the day after."},
-            {"key": "time", "label": "Time", "type": "text", "max": 30},
-            {"key": "location", "label": "Place", "type": "text", "max": 50},
-            {"key": "ticketLink", "label": "Ticket link", "type": "link"}
-          ]
-        },
         {
           "key": "items",
           "label": "Calendar",
@@ -178,12 +171,25 @@
               ]
             }
           ]
+        },
+        {
+          "key": "fundraiser",
+          "label": "Main fundraiser",
+          "type": "group",
+          "fields": [
+            {"key": "name", "label": "Name", "type": "text", "max": 30},
+            {"key": "date", "label": "Date", "type": "date", "required": false, "help": "Leave it empty until you know. The fundraiser comes off the site the day after."},
+            {"key": "time", "label": "Time", "type": "text", "max": 30},
+            {"key": "location", "label": "Place", "type": "text", "max": 50},
+            {"key": "ticketLink", "label": "Ticket link", "type": "link"}
+          ]
         }
       ]
     },
     {
       "id": "team",
       "label": "Team",
+      "about": "Staff, ambassadors and board members on the Our story page.",
       "file": "content/team.json",
       "fields": [
         {
@@ -232,6 +238,7 @@
     {
       "id": "giving",
       "label": "Donations & partners",
+      "about": "Where the Donate button goes, and the partners you thank.",
       "file": "content/site.json",
       "fields": [
         {
@@ -261,6 +268,7 @@
     {
       "id": "theme",
       "label": "Theme",
+      "about": "Colors, fonts, text sizes and your logo, for the whole site.",
       "file": "content/design.json",
       "area": "look",
       "fields": [
@@ -302,6 +310,7 @@
     {
       "id": "menu",
       "label": "Menu and footer",
+      "about": "The links at the top and bottom of every page.",
       "file": "content/site.json",
       "area": "look",
       "fields": [
