@@ -7,6 +7,7 @@
 import { closestReadable, isHex, unreadable } from './design.mjs';
 import { SiteError, fillTokens, prepare, resolveLink, timeRange } from './engine.mjs';
 import { isInUse, pagesOf, sectionKeys, sectionNames } from './layout.mjs';
+import { plainText, readText, styleNames } from './text.mjs';
 
 const TYPES = new Set(['text', 'longtext', 'rich', 'image', 'imageFile', 'icon', 'link', 'phone', 'email', 'date', 'time',
   'number', 'toggle', 'select', 'choices', 'list', 'group', 'id', 'color', 'font']);
@@ -48,6 +49,12 @@ export function checkConfig(config) {
     for (const { from } of Object.values(config.design.shades ?? {})) if (!config.design.brand[from]) add('design', `No brand color called "${from}"`);
     for (const p of config.design.readable ?? []) for (const c of [p.text, p.on]) if (!known.has(c)) add('design', `No color called "${c}"`);
     if (!config.design.fonts?.length) add('design', 'Needs at least one font pairing');
+    const { sizes = [], fonts = [], colors = [] } = config.design.text ?? {};
+    const ids = [...sizes, ...fonts, ...colors].map((s) => s.id);
+    if (new Set(ids).size !== ids.length) add('design › text', 'Two styles share an ID');
+    if (ids.some((id) => !/^[a-z][a-z0-9-]*$/.test(id))) add('design › text', 'Style IDs are lowercase letters, numbers and dashes');
+    for (const f of fonts) if (!['head', 'body', 'hand'].includes(f.id)) add('design › text', `No font called "${f.id}"`);
+    for (const c of colors) for (const name of [c.text, c.behind]) if (name && !known.has(name)) add('design › text', `No color called "${name}"`);
   }
   for (const s of config.shortcuts) if (!config.screens.some((x) => x.id === s.screen)) add('shortcuts', `No screen called "${s.screen}"`);
   return problems;
@@ -76,15 +83,24 @@ export function validate({ content, config, images }) {
   };
 
   const checkAll = (fields, data, where) => fields.forEach((f) => { if (isInUse(f, fields, data)) checkField(data?.[f.key], f, `${where} › ${f.label}`, data); });
-  const checkText = (value, field, where) => {
-    if (typeof value !== 'string') return push('error', where, 'Must be text');
+  const styles = styleNames(config.design);
+  let inSection = false;
+  const checkStyles = (value, where) => {
+    const { look, runs } = readText(value);
+    const kinds = look.map((name) => styles.get(name));
+    if (kinds.includes(undefined) || new Set(kinds).size !== kinds.length || runs.some((r) => r.color !== undefined && styles.get(r.color) !== 'color')) push('error', where, "Has a style this site doesn't use");
+    for (const r of runs) if (r.link !== undefined) attempt(where, () => resolveLink(r.link, site, pages));
+  };
+  const checkText = (written, field, where) => {
+    if (typeof written !== 'string') return push('error', where, 'Must be text');
+    const styled = field.type === 'rich' || (inSection && styles.size > 0);
+    // Styling doesn't count toward the length, because visitors never see it.
+    const value = styled ? plainText(written) : written;
     if (value.length > field.max) push('error', where, `Too long: ${value.length} characters, the limit is ${field.max}`);
     if (STARTER.test(value)) return push('error', where, 'Fill this in first');
     if (PLACEHOLDER.test(value)) push('warning', where, `Still has placeholder text: ${value}`);
     attempt(where, () => fillTokens(value, { tokens }));
-    if (field.type === 'rich') {
-      for (const m of value.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)) attempt(where, () => resolveLink(m[1], site, pages));
-    }
+    if (styled) checkStyles(written, where);
   };
 
   const checkField = (value, field, where, siblings) => {
@@ -167,7 +183,9 @@ export function validate({ content, config, images }) {
       if (config.maxSections && Boolean(config.sections[section.type]?.top) !== (i === 0)) push('error', page.label, 'The top of the page has to stay first');
       const known = config.sections[section.type];
       if (!known) return push('error', page.label, `Unknown section "${section.type}"`);
+      inSection = true;
       checkAll(known.fields, section, `${page.label} › ${names[i]}`);
+      inSection = false;
     });
   }
   if (config.design && content.design) {

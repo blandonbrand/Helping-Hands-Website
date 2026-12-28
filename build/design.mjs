@@ -7,6 +7,8 @@
  * changes. That's what keeps text readable whatever is picked.
  */
 
+import { styleRules } from './text.mjs';
+
 /* ---------- color math (OKLCH: lightness, strength, hue) ---------- */
 
 export const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -94,7 +96,7 @@ export function prepareDesign(design, chosen = {}) {
   const fonts = design.fonts.find((f) => f.id === chosen.fonts) ?? design.fonts[0];
   const vars = [...Object.entries(colors), ['head', fonts.heading], ['head-weight', fonts.headingWeight ?? 400], ['body', fonts.body], ['hand', fonts.hand]];
   return {
-    css: `:root{${vars.map(([k, v]) => `--${k}:${v}`).join(';')}}`,
+    css: `:root{${vars.map(([k, v]) => `--${k}:${v}`).join(';')}}${styleRules(design)}`,
     hex: Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, v.slice(1)])),
     fontUrl: fonts.url,
     logo: chosen.logo ?? '',
