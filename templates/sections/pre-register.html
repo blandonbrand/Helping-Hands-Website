@@ -5,14 +5,11 @@
 <p style="font-size: calc(18px * var(--size-body)); line-height: 1.6; color: var(--soft); margin: 0 0 14px">{{s.text}}</p>
 <ul style="font-size: calc(17px * var(--size-body)); line-height: 1.9; margin: 0; padding-left: 22px">{{#each s.bring as thing}}<li>{{thing}}</li>{{/each}}</ul>
 </div>
-<form style="flex: 1 1 440px; background: var(--card); border: 2px solid var(--ink); border-radius: 26px 32px 24px 30px; box-shadow: 5px 6px 0 var(--bright); padding: clamp(24px, 3vw, 36px); display: grid; gap: 16px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px">
-<label style="display: grid; gap: 6px; font-weight: 800; font-size: calc(15px * var(--size-body))">{{s.firstLabel}}<input{{why "This is where visitors type. The words above it can be changed."}} type="text" style="min-height: 50px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; font: inherit; font-weight: 400; background: var(--paper)"></label>
-<label style="display: grid; gap: 6px; font-weight: 800; font-size: calc(15px * var(--size-body))">{{s.lastLabel}}<input{{why "This is where visitors type. The words above it can be changed."}} type="text" style="min-height: 50px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; font: inherit; font-weight: 400; background: var(--paper)"></label>
+<div style="flex: 1 1 440px; min-width: 0; background: var(--card); border: 2px solid var(--ink); border-radius: 26px 32px 24px 30px; box-shadow: 5px 6px 0 var(--bright); padding: clamp(24px, 3vw, 36px)">
+{{#if s.icon}}<img src="assets/img/{{s.icon}}.svg" alt="" aria-hidden="true" style="width: 72px; height: 72px; display: block; margin-bottom: 14px">{{/if}}
+<h3 style="font-family: var(--head); font-weight: var(--head-weight); font-size: calc(28px * var(--size-head)); line-height: 1.15; margin: 0 0 10px">{{s.cardTitle}}</h3>
+<p style="font-size: calc(17px * var(--size-body)); line-height: 1.6; color: var(--soft); margin: 0 0 20px">{{s.cardText}}</p>
+<a class="btn" href="{{href s.buttonLink}}" style="min-height: 58px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bright); color: var(--dark); text-decoration: none; font-weight: 800; font-size: calc(19px * var(--size-body)); text-align: center; padding: 8px 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</a>
+<p style="font-size: calc(15px * var(--size-body)); line-height: 1.5; color: var(--soft); margin: 16px 0 0">{{s.privacyNote}}</p>
 </div>
-<label style="display: grid; gap: 6px; font-weight: 800; font-size: calc(15px * var(--size-body))">{{s.phoneLabel}}<input{{why "This is where visitors type. The words above it can be changed."}} type="tel" style="min-height: 50px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; font: inherit; font-weight: 400; background: var(--paper)"></label>
-<label style="display: grid; gap: 6px; font-weight: 800; font-size: calc(15px * var(--size-body))">{{s.householdLabel}}<input{{why "This is where visitors type. The words above it can be changed."}} type="number" style="min-height: 50px; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px; font: inherit; font-weight: 400; background: var(--paper)"></label>
-<button type="button" class="btn" style="min-height: 56px; border: 2px solid var(--ink); border-radius: 999px; background: var(--leaf); color: #FFFFFF; font: inherit; font-weight: 800; font-size: calc(18px * var(--size-body)); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</button>
-<p style="font-size: calc(14px * var(--size-body)); color: var(--soft); margin: 0">{{s.privacyNote}}</p>
-</form>
 </section>

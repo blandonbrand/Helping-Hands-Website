@@ -246,7 +246,7 @@
           "label": "Donations",
           "type": "group",
           "fields": [
-            {"key": "link", "label": "Donation page", "type": "link"},
+            {"key": "link", "label": "Donation page", "type": "link", "help": "Your Zeffy page. The amount buttons open it with the amount filled in."},
             {
               "key": "amounts",
               "label": "Suggested amounts",
@@ -794,7 +794,7 @@
         {"key": "text", "label": "Text", "type": "longtext", "max": 160},
         {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
         {"key": "buttonLink", "label": "Button goes to", "type": "link"},
-        {"key": "links", "label": "Links", "type": "list", "itemLabel": "link", "min": 1, "max": 6, "item": {"type": "text", "max": 40}},
+        {"key": "links", "label": "Links", "type": "list", "itemLabel": "link", "min": 1, "max": 6, "fields": [{"key": "label", "label": "Text", "type": "text", "max": 40}, {"key": "link", "label": "Goes to", "type": "link"}]},
         {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
@@ -856,7 +856,7 @@
         {"key": "eyebrow", "label": "Small heading", "type": "text", "max": 40},
         {"key": "title", "label": "Heading", "type": "text", "max": 30},
         {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
-        {"key": "mapNote", "label": "Map placeholder", "type": "text", "max": 90}
+        {"key": "mapNote", "label": "Parking note", "type": "text", "max": 100}
       ]
     },
     "programs": {
@@ -887,12 +887,12 @@
         {"key": "title", "label": "Heading", "type": "text", "max": 40},
         {"key": "text", "label": "Text", "type": "longtext", "max": 160},
         {"key": "bring", "label": "What to have ready", "type": "list", "itemLabel": "item", "min": 1, "max": 6, "item": {"type": "text", "max": 60}},
-        {"key": "privacyNote", "label": "Privacy note", "type": "text", "max": 100},
-        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 50},
-        {"key": "firstLabel", "label": "Label: first name", "type": "text", "max": 30},
-        {"key": "lastLabel", "label": "Label: last name", "type": "text", "max": 30},
-        {"key": "phoneLabel", "label": "Label: phone", "type": "text", "max": 30},
-        {"key": "householdLabel", "label": "Label: household size", "type": "text", "max": 30}
+        {"key": "cardTitle", "label": "Card heading", "type": "text", "max": 40},
+        {"key": "cardText", "label": "Card text", "type": "longtext", "max": 200},
+        {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 40},
+        {"key": "buttonLink", "label": "Button goes to", "type": "link"},
+        {"key": "privacyNote", "label": "Note under the button", "type": "text", "max": 100},
+        {"key": "icon", "label": "Drawing", "type": "icon", "required": false}
       ]
     },
     "questions": {
@@ -931,10 +931,9 @@
         {"key": "text", "label": "Text", "type": "longtext", "max": 180},
         {"key": "formTitle", "label": "Heading", "type": "text", "max": 30},
         {"key": "monthlyNote", "label": "Note under the button", "type": "text", "max": 60},
+        {"key": "mailNote", "label": "Giving by mail", "type": "text", "max": 90, "required": false},
         {"key": "buttonLabel", "label": "Button text", "type": "text", "max": 30},
         {"key": "icon", "label": "Drawing", "type": "icon", "required": false},
-        {"key": "monthlyLabel", "label": "Monthly button", "type": "text", "max": 14},
-        {"key": "onceLabel", "label": "One time button", "type": "text", "max": 14},
         {"key": "otherLabel", "label": "Other amount button", "type": "text", "max": 10}
       ]
     },
@@ -1423,5 +1422,5 @@
     "truck"
   ],
   "images": {"folder": "assets/img", "maxWidth": 1600},
-  "managedByDeveloper": ["content/site.json: name, timeZone, calendarUrl, calendarAddUrl", "content/pages/*.json: giveForm"]
+  "managedByDeveloper": ["content/site.json: name, timeZone, calendarUrl, calendarAddUrl"]
 }

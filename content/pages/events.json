@@ -1,6 +1,6 @@
 {
   "title": "Events — Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "Pantry days, fundraisers, food drives and volunteer shifts at Helping Hands of Goose Creek, all on one calendar.",
   "sections": [
     {
       "type": "events-hero",
@@ -20,8 +20,8 @@
         "label": "Get tickets"
       },
       "secondary": {
-        "label": "Sponsor or donate bowls",
-        "link": "page:get-involved"
+        "label": "Become a sponsor",
+        "link": "https://www.zeffy.com/en-US/donation-form/empty-bowls-2027-sponsorship"
       },
       "icon": "bowl"
     },
@@ -38,16 +38,16 @@
         "text": "Schools, churches, offices and teams: we'll help you plan it and pick up the donations.",
         "button": {
           "label": "Start a drive",
-          "link": "page:get-involved"
+          "link": "page:get-involved#ways"
         },
         "icon": "truck"
       },
       "volunteer": {
         "title": "Volunteer shifts",
-        "text": "Shift schedules live on the operations calendar.",
+        "text": "Weekday mornings and Thursday evenings. Pick a day and sign up online.",
         "linkLabel": "See volunteer shifts",
         "icon": "clipboard",
-        "link": "page:get-involved"
+        "link": "https://pointapp.org/embed/0bba5f32-725f-4c5d-b4b2-f7e26ae02b17?size=12&viewOptions=grid&widgetId=1293"
       },
       "hoursIcon": "cart",
       "hoursLink": "page:get-food"

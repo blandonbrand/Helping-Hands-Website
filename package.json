@@ -1,6 +1,7 @@
 {
   "name": "helping-hands-website",
   "private": true,
+  "homepage": "https://helpinghandsofgoosecreek.org",
   "type": "module",
   "scripts": {
     "build": "node build/build.mjs",

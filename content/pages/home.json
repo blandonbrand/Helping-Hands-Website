@@ -1,6 +1,6 @@
 {
   "title": "Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "A Goose Creek food pantry serving 600+ Tri-County families a month. Find free groceries, pantry hours and ways to help.",
   "sections": [
     {
       "type": "home-hero",
@@ -32,7 +32,7 @@
       "questionsTitle": "questions?",
       "directionsLabel": "Parking & directions",
       "facebookLabel": "Say hi on Facebook",
-      "directionsLink": "page:get-food"
+      "directionsLink": "page:get-food#visit"
     },
     {
       "type": "two-doors",
@@ -143,12 +143,21 @@
       "type": "give-band",
       "eyebrow": "fill a bag, fill a table",
       "title": "Every can, every dollar, every hour helps.",
-      "text": "Give once, or join Generous Hands 2026 as a monthly donor. Your gift stays right here in the Tri-County.",
+      "text": "Give once or every month. Your gift stays right here in the Tri-County.",
       "buttonLabel": "Donate now",
       "links": [
-        "Donate food",
-        "Volunteer",
-        "PTI hours"
+        {
+          "label": "Donate food",
+          "link": "page:get-involved#ways"
+        },
+        {
+          "label": "Volunteer",
+          "link": "page:get-involved#ways"
+        },
+        {
+          "label": "PTI hours",
+          "link": "page:get-involved#ways"
+        }
       ],
       "icon": "hearthands",
       "buttonLink": "page:get-involved"

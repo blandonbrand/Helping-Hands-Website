@@ -50,7 +50,7 @@
   "calendarUrl": "https://calendar.google.com/calendar/u/0/embed?src=niccole.hhgc@gmail.com&ctz=America/New_York",
   "calendarAddUrl": "https://calendar.google.com/calendar/u/0/r?cid=niccole.hhgc@gmail.com",
   "giving": {
-    "link": "https://www.zeffy.com",
+    "link": "https://www.zeffy.com/en-US/donation-form/generous-hands-2026-funding",
     "amounts": [
       {
         "amount": 25,
@@ -119,7 +119,7 @@
         },
         {
           "label": "Pre-register",
-          "link": "page:get-food"
+          "link": "page:get-food#prereg"
         },
         {
           "label": "Resources",
@@ -136,7 +136,7 @@
         },
         {
           "label": "Volunteer",
-          "link": "page:get-involved"
+          "link": "page:get-involved#ways"
         },
         {
           "label": "Events",
@@ -153,7 +153,7 @@
         },
         {
           "label": "Staff",
-          "link": "page:about"
+          "link": "page:about#team"
         }
       ]
     }

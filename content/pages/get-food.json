@@ -1,6 +1,6 @@
 {
   "title": "Get Food — Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "Free groceries for every family. See pantry hours, parking, what to bring and how to pre-register in Goose Creek, SC.",
   "sections": [
     {
       "type": "page-hero-photo",
@@ -49,7 +49,7 @@
       "eyebrow": "pin this to your fridge",
       "title": "When & where",
       "buttonLabel": "Get directions",
-      "mapNote": "Map / parking diagram (6 spaces, overflow at Metro North Church)"
+      "mapNote": "6 parking spaces here, more at Metro North Church. Please don't park in the cul-de-sac."
     },
     {
       "type": "programs",
@@ -92,12 +92,12 @@
       "eyebrow": "takes about 5 minutes",
       "title": "Pre-register before you come",
       "text": "Have this ready for everyone in your household:",
-      "privacyNote": "Your information is kept private and used only to serve your family.",
-      "buttonLabel": "Continue to household details",
-      "firstLabel": "First name",
-      "lastLabel": "Last name",
-      "phoneLabel": "Phone",
-      "householdLabel": "People in household"
+      "privacyNote": "The form opens on CharityTracker, the system our pantry uses.",
+      "buttonLabel": "Start pre-registration",
+      "cardTitle": "Fill it out at home",
+      "cardText": "It's in English and Spanish, and it starts by checking your email address. No email? No problem. Just walk in, or call {phone}.",
+      "buttonLink": "https://safetynet.charitytracker.net/kiosk/dcf362f80e38495a8fd40e2570b88b8f38645be20366dec6ac90aebe92847074/",
+      "icon": "clipboard"
     },
     {
       "type": "questions",
@@ -108,11 +108,11 @@
         },
         {
           "question": "What should I bring?",
-          "answer": "A photo ID. [ADD: proof of address or bags, if required]"
+          "answer": "A photo ID, plus names, birth dates and income for everyone in your household."
         },
         {
           "question": "How often can I visit?",
-          "answer": "[VISIT FREQUENCY POLICY]"
+          "answer": "Once a month. For your first visit, please arrive before 10:45 in the morning."
         }
       ],
       "eyebrow": "good to know",
