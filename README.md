@@ -75,6 +75,16 @@ A test goes through every page and fails if anything a visitor can see has neith
 - `sections.<type>.add` marks one people can add, with starter words in `[[double brackets]]`. The build stops while any are left.
 - `pageTemplates` are the starting points for new pages. A page added in the CMS is a file in `content/pages/` with a `label`.
 
+## The pages around the pages
+
+`build/extras.mjs` makes what every finished site needs, and the CMS never sees it:
+
+- `404.html`, in the site's own design, for any address that doesn't exist. Its words are at the top of that file, and its look is `templates/sections/not-found.html`.
+- `_redirects`, which sends every address from the old WordPress site to the right spot here. Add a line to `MOVED` when something moves.
+- Full addresses, `sitemap.xml` and `robots.txt` for search engines, and the picture that shows when someone shares a link (`assets/share.jpg`, 1200 by 630). They all use `homepage` in `package.json`.
+
+Giving, pre-registration, volunteer shifts and court-ordered hours happen on Zeffy, CharityTracker and POINT. This site only links to them, and collects nothing itself. The amount buttons add `?amount=50` to the donation page, which Zeffy fills in.
+
 ## Deploying
 
 Cloudflare Workers with static assets, set up in `wrangler.jsonc`. Every push to `main` runs the build and publishes `dist/`.
