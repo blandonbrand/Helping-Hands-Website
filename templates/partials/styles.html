@@ -12,6 +12,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* Between a phone and a laptop the menu only just fits, so it keeps its own size there. So does the name by the logo, up to a laptop. */
 @media (min-width: 821px) and (max-width: 1023px){header{--size-body:1}}
 @media (max-width: 1023px){header{--size-head:1;--size-hand:1}}
+@media (max-width: 430px){header{--size-head:.8;--size-hand:.85}header>div{gap:8px !important;padding-left:16px !important;padding-right:16px !important}header>div>a{gap:8px !important}header>div>a img{width:46px !important;height:46px !important}.mob{gap:6px !important}.mob>a{padding:0 14px !important}}
 
 /* ===== Motion & interaction layer ===== */
 html{scroll-behavior:smooth}

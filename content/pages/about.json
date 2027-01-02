@@ -1,6 +1,6 @@
 {
   "title": "Our Story — Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "Helping Hands of Goose Creek has fed Tri-County families since 1989. Meet the team and see how the pantry works.",
   "sections": [
     {
       "type": "story-hero",
@@ -98,12 +98,12 @@
       "type": "carry-out",
       "ways": [
         {
-          "link": "page:get-involved",
+          "link": "page:get-involved#ways",
           "icon": "package",
           "label": "Donate through food drives"
         },
         {
-          "link": "page:events",
+          "link": "page:events#fundraiser",
           "icon": "ticket",
           "label": "Join a fundraiser event"
         },
@@ -113,12 +113,12 @@
           "label": "Choose us as your fundraiser recipient"
         },
         {
-          "link": "page:get-involved",
+          "link": "https://www.zeffy.com/en-US/donation-form/sponsor-a-cart",
           "icon": "cart",
           "label": "Sponsor a cart"
         },
         {
-          "link": "page:get-involved",
+          "link": "page:get-involved#ways",
           "icon": "hearthands",
           "label": "Lend a hand by volunteering"
         }

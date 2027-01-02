@@ -1,6 +1,6 @@
 {
   "title": "Get Involved — Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "Donate, sponsor a cart, volunteer or start a food drive. Help feed Tri-County families through Helping Hands of Goose Creek.",
   "sections": [
     {
       "type": "give-online",
@@ -8,12 +8,11 @@
       "title": "Neighbors keep this pantry running.",
       "text": "600+ Tri-County families count on us every month. Every can, every dollar and every volunteer hour comes from people like you.",
       "formTitle": "Give online",
-      "monthlyNote": "monthly gifts join Generous Hands 2026",
+      "monthlyNote": "Giving monthly? Pick Monthly on the next page.",
       "buttonLabel": "Donate with Zeffy",
       "icon": "hearthands",
-      "monthlyLabel": "Monthly",
-      "onceLabel": "One time",
-      "otherLabel": "Other"
+      "otherLabel": "Other",
+      "mailNote": "Rather mail a check? 104 B Commerce Pl, Goose Creek, SC 29445"
     },
     {
       "type": "ways-to-help",
@@ -21,29 +20,38 @@
         {
           "icon": "can",
           "title": "Donate food",
-          "text": "Drop off non-perishables at {street} during pantry hours.",
+          "text": "Drop off non-perishables or hygiene items at {street} during pantry hours, or send groceries from home.",
           "note": "",
           "showNeeds": true,
-          "linkLabel": "What we need most",
-          "link": "page:events"
+          "linkLabel": "Shop our Walmart wish list",
+          "link": "https://www.walmart.com/registry/RR/0a5bf294-fdfc-47ea-8b1a-04ad1c3ce81e"
+        },
+        {
+          "icon": "cart",
+          "title": "Sponsor a cart",
+          "text": "About $25 covers a full cart of groceries for one family. Give once, or partner with us for a cart every month.",
+          "note": "",
+          "showNeeds": false,
+          "linkLabel": "Sponsor a cart",
+          "link": "https://www.zeffy.com/en-US/donation-form/sponsor-a-cart"
         },
         {
           "icon": "hearthands",
           "title": "Lend a hand",
           "text": "Shop with families, stock shelves or help at registration. Weekday mornings, Thursday evenings and 3rd Saturdays. Groups welcome.",
-          "note": "",
+          "note": "Want to look around first? Call {phone} for a 10 AM tour.",
           "showNeeds": false,
-          "linkLabel": "Sign up to volunteer",
-          "link": "page:get-involved"
+          "linkLabel": "Pick a volunteer shift",
+          "link": "https://pointapp.org/embed/0bba5f32-725f-4c5d-b4b2-f7e26ae02b17?size=12&viewOptions=grid&widgetId=1293"
         },
         {
           "icon": "clipboard",
           "title": "Court-ordered PTI",
           "text": "Complete your required service hours with a welcoming team. We'll sign off on your paperwork.",
-          "note": "[REQUIREMENTS: paperwork, shift length, scheduling]",
+          "note": "Each shift counts as 3 hours. Two no-shows end the agreement.",
           "showNeeds": false,
-          "linkLabel": "Call to schedule",
-          "link": "phone"
+          "linkLabel": "Request an appointment",
+          "link": "https://www.zeffy.com/en-US/newsletter-form/i-need-an-appointment-for-pti-service-hours"
         },
         {
           "icon": "truck",
@@ -84,13 +92,12 @@
       "type": "sponsor",
       "eyebrow": "businesses, churches & groups",
       "title": "Sponsor Empty Bowls",
-      "text": "Put your name behind our biggest fundraiser of the year, run a team food drive, or set up a matching gift.",
+      "text": "Put your name behind our biggest fundraiser of the year. Questions? Call {phone} and ask about sponsoring.",
       "button": {
-        "label": "Talk with us · {phone}",
-        "link": "phone"
+        "label": "Become a sponsor",
+        "link": "https://www.zeffy.com/en-US/donation-form/empty-bowls-2027-sponsorship"
       },
       "icon": "bowl"
     }
-  ],
-  "giveForm": true
+  ]
 }

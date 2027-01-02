@@ -1,9 +1,0 @@
-/* Donate selector: frequency + amount toggles (pure JS) */
-(function(){
-  var ON='var(--ink)',ONTXT='var(--paper)',PICK='var(--bright)',OFF='var(--card)';
-  var freq=document.querySelectorAll('[data-freq]'), amts=document.querySelectorAll('[data-amt]');
-  function paintFreq(sel){freq.forEach(function(b){var on=b.dataset.freq===sel;b.setAttribute('aria-pressed',on);b.style.background=on?ON:'transparent';b.style.color=on?ONTXT:ON;});}
-  function paintAmt(sel){amts.forEach(function(b){var on=b.dataset.amt===sel;b.setAttribute('aria-pressed',on);b.style.background=on?PICK:OFF;});}
-  freq.forEach(function(b){b.addEventListener('click',function(){paintFreq(b.dataset.freq);});});
-  amts.forEach(function(b){b.addEventListener('click',function(){paintAmt(b.dataset.amt);});});
-})();

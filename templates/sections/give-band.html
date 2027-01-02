@@ -8,11 +8,11 @@
 </div>
 <div style="flex: 1 1 300px; display: grid; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-{{#each site.giving.amounts as amount}}<button type="button" style="min-height: 56px; border: 2px solid {{#if amount.suggested}}var(--ink){{else}}var(--paper){{/if}}; border-radius: 16px; background: {{#if amount.suggested}}var(--bright){{else}}transparent{{/if}}; color: {{#if amount.suggested}}var(--dark){{else}}#FFFFFF{{/if}}; font: inherit; font-weight: 800; font-size: calc(20px * var(--size-body)); cursor: pointer">${{amount.amount}}</button>
+{{#each site.giving.amounts as amount}}<a class="lift" aria-label="Give ${{amount.amount}}" href="{{href site.giving.link}}?amount={{amount.amount}}" style="min-height: 56px; border: 2px solid {{#if amount.suggested}}var(--ink){{else}}var(--paper){{/if}}; border-radius: 16px; background: {{#if amount.suggested}}var(--bright){{else}}transparent{{/if}}; color: {{#if amount.suggested}}var(--dark){{else}}#FFFFFF{{/if}}; font-weight: 800; font-size: calc(20px * var(--size-body)); text-decoration: none; display: flex; align-items: center; justify-content: center; transition: all .15s">${{amount.amount}}</a>
 {{/each}}
 </div>
 <a class="btn" href="{{href s.buttonLink}}" style="min-height: 58px; border-radius: 999px; background: var(--bright); color: var(--dark); text-decoration: none; font-weight: 800; font-size: calc(19px * var(--size-body)); display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: all .15s">{{s.buttonLabel}}</a>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: calc(15px * var(--size-body))">{{#each s.links as link}}<a class="tlink" href="{{href s.buttonLink}}" style="color: var(--paper)">{{link}}</a>{{/each}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: calc(15px * var(--size-body))">{{#each s.links as link}}<a class="tlink" href="{{href link.link}}" style="color: var(--paper)">{{link.label}}</a>{{/each}}</div>
 </div>
 </div>
 </section>

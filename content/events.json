@@ -1,10 +1,10 @@
 {
   "fundraiser": {
     "name": "Empty Bowls",
-    "date": "",
-    "time": "[TIME]",
-    "location": "[LOCATION]",
-    "ticketLink": "page:events"
+    "date": "2027-03-20",
+    "time": "Time coming soon",
+    "location": "Place coming soon",
+    "ticketLink": "https://www.zeffy.com/en-US/ticketing/lets-host-a-painting-party"
   },
   "items": [
     {
@@ -20,20 +20,6 @@
       "repeat": "monthly",
       "detail": "{hours.saturday} · {street}",
       "kind": "Pantry"
-    },
-    {
-      "title": "[Community food drive]",
-      "date": "",
-      "repeat": "no",
-      "detail": "[TIME · LOCATION]",
-      "kind": "Food drive"
-    },
-    {
-      "title": "[Volunteer orientation]",
-      "date": "",
-      "repeat": "no",
-      "detail": "[TIME · LOCATION]",
-      "kind": "Volunteer"
     }
   ]
 }

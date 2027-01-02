@@ -1,6 +1,6 @@
 {
   "title": "Resources — Helping Hands of Goose Creek",
-  "description": "Helping Hands of Goose Creek is a crisis food pantry serving families across the Tri-County area since 1989.",
+  "description": "Hot meals, hurricane help, shelter, SNAP and senior food boxes near Goose Creek, SC, all in one place.",
   "sections": [
     {
       "type": "resources-hero",
@@ -36,16 +36,20 @@
           "text": "Prepare before a storm and find help after it.",
           "links": [
             {
-              "label": "[Evacuation zones & routes]",
-              "link": ""
+              "label": "Find your evacuation zone",
+              "link": "https://hurricane.sc/know-your-zone"
             },
             {
-              "label": "[Emergency shelters]",
-              "link": ""
+              "label": "Evacuation routes & open shelters",
+              "link": "https://hurricane.sc/evacuate"
             },
             {
-              "label": "[Disaster food assistance]",
-              "link": ""
+              "label": "SC Hurricane Guide",
+              "link": "https://hurricane.sc"
+            },
+            {
+              "label": "Disaster help from FEMA",
+              "link": "https://www.disasterassistance.gov"
             }
           ]
         },
@@ -53,19 +57,23 @@
           "icon": "house",
           "eyebrow": "a safe place to land",
           "title": "Unhoused resources",
-          "text": "Shelter, meals, showers and case management nearby.",
+          "text": "Hot meals, free groceries any time of day, and where to find a safe place to stay.",
           "links": [
             {
-              "label": "[Shelters]",
-              "link": ""
+              "label": "Lord's Ladle: hot meals Mon, Wed & Fri",
+              "link": "https://maps.google.com/?q=Goose+Creek+United+Methodist+Church%2C+142+Red+Bank+Rd%2C+Goose+Creek%2C+SC+29445"
             },
             {
-              "label": "[Hot meals]",
-              "link": ""
+              "label": "Moncks Corner lunch: Mon–Thu, 1–2:30 PM",
+              "link": "https://maps.google.com/?q=496+E+Main+St%2C+Moncks+Corner%2C+SC+29461"
             },
             {
-              "label": "[Showers, laundry & mail]",
-              "link": ""
+              "label": "Map of blessing boxes",
+              "link": "https://www.google.com/maps/d/viewer?mid=18BJKUNKKnt1VN-FQHAec1i6XN7w"
+            },
+            {
+              "label": "Shelters & local help in Berkeley County",
+              "link": "https://berkeleycountysc.gov/dept/coroner/community-outreach-resources"
             }
           ]
         }
@@ -78,21 +86,21 @@
           "icon": "cart",
           "title": "SNAP benefits",
           "text": "Apply for monthly grocery benefits through SC DSS.",
-          "link": "",
+          "link": "https://dss.sc.gov/assistance-programs/snap/",
           "linkLabel": "How to apply"
         },
         {
           "icon": "can",
           "title": "TEFAP",
           "text": "USDA food assistance based on income, through Lowcountry Food Bank.",
-          "link": "",
+          "link": "https://agriculture.sc.gov/farm-and-business-support/grants/tefap-csfp/",
           "linkLabel": "Income guidelines"
         },
         {
           "icon": "senior",
           "title": "CSFP senior boxes",
           "text": "About 35 extra pounds of food each month for households with a senior.",
-          "link": "",
+          "link": "https://agriculture.sc.gov/farm-and-business-support/grants/tefap-csfp/",
           "linkLabel": "Check eligibility"
         },
         {

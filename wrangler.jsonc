@@ -4,5 +4,6 @@
   "compatibility_date": "2026-12-01",
   // Runs before every deploy and every preview.
   "build": { "command": "node build/build.mjs" },
-  "assets": { "directory": "./dist" }
+  // An address that doesn't exist gets 404.html. Old addresses are forwarded by dist/_redirects.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }
